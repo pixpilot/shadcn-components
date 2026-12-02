@@ -53,6 +53,10 @@ export const SortableContainer: React.FC<SortableContainerProps> = ({
   const { array } = useFormConfig();
   const field = useField<FormilyArrayField>();
   const { sortable } = useArrayContext();
+  // dnd-kit numbers the id its handles' `aria-describedby` points at with a
+  // module counter, which differs between the server and the client render.
+  // React's id is the same on both, so server-rendered forms hydrate cleanly.
+  const dndContextId = `array-sortable-${React.useId()}`;
 
   const dataSource = useArrayDataSource();
 
@@ -108,6 +112,7 @@ export const SortableContainer: React.FC<SortableContainerProps> = ({
 
   return (
     <DndContext
+      id={dndContextId}
       sensors={sensors}
       collisionDetection={closestCenter}
       onDragEnd={handleDragEnd}
