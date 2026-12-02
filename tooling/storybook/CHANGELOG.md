@@ -1,5 +1,13 @@
 # @internal/storybook
 
+## 0.0.273
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies [13d91f5]
+  - @pixpilot/formily-shadcn@2.2.27
+
 ## 0.0.272
 
 ### Patch Changes

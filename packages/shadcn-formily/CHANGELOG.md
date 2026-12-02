@@ -1,5 +1,12 @@
 # @pixpilot/formily-shadcn
 
+## 2.2.27
+
+### Patch Changes
+
+- prevent sortable array hydration mismatches
+- 13d91f5: Sortable arrays: give the drag-and-drop context a `useId`-based id, so a server-rendered form's drag handles hydrate with the same `aria-describedby` instead of a `DndDescribedBy-0` / `DndDescribedBy-1` mismatch.
+
 ## 2.2.26
 
 ### Patch Changes
