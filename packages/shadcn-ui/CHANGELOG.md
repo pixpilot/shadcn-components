@@ -1,5 +1,17 @@
 # @pixpilot/shadcn-ui
 
+## 3.22.0
+
+### Minor Changes
+
+- add new components and update exports
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies [6286729]
+  - @pixpilot/shadcn@2.5.0
+
 ## 3.21.0
 
 ### Minor Changes
