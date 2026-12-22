@@ -75,6 +75,6 @@ export const meta: ComponentMeta<ToggleGroupDocumentedProps> = {
       code: '<ToggleGroup type="single" value={align} onValueChange={setAlign}>\n  <ToggleGroupItem value="left">Left</ToggleGroupItem>\n  <ToggleGroupItem value="center">Center</ToggleGroupItem>\n  <ToggleGroupItem value="right">Right</ToggleGroupItem>\n</ToggleGroup>',
     },
   ],
-  related: ['ToggleButton', 'IconToggle'],
+  related: ['SegmentedControl', 'ToggleButton', 'IconToggle'],
   keywords: ['toggle', 'group', 'segmented', 'selection'],
 };

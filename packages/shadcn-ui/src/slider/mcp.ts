@@ -58,6 +58,18 @@ export const meta: ComponentMeta<SliderDocumentedProps> = {
       type: 'number',
       defaultValue: '0',
     },
+    thumbAlignment: {
+      description:
+        "How thumbs are positioned at the slider's edges and follow the pointer.",
+      type: '"edge" | "edge-proportional" | "center"',
+      defaultValue: '"edge-proportional"',
+    },
+    preserveThumbOrder: {
+      description:
+        'Keeps multiple thumbs in their relative order instead of allowing them to cross.',
+      type: 'boolean',
+      defaultValue: 'false',
+    },
     inverted: {
       description: 'Visually and functionally inverts the slider direction.',
       type: 'boolean',

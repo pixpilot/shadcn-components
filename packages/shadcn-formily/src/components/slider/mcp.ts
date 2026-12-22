@@ -23,6 +23,10 @@ export const meta: ComponentMeta<SliderOwnProps> = {
     step: 'Step interval for numeric changes.',
     orientation: 'Forwarded to the underlying UI component.',
     minStepsBetweenThumbs: 'Forwarded to the underlying UI component.',
+    thumbAlignment:
+      'Controls thumb positioning at the slider edges: edge, edge-proportional, or center.',
+    preserveThumbOrder:
+      'Keeps multiple thumbs in their relative order instead of allowing them to cross.',
     onValueCommit: 'Forwarded to the underlying UI component.',
   }),
   examples: [

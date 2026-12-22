@@ -44,18 +44,19 @@ import { meta as registerDialogMeta32 } from '../dialog-registry/mcp';
 import { meta as registerDrawerMeta33 } from '../drawer-registry/mcp';
 import { meta as RichTextEditorMeta34 } from '../rich-text-editor/mcp';
 import { meta as ScaledPreviewMeta35 } from '../scaled-preview/mcp';
-import { meta as SelectMeta36 } from '../select/mcp';
-import { meta as ShakeStylesMeta37 } from '../shake-styles/mcp';
-import { meta as SliderMeta38 } from '../slider/mcp';
-import { meta as TabsMeta39 } from '../tabs/mcp';
-import { meta as TagsInputMeta40 } from '../tags-input/mcp';
-import { meta as ThemeModeToggleButtonMeta41 } from '../theme-toggle/mcp';
-import { meta as ThemeProviderMeta42 } from '../theme-provider/mcp';
-import { meta as ToastMeta43 } from '../toast/mcp';
-import { meta as ToggleButtonMeta44 } from '../toggle-button/mcp';
-import { meta as ToggleGroupMeta45 } from '../toggle-group/mcp';
-import { meta as TooltipMeta46 } from '../tooltip/mcp';
-import { meta as TypeToConfirmDialogMeta47 } from '../type-to-confirm-dialog/mcp';
+import { meta as SegmentedControlMeta36 } from '../segmented-control/mcp';
+import { meta as SelectMeta37 } from '../select/mcp';
+import { meta as ShakeStylesMeta38 } from '../shake-styles/mcp';
+import { meta as SliderMeta39 } from '../slider/mcp';
+import { meta as TabsMeta40 } from '../tabs/mcp';
+import { meta as TagsInputMeta41 } from '../tags-input/mcp';
+import { meta as ThemeModeToggleButtonMeta42 } from '../theme-toggle/mcp';
+import { meta as ThemeProviderMeta43 } from '../theme-provider/mcp';
+import { meta as ToastMeta44 } from '../toast/mcp';
+import { meta as ToggleButtonMeta45 } from '../toggle-button/mcp';
+import { meta as ToggleGroupMeta46 } from '../toggle-group/mcp';
+import { meta as TooltipMeta47 } from '../tooltip/mcp';
+import { meta as TypeToConfirmDialogMeta48 } from '../type-to-confirm-dialog/mcp';
 
 function withHtmlElementNote<
   TComponent extends { htmlElement?: string; notes?: readonly string[] },
@@ -111,18 +112,19 @@ export const mcpRegistry = {
   "registerDrawer": withHtmlElementNote(registerDrawerMeta33),
   "RichTextEditor": withHtmlElementNote(RichTextEditorMeta34),
   "ScaledPreview": withHtmlElementNote(ScaledPreviewMeta35),
-  "Select": withHtmlElementNote(SelectMeta36),
-  "ShakeStyles": withHtmlElementNote(ShakeStylesMeta37),
-  "Slider": withHtmlElementNote(SliderMeta38),
-  "Tabs": withHtmlElementNote(TabsMeta39),
-  "TagsInput": withHtmlElementNote(TagsInputMeta40),
-  "ThemeModeToggleButton": withHtmlElementNote(ThemeModeToggleButtonMeta41),
-  "ThemeProvider": withHtmlElementNote(ThemeProviderMeta42),
-  "Toast": withHtmlElementNote(ToastMeta43),
-  "ToggleButton": withHtmlElementNote(ToggleButtonMeta44),
-  "ToggleGroup": withHtmlElementNote(ToggleGroupMeta45),
-  "Tooltip": withHtmlElementNote(TooltipMeta46),
-  "TypeToConfirmDialog": withHtmlElementNote(TypeToConfirmDialogMeta47),
+  "SegmentedControl": withHtmlElementNote(SegmentedControlMeta36),
+  "Select": withHtmlElementNote(SelectMeta37),
+  "ShakeStyles": withHtmlElementNote(ShakeStylesMeta38),
+  "Slider": withHtmlElementNote(SliderMeta39),
+  "Tabs": withHtmlElementNote(TabsMeta40),
+  "TagsInput": withHtmlElementNote(TagsInputMeta41),
+  "ThemeModeToggleButton": withHtmlElementNote(ThemeModeToggleButtonMeta42),
+  "ThemeProvider": withHtmlElementNote(ThemeProviderMeta43),
+  "Toast": withHtmlElementNote(ToastMeta44),
+  "ToggleButton": withHtmlElementNote(ToggleButtonMeta45),
+  "ToggleGroup": withHtmlElementNote(ToggleGroupMeta46),
+  "Tooltip": withHtmlElementNote(TooltipMeta47),
+  "TypeToConfirmDialog": withHtmlElementNote(TypeToConfirmDialogMeta48),
 } as const;
 
 /** Type of the generated component metadata registry. */

@@ -43,6 +43,7 @@ export * from './popover';
 export * from './rating';
 export * from './rich-text-editor';
 export * from './scaled-preview';
+export * from './segmented-control';
 export * from './select';
 export * from './shake-styles';
 export * from './slider';
