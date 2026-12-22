@@ -1,5 +1,5 @@
+import type React from 'react';
 import { cn } from '@pixpilot/shadcn';
-import React from 'react';
 import { CloseButtonRounded } from '../close-button-rounded';
 
 export interface PopoverCloseButtonProps extends React.ComponentProps<

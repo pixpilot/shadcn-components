@@ -1,3 +1,4 @@
+import type React from 'react';
 import {
   Card,
   CardAction,
@@ -8,7 +9,6 @@ import {
   CardHeader as OrgCardHeader,
   CardTitle as OrgCardTitle,
 } from '@pixpilot/shadcn';
-import React from 'react';
 
 export function CardTitle({
   className,

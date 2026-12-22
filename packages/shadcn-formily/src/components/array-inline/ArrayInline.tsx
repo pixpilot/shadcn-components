@@ -1,9 +1,9 @@
 /* eslint-disable ts/no-unsafe-assignment */
 import type { ArrayField as FormilyArrayField } from '@formily/core';
-import type { ArrayComponentProps, ComposedArrayProps } from '../array-base';
+import type React from 'react';
 
+import type { ArrayComponentProps, ComposedArrayProps } from '../array-base';
 import { observer, useField, useFieldSchema } from '@formily/react';
-import React from 'react';
 import { getArrayItemInfo } from '../../utils';
 import { ArrayBase } from '../array-base';
 import {

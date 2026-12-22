@@ -1,3 +1,4 @@
+import type React from 'react';
 import type { FormItemProps } from '../form-item';
 import type {
   OverlayBaseSlots,
@@ -5,9 +6,8 @@ import type {
   OverlayTriggerProps,
 } from '../overlay-common';
 import { cn, Popover, PopoverContent, PopoverTrigger } from '@pixpilot/shadcn';
-import { ShakeStyles } from '@pixpilot/shadcn-ui';
 
-import React from 'react';
+import { ShakeStyles } from '@pixpilot/shadcn-ui';
 import { BaseFormItem } from '../form-item';
 import { OverlayFields, OverlayTrigger, useOverlay } from '../overlay-common';
 

@@ -12,19 +12,14 @@ import { defaultOptions } from './defaults';
  */
 export function FileUploadInline(props: FileUploadInlineProps) {
   const {
-    value,
-    onChange,
     className,
     disabled = defaultOptions.disabled,
     buttonText: buttonTextProp,
     showIcon = defaultOptions.showIcon,
-    onAccept,
-    multiple: multipleProp = false,
-    preventDuplicates,
-    ...rest
+    ...rootProps
   } = props;
 
-  const multiple = multipleProp ?? defaultOptions.multiple;
+  const multiple = rootProps.multiple ?? defaultOptions.multiple;
 
   const buttonText =
     buttonTextProp ?? (multiple ? 'Click to upload files' : 'Click to upload a file');
@@ -37,16 +32,8 @@ export function FileUploadInline(props: FileUploadInlineProps) {
 
   return (
     <FileUploadRoot
-      {...rest}
-      // eslint-disable-next-line ts/no-unsafe-assignment
-      value={value as any}
-      // eslint-disable-next-line ts/no-unsafe-assignment
-      onChange={onChange as any}
-      onAccept={onAccept}
+      {...rootProps}
       disabled={disabled}
-      // eslint-disable-next-line ts/no-unsafe-assignment
-      multiple={multiple as any}
-      preventDuplicates={preventDuplicates}
       className={cn('space-y-2', className)}
       slots={{
         trigger: {

@@ -7,9 +7,7 @@ import { readCallbackParams } from '../utils/read-callback-params';
 const DEFAULT_CLOSE_DELAY_MS = 2000;
 
 export type AuthCallbackStatus =
-  | { kind: 'loading' }
-  | { kind: 'success' }
-  | { kind: 'error'; message: string };
+  { kind: 'loading' } | { kind: 'success' } | { kind: 'error'; message: string };
 
 export interface UseAuthCallbackOptions {
   /**

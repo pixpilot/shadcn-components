@@ -1,4 +1,5 @@
 import type { InputProps as ShadcnInputProps } from '@pixpilot/shadcn';
+import type * as React from 'react';
 import {
   cn,
   InputGroup,
@@ -6,7 +7,6 @@ import {
   InputGroupInput,
   Input as ShadcnInput,
 } from '@pixpilot/shadcn';
-import * as React from 'react';
 
 export type InputProps = ShadcnInputProps & {
   prefix?: React.ReactNode;

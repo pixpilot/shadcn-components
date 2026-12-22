@@ -101,7 +101,7 @@ const RichTextEditorToolbarComponent: React.FC<RichTextEditorToolbarProps> = ({
         }
 
         // Custom option object
-        const customOption = option as PredefinedToolbarOption;
+        const customOption = option;
         customCount += 1;
         return (
           <ToolbarButton

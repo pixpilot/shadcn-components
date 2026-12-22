@@ -36,10 +36,7 @@ const TabsList: React.FC<TabsListProps> = (props) => {
   // For other variants, pass them to the base component
   return (
     <TabsContext value={contextValue}>
-      <BaseTabsList
-        {...rest}
-        variant={variant as 'default' | 'outline' | 'ghost' | 'pill'}
-      >
+      <BaseTabsList {...rest} variant={variant}>
         {children}
       </BaseTabsList>
     </TabsContext>

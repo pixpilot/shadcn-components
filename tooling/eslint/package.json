@@ -16,8 +16,8 @@
     "format:fix": "prettier --write ."
   },
   "dependencies": {
-    "@pixpilot/eslint-config": "^2.9.0",
-    "@pixpilot/eslint-config-react": "^0.5.0",
+    "@pixpilot/eslint-config": "catalog:dev",
+    "@pixpilot/eslint-config-react": "catalog:dev",
     "typescript-eslint": "catalog:dev"
   },
   "devDependencies": {
@@ -25,7 +25,7 @@
     "@internal/tsconfig": "workspace:*",
     "@pixpilot/dev-config": "catalog:dev",
     "eslint": "catalog:dev",
-    "eslint-plugin-turbo": "^2.11.10",
+    "eslint-plugin-turbo": "catalog:dev",
     "postcss": "catalog:dev",
     "prettier": "catalog:dev",
     "typescript": "catalog:dev"

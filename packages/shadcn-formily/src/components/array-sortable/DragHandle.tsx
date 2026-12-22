@@ -1,6 +1,6 @@
+import type React from 'react';
 import { Button } from '@pixpilot/shadcn-ui';
 import { GripVerticalIcon } from 'lucide-react';
-import React from 'react';
 import { useSortableItemContext } from './SortableItem';
 
 export interface DragHandleProps {
@@ -31,7 +31,7 @@ export const DragHandle: React.FC<DragHandleProps> = ({ disabled, className }) =
       size="icon"
       className={className}
       disabled={disabled}
-      ref={setActivatorNodeRef as React.Ref<HTMLButtonElement>}
+      ref={setActivatorNodeRef}
       {...attributes}
       {...listeners}
       data-slot="drag-handle"

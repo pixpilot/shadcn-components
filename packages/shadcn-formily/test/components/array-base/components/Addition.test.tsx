@@ -14,10 +14,10 @@
  * (`if (!autoSave)` → draft-only), which broke ArrayCards / ArrayCollapse.
  */
 
+import type React from 'react';
 import type { IArrayBaseContext } from '../../../../src/components/array-base/array-context';
 import { useField } from '@formily/react';
 import { fireEvent, render, screen } from '@testing-library/react';
-import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ArrayBaseContext } from '../../../../src/components/array-base/array-context';
 import { ArrayAddition } from '../../../../src/components/array-base/components/Addition';
@@ -99,7 +99,7 @@ describe('arrayAddition', () => {
      * title: '' would be treated as a non-null value by ?? and would resolve
      * to an empty label.
      */
-    vi.mocked(useField).mockReturnValue({ disabled: false, title: undefined } as any);
+    vi.mocked(useField).mockReturnValue({ disabled: false, title: undefined });
   });
 
   // -------------------------------------------------------------------------

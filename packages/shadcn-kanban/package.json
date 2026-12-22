@@ -2,7 +2,7 @@
   "name": "@pixpilot/shadcn-kanban",
   "type": "module",
   "version": "1.1.8",
-  "packageManager": "pnpm@10.33.0",
+  "packageManager": "pnpm@10.34.10",
   "description": "Accessible drag-and-drop Kanban board built with shadcn/ui and dnd-kit.",
   "author": "m.doaie <m.doaie@hotmail.com>",
   "license": "MIT",
@@ -57,15 +57,15 @@
     "format": "prettier --check . --ignore-path ../../.gitignore --ignore-path ../../.prettierignore"
   },
   "peerDependencies": {
-    "react": "^18 || ^19",
-    "react-dom": "^18 || ^19"
+    "react": "catalog:react-18-19",
+    "react-dom": "catalog:react-18-19"
   },
   "dependencies": {
-    "@dnd-kit/core": "^6.3.1",
-    "@dnd-kit/sortable": "^10.0.0",
-    "@dnd-kit/utilities": "^3.2.2",
+    "@dnd-kit/core": "catalog:prod",
+    "@dnd-kit/sortable": "catalog:prod",
+    "@dnd-kit/utilities": "catalog:prod",
     "@pixpilot/shadcn-ui": "workspace:*",
-    "@tanstack/react-virtual": "^3.13.23",
+    "@tanstack/react-virtual": "catalog:prod",
     "lucide-react": "catalog:prod"
   },
   "devDependencies": {

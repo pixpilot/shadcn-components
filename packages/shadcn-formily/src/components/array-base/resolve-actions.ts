@@ -5,8 +5,7 @@ export function resolveActions(
   globalActions: ActionItem[] = [],
   localActions: ActionItem[] | false | undefined,
   transformFn:
-    | ((actions: ActionItem[], ctx: TransformContext) => ActionItem[])
-    | undefined,
+    ((actions: ActionItem[], ctx: TransformContext) => ActionItem[]) | undefined,
   context: TransformContext,
 ): ActionItem[] {
   if (localActions === false) return [];

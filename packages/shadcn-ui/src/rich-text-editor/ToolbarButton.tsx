@@ -1,6 +1,6 @@
-import { cn } from '@pixpilot/shadcn';
+import type React from 'react';
 
-import React from 'react';
+import { cn } from '@pixpilot/shadcn';
 import { Button } from '../button';
 import { isSvgMarkupString, svgMarkupToMaskUrl } from '../utils';
 

@@ -1,10 +1,10 @@
 'use client';
 
+import type React from 'react';
 import type { DashboardProps } from '../context/dashboard-context';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@pixpilot/shadcn';
 import { Button, cn } from '@pixpilot/shadcn-ui';
 import { Menu } from 'lucide-react';
-import React from 'react';
 
 import { DashboardProvider, useDashboard } from '../context/dashboard-context';
 

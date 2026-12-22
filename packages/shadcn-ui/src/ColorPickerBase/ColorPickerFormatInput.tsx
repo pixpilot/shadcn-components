@@ -1,9 +1,9 @@
+import type React from 'react';
+
 import {
   ColorPickerInput as BaseColorPickerInput,
   useColorPicker,
 } from '@pixpilot/shadcn';
-
-import React from 'react';
 
 export interface ColorPickerFormatInputProps extends React.ComponentProps<
   typeof BaseColorPickerInput

@@ -1,9 +1,9 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import type React from 'react';
 import { Avatar, AvatarFallback } from '@pixpilot/shadcn';
 import { cn } from '@pixpilot/shadcn-ui';
-import React from 'react';
 
 import { getInitials } from '../utils/get-initials';
 

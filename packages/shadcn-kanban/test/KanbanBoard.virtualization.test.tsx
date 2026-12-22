@@ -1,7 +1,7 @@
-import type { KanbanColumn, KanbanItem } from '../src';
+import type React from 'react';
 
+import type { KanbanColumn, KanbanItem } from '../src';
 import { act, render } from '@testing-library/react';
-import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { KanbanBoard } from '../src';
 
@@ -96,7 +96,7 @@ const MEASURED_ITEM_HEIGHT = 40;
  * scroller tall enough to hold a handful of cards, and cards with a height.
  */
 function stubLayout() {
-  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(SCROLLER_HEIGHT);
+  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(SCROLLER_HEIGHT);
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
     height: MEASURED_ITEM_HEIGHT,
     width: 250,

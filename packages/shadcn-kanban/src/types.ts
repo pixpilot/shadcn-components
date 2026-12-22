@@ -52,8 +52,7 @@ export interface KanbanFilter<T = Record<string, unknown>> {
  * columns that should not show a filter button).
  */
 export type KanbanFilters<T = Record<string, unknown>> =
-  | KanbanFilter<T>[]
-  | ((column: KanbanColumn) => KanbanFilter<T>[] | undefined);
+  KanbanFilter<T>[] | ((column: KanbanColumn) => KanbanFilter<T>[] | undefined);
 
 /** Controls how columns behave when their cards exceed the board height. */
 export type ColumnOverflow = 'scroll' | 'expand';

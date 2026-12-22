@@ -89,8 +89,8 @@ export const SortableContainer: React.FC<SortableContainerProps> = ({
       const { active, over } = event;
 
       if (over != null && active.id !== over.id) {
-        const oldIndex = items.indexOf(active.id as string | number);
-        const newIndex = items.indexOf(over.id as string | number);
+        const oldIndex = items.indexOf(active.id);
+        const newIndex = items.indexOf(over.id);
 
         if (oldIndex !== -1 && newIndex !== -1) {
           // Use Formily's move operation to reorder

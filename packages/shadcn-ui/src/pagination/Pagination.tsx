@@ -1,3 +1,4 @@
+import type React from 'react';
 import {
   Pagination as OrgPagination,
   PaginationContent,
@@ -8,7 +9,6 @@ import {
   PaginationPrevious,
 } from '@pixpilot/shadcn';
 import { ChevronsLeft, ChevronsRight } from 'lucide-react';
-import React from 'react';
 import { getId } from '../utils';
 
 export interface PaginationProps {
@@ -120,7 +120,7 @@ export const Pagination: React.FC<PaginationProps> = ({
 
   const handlePageClick = (newPage: number) => (e: React.MouseEvent) => {
     e.preventDefault();
-    onPageChange(e as unknown as React.ChangeEvent<unknown>, newPage);
+    onPageChange(e, newPage);
   };
 
   /**

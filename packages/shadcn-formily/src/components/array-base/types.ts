@@ -52,10 +52,7 @@ export interface ToggleAction {
 }
 
 export type ActionItem =
-  | BuiltInOperation
-  | CustomAction
-  | ToggleAction
-  | OperationOverride;
+  BuiltInOperation | CustomAction | ToggleAction | OperationOverride;
 
 export interface ArrayBaseMixins extends ArrayBaseComponents {
   useArray: () => IArrayBaseContext | null;

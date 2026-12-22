@@ -16,7 +16,7 @@
     "format": "prettier --check . --ignore-path ../../.gitignore --ignore-path ../../.prettierignore"
   },
   "dependencies": {
-    "@pixpilot/tsdown-config": "^0.3.0",
+    "@pixpilot/tsdown-config": "catalog:dev",
     "tsdown": "catalog:dev"
   },
   "devDependencies": {

@@ -1,7 +1,8 @@
-import type { FormSettings } from '../context';
+import type React from 'react';
 
+import type { FormSettings } from '../context';
 import type { JsonSchemaFormRendererProps } from './types';
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { useFormSchema } from '../../hooks/use-form-schema';
 import { Form } from '../form';
 

@@ -89,6 +89,5 @@ if (globalThis.ResizeObserver === undefined) {
     }
   }
 
-  globalThis.ResizeObserver =
-    ResizeObserver as unknown as typeof globalThis.ResizeObserver;
+  globalThis.ResizeObserver = ResizeObserver;
 }

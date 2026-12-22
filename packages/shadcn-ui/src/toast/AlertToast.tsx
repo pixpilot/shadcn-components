@@ -1,7 +1,7 @@
+import type React from 'react';
 import type { AlertToastProps } from './types';
 import { cn } from '@pixpilot/shadcn';
 import { XIcon } from 'lucide-react';
-import React from 'react';
 import { Alert } from '../alert';
 import { variantConfig } from '../variant-config';
 

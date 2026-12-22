@@ -1,13 +1,13 @@
 'use client';
 
+import type React from 'react';
+
 import type {
   KanbanColumn as KanbanColumnType,
   KanbanItem as KanbanItemType,
 } from './types';
-
 import { DragOverlay } from '@dnd-kit/core';
 import { cn } from '@pixpilot/shadcn-ui';
-import React from 'react';
 
 interface KanbanDragOverlayProps<T> {
   activeItem: KanbanItemType<T> | null;

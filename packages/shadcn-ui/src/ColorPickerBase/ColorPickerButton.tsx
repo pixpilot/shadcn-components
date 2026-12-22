@@ -1,3 +1,4 @@
+import type React from 'react';
 import type { ColorPickerResetOptions, ColorPickerSlots } from './types';
 import {
   Button,
@@ -7,7 +8,6 @@ import {
   InputGroupAddon,
 } from '@pixpilot/shadcn';
 import { ChevronDownIcon, ChevronUpIcon, XIcon } from 'lucide-react';
-import React from 'react';
 import { getId } from '../utils';
 import { useColorPickerContext } from './color-picker-context';
 import { ColorPickerSwatch } from './ColorPickerSwatch';

@@ -1,8 +1,8 @@
+import type React from 'react';
 import type { ComponentSize, ComponentSizes } from './types';
 import { Button } from '@pixpilot/shadcn';
-import { Pencil, X } from 'lucide-react';
 
-import React from 'react';
+import { Pencil, X } from 'lucide-react';
 import { cn } from '@/lib';
 import { getId } from '../utils';
 

@@ -2,8 +2,8 @@
 /* eslint-disable no-alert */
 import type { FileMetadata } from '@pixpilot/shadcn-ui';
 import type { Meta, StoryObj } from '@storybook/react';
+import type React from 'react';
 import type { FileUploadInlineProps } from '../src';
-import React from 'react';
 import {
   createForm,
   FileUploadInline,

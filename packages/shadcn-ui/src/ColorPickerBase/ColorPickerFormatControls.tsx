@@ -1,5 +1,5 @@
+import type React from 'react';
 import { cn, ColorPickerFormatSelect } from '@pixpilot/shadcn';
-import React from 'react';
 import { getId } from '../utils';
 import { ColorPickerFormatInput } from './ColorPickerFormatInput';
 

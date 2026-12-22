@@ -32,7 +32,7 @@ export function FileUploadRoot(props: FileUploadRootProps) {
     onFileError,
     id,
     ...rest
-  } = props as FileUploadRootProps & FileUploadCallbacks;
+  } = props;
 
   const multiple = props.multiple ?? false;
   const effectiveMaxFiles = multiple ? maxFiles : 1;

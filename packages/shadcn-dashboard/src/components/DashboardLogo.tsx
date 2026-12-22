@@ -1,8 +1,8 @@
 'use client';
 
 import type { ButtonProps } from '@pixpilot/shadcn-ui';
+import type React from 'react';
 import { Button, cn } from '@pixpilot/shadcn-ui';
-import React from 'react';
 
 /**
  * Pass the logo as `children` and route from `onClick`: the dashboard does

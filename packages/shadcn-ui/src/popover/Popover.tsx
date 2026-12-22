@@ -1,3 +1,4 @@
+import type React from 'react';
 import {
   cn,
   Popover,
@@ -5,7 +6,6 @@ import {
   PopoverTrigger,
   PopoverContent as RadixPopoverContent,
 } from '@pixpilot/shadcn';
-import React from 'react';
 
 export interface PopoverContentProps extends React.ComponentProps<
   typeof RadixPopoverContent

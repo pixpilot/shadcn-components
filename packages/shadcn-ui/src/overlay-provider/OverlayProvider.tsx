@@ -1,8 +1,9 @@
 /* eslint-disable react/no-context-provider */
 import type { PortalContainerRef } from '@pixpilot/shadcn';
+import type React from 'react';
 import NiceModal from '@ebay/nice-modal-react';
 import { PortalContainerProvider } from '@pixpilot/shadcn';
-import React, { createContext, use } from 'react';
+import { createContext, use } from 'react';
 
 export interface OverlayProviderProps {
   children: React.ReactNode;

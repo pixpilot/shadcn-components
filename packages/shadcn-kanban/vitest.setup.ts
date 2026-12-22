@@ -20,7 +20,7 @@ if (!('ResizeObserver' in globalThis)) {
     disconnect(): void {
       // Nothing to disconnect.
     }
-  } as unknown as typeof globalThis.ResizeObserver;
+  };
 }
 
 afterEach(() => {

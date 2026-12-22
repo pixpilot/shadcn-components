@@ -28,7 +28,7 @@ describe('useArrayEditor', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(useField).mockReturnValue(mockField as any);
+    vi.mocked(useField).mockReturnValue(mockField);
     vi.mocked(useFieldSchema).mockReturnValue(mockSchema as any);
   });
 
@@ -159,7 +159,7 @@ describe('useArrayEditor', () => {
       ...mockField,
       form: {},
     };
-    vi.mocked(useField).mockReturnValue(fieldWithoutSetValuesIn as any);
+    vi.mocked(useField).mockReturnValue(fieldWithoutSetValuesIn);
 
     const { result } = renderHook(() => useArrayEditor({}));
 
@@ -173,7 +173,7 @@ describe('useArrayEditor', () => {
       ...mockField,
       value: 'not an array',
     };
-    vi.mocked(useField).mockReturnValue(fieldWithNonArray as any);
+    vi.mocked(useField).mockReturnValue(fieldWithNonArray);
 
     const { result } = renderHook(() => useArrayEditor({}));
 

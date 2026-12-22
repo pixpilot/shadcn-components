@@ -19,7 +19,7 @@ export function FileUpload(props: FileUploadProps) {
     onFileError,
     id,
     ...rest
-  } = props as FileUploadProps & FileUploadCallbacks;
+  } = props;
 
   const multiple = props.multiple ?? true;
 

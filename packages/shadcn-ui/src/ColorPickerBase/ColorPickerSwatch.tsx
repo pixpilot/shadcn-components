@@ -1,5 +1,5 @@
+import type React from 'react';
 import { cn, ColorPickerSwatch as OrgColorPickerSwatch } from '@pixpilot/shadcn';
-import React from 'react';
 
 export interface ColorPickerSwatchProps extends React.ComponentProps<
   typeof OrgColorPickerSwatch

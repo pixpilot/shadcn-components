@@ -1,5 +1,5 @@
+import type * as React from 'react';
 import { cn } from '@pixpilot/shadcn';
-import * as React from 'react';
 
 /**
  * Shared layout building blocks for panel-style overlays (Dialog, Drawer).

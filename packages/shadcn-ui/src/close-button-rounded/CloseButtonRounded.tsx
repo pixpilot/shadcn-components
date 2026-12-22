@@ -1,6 +1,6 @@
+import type React from 'react';
 import { Button, cn } from '@pixpilot/shadcn';
 import { X } from 'lucide-react';
-import React from 'react';
 
 export interface CloseButtonRoundedProps extends React.ComponentProps<typeof Button> {}
 

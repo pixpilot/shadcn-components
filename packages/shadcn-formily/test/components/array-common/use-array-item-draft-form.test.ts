@@ -77,7 +77,7 @@ describe('useArrayItemDraftForm', () => {
       renderHook(() =>
         useArrayItemDraftForm({
           arrayField: mockArrayField as any,
-          index: -1 as any,
+          index: -1,
           autoSave: false,
           initialDraftValue: { name: 'seed' },
         }),

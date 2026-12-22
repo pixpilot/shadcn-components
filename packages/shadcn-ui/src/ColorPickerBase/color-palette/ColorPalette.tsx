@@ -1,7 +1,7 @@
+import type React from 'react';
 import type { PresetColor } from '../types';
 import { cn, ColorPickerEyeDropper } from '@pixpilot/shadcn';
 import { Droplet } from 'lucide-react';
-import React from 'react';
 import { getId } from '../../utils';
 import { useColorPickerContext } from '../color-picker-context';
 import {

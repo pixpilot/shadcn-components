@@ -2,6 +2,7 @@
 import type { buttonVariants } from '@pixpilot/shadcn';
 
 import type { VariantProps } from 'class-variance-authority';
+import type React from 'react';
 import {
   cn,
   Button as OrgButton,
@@ -9,10 +10,10 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@pixpilot/shadcn';
-import { Slottable } from '@radix-ui/react-slot';
 
+import { Slottable } from '@radix-ui/react-slot';
 import { Loader2 } from 'lucide-react';
-import React, { useCallback } from 'react';
+import { useCallback } from 'react';
 import { AbsoluteFill } from '../absolute-fill';
 
 export interface ButtonExtendedLoaderProps {
@@ -71,15 +72,7 @@ const LOADER_SIZE_LG = 20;
  */
 function getLoaderSize(
   size?:
-    | 'default'
-    | 'xs'
-    | 'sm'
-    | 'lg'
-    | 'icon'
-    | 'icon-xs'
-    | 'icon-sm'
-    | 'icon-lg'
-    | null,
+    'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' | null,
 ): number {
   if (size === 'xs' || size === 'sm' || size === 'icon-xs' || size === 'icon-sm') {
     return LOADER_SIZE_SM;

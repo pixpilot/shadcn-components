@@ -1,9 +1,9 @@
 import type { Schema } from '@formily/react';
+import type React from 'react';
 import type { ActionContext, ActionItem } from '../array-base';
-import type { IArrayBaseContext } from '../array-base/array-context';
 
+import type { IArrayBaseContext } from '../array-base/array-context';
 import { RecursionField } from '@formily/react';
-import React from 'react';
 import { isArrayItemOperationSchema } from '../array-base/utils/is-array-item-operation-schema';
 import { RenderAction } from './RenderAction';
 import { isDisabled, isHidden } from './utils';

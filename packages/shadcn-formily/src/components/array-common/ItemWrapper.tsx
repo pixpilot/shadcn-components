@@ -1,7 +1,7 @@
 import type { ArrayField } from '@formily/core';
+import type React from 'react';
 import { useField } from '@formily/react';
 import { cn } from '@pixpilot/shadcn-ui';
-import React from 'react';
 import { hasArrayItemErrors } from '../../utils';
 
 export interface ItemWrapperProps extends React.HTMLAttributes<HTMLDivElement> {

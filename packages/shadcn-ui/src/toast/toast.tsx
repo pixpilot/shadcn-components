@@ -17,8 +17,7 @@ interface ToastProps extends AlertBaseProps, ToastOwnProps {
 }
 
 export type ToastMessage =
-  | string
-  | ({ title: string; description: string } & AlertToastProps);
+  string | ({ title: string; description: string } & AlertToastProps);
 
 /**
  * Handle passed to a `toast.custom` render function so the rendered content can
@@ -36,8 +35,7 @@ export interface ToastApi {
  * function that receives a {@link ToastApi} handle.
  */
 export type ToastCustomContent =
-  | React.ReactElement
-  | ((toastApi: ToastApi) => React.ReactElement);
+  React.ReactElement | ((toastApi: ToastApi) => React.ReactElement);
 
 export interface ToastFunction {
   (props: ToastProps): string;

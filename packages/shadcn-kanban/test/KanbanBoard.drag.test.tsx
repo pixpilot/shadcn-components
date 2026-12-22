@@ -1,8 +1,8 @@
 import type { DragEndEvent, DragOverEvent, DragStartEvent } from '@dnd-kit/core';
-import type { KanbanChangeEvent, KanbanColumn, KanbanItem } from '../src';
+import type React from 'react';
 
+import type { KanbanChangeEvent, KanbanColumn, KanbanItem } from '../src';
 import { act, render, screen } from '@testing-library/react';
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { KanbanBoard } from '../src';
 

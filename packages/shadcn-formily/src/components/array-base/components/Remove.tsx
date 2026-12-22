@@ -1,8 +1,8 @@
+import type React from 'react';
 import type { IArrayBaseOperationProps } from '../types';
 import { useField } from '@formily/react';
 import { Button } from '@pixpilot/shadcn-ui';
 import { Trash2Icon } from 'lucide-react';
-import React from 'react';
 import { useArray, useIndex } from '../array-context';
 
 export function ArrayRemove({

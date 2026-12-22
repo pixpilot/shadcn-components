@@ -48,7 +48,7 @@ function mockHooks(
     options.onUpload ??
     (includeUpload ? vi.fn().mockResolvedValue(undefined) : undefined);
 
-  vi.mocked(useField).mockReturnValue(field as Field);
+  vi.mocked(useField).mockReturnValue(field);
   vi.mocked(useFormContext).mockReturnValue({
     settings: includeUpload
       ? {
@@ -58,7 +58,7 @@ function mockHooks(
           },
         }
       : {},
-  } as any);
+  });
 
   return field;
 }
@@ -76,7 +76,7 @@ describe('useFileUploadFeedback', () => {
       useFileUploadFeedback({
         maxSize: 4096,
         onUpload,
-      } as any),
+      }),
     );
 
     const files = [new File(['avatar'], 'avatar.png', { type: 'image/png' })];
@@ -107,7 +107,7 @@ describe('useFileUploadFeedback', () => {
     const onUpload = vi.fn().mockResolvedValue(undefined);
     mockHooks({ field, onUpload, maxSize: 8192 });
 
-    const { result } = renderHook(() => useFileUploadFeedback({} as any));
+    const { result } = renderHook(() => useFileUploadFeedback({}));
 
     const files = [new File(['avatar'], 'avatar.png', { type: 'image/png' })];
     const options = {
@@ -133,7 +133,7 @@ describe('useFileUploadFeedback', () => {
   it('throws when no upload handler is available', () => {
     mockHooks({ includeUpload: false });
 
-    expect(() => renderHook(() => useFileUploadFeedback({} as any))).toThrow(
+    expect(() => renderHook(() => useFileUploadFeedback({}))).toThrow(
       'onUpload prop required for FileUploadInline. Provide handler on form or field props.',
     );
   });
@@ -141,7 +141,7 @@ describe('useFileUploadFeedback', () => {
   it('aggregates rejection feedback for maximum and file-size errors', () => {
     const field = mockHooks({ maxSize: 2000 });
     const onFilesReject = vi.fn();
-    const { result } = renderHook(() => useFileUploadFeedback({ onFilesReject } as any));
+    const { result } = renderHook(() => useFileUploadFeedback({ onFilesReject }));
 
     const files = [
       {
@@ -186,7 +186,7 @@ describe('useFileUploadFeedback', () => {
   it('keeps file-size errors as plain field warnings when no max size is configured', () => {
     const field = mockHooks();
     const onFilesReject = vi.fn();
-    const { result } = renderHook(() => useFileUploadFeedback({ onFilesReject } as any));
+    const { result } = renderHook(() => useFileUploadFeedback({ onFilesReject }));
 
     const files = [
       {
@@ -213,7 +213,7 @@ describe('useFileUploadFeedback', () => {
   it('clears feedback and returns validation results', () => {
     const field = mockHooks();
     const onFileValidate = vi.fn().mockReturnValue('invalid file');
-    const { result } = renderHook(() => useFileUploadFeedback({ onFileValidate } as any));
+    const { result } = renderHook(() => useFileUploadFeedback({ onFileValidate }));
 
     const file = new File(['avatar'], 'avatar.png', { type: 'image/png' });
 
@@ -228,7 +228,7 @@ describe('useFileUploadFeedback', () => {
 
   it('clears feedback and returns undefined when no validation callback exists', () => {
     const field = mockHooks();
-    const { result } = renderHook(() => useFileUploadFeedback({} as any));
+    const { result } = renderHook(() => useFileUploadFeedback({}));
 
     const file = new File(['avatar'], 'avatar.png', { type: 'image/png' });
 

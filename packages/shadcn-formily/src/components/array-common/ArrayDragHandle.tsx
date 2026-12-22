@@ -1,5 +1,5 @@
+import type React from 'react';
 import { cn } from '@pixpilot/shadcn-ui';
-import React from 'react';
 import { useFormConfig } from '../../hooks';
 import { useArray } from '../array-base/array-context';
 import { DragHandle } from '../array-sortable';

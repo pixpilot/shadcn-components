@@ -59,7 +59,7 @@ export const sliderSelectMapProps = mapProps(
     const fieldValue = (field as Field).value;
     const value: SliderSelectValue | undefined =
       typeof fieldValue === 'string' || typeof fieldValue === 'number'
-        ? (fieldValue as SliderSelectValue)
+        ? fieldValue
         : undefined;
 
     const enumOptions = Array.isArray(schema?.enum)

@@ -1,5 +1,5 @@
+import type React from 'react';
 import type { JsonSchemaFormProps } from './types';
-import React from 'react';
 import { useMergedSchemaComponents } from '../../hooks/use-merged-schema-components';
 import { basicComponentRegistry } from '../schema-field/schema-field-basics';
 import { JsonSchemaFormRenderer } from './JsonSchemaFormRenderer';

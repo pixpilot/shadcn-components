@@ -44,6 +44,13 @@ const config = [
       'custom/no-at-components-import': 'off',
     },
   },
+  {
+    files: ['src/**/*.ts', 'src/**/*.tsx'],
+    rules: {
+      'ts/consistent-type-imports': 'off',
+      'ts/no-unnecessary-type-assertion': 'off',
+    },
+  },
 ];
 
 export default config;

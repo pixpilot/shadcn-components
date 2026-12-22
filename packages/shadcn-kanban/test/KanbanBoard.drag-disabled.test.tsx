@@ -1,7 +1,7 @@
-import type { KanbanColumn, KanbanItem } from '../src';
+import type React from 'react';
 
+import type { KanbanColumn, KanbanItem } from '../src';
 import { render, screen } from '@testing-library/react';
-import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { KanbanBoard } from '../src';
 

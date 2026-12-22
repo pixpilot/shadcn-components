@@ -1,6 +1,6 @@
+import type React from 'react';
 import type { BaseTabsTriggerProps, TabsVariant } from './types';
 import { TabsTrigger as BaseTabsTrigger, cn } from '@pixpilot/shadcn';
-import React from 'react';
 import { useTabsContext } from './TabsContext';
 
 export interface TabsTriggerProps extends Omit<BaseTabsTriggerProps, 'variant'> {
@@ -23,12 +23,7 @@ const TabsTrigger: React.FC<TabsTriggerProps> = (props) => {
   }
 
   // For other variants, pass them to the base component
-  return (
-    <BaseTabsTrigger
-      {...rest}
-      variant={variant as 'default' | 'outline' | 'ghost' | 'pill'}
-    />
-  );
+  return <BaseTabsTrigger {...rest} variant={variant} />;
 };
 
 TabsTrigger.displayName = 'TabsTrigger';

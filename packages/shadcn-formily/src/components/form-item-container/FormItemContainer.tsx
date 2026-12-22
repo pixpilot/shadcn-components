@@ -1,5 +1,5 @@
+import type React from 'react';
 import { cn } from '@pixpilot/shadcn';
-import React from 'react';
 
 import { useFormContext } from '../../hooks';
 import { resolveResponsiveSpaceClass } from '../../utils/resolve-responsive-space';

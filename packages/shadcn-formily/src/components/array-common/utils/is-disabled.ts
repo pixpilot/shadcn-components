@@ -10,9 +10,7 @@ import type {
  */
 export function isDisabled(
   disabled:
-    | OperationOverride['disabled']
-    | CustomAction['disabled']
-    | ToggleAction['disabled'],
+    OperationOverride['disabled'] | CustomAction['disabled'] | ToggleAction['disabled'],
   ctx: ActionContext & { array?: { props?: { disabled?: boolean } } },
 ): boolean {
   if (ctx?.array?.props?.disabled) return true;

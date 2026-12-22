@@ -10,9 +10,7 @@ export interface FormContextStates {
 
 export type FormContextStatesRequired = Required<FormContextStates>;
 
-export const FormContext = React.createContext<FormContextStates>(
-  {} as FormContextStates,
-);
+export const FormContext = React.createContext<FormContextStates>({});
 
 const { Provider, Consumer } = FormContext;
 

@@ -769,7 +769,7 @@ describe('transformSchema', () => {
     it('should handle non-array required (ignore gracefully)', () => {
       const schema: ISchema = {
         type: 'object',
-        required: 'name' as any, // Invalid, should be array
+        required: 'name', // Invalid, should be array
         properties: {
           name: {
             type: 'string',
@@ -888,7 +888,7 @@ describe('transformSchema', () => {
     it('should handle required on non-object types gracefully', () => {
       const schema: ISchema = {
         type: 'string',
-        required: ['something'] as any, // Invalid: strings don't have required arrays
+        required: ['something'], // Invalid: strings don't have required arrays
       };
 
       const transformedSchema = transformSchema(schema);

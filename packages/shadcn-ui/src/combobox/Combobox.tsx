@@ -1,8 +1,9 @@
 'use client';
 
 import type { ComponentProps } from 'react';
-import type { CommandOptionListItem } from '../command-option-list';
+import type React from 'react';
 
+import type { CommandOptionListItem } from '../command-option-list';
 import {
   Button,
   cn,
@@ -13,7 +14,7 @@ import {
   PopoverTrigger,
 } from '@pixpilot/shadcn';
 import { ChevronsUpDown } from 'lucide-react';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { CommandOptionList } from '../command-option-list';
 import { getId } from '../utils';
 

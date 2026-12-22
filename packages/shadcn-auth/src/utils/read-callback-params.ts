@@ -1,7 +1,6 @@
 /** What the sign-in redirect came back with: a code to exchange, or why there is none. */
 export type CallbackParams =
-  | { ok: true; code: string; state: string }
-  | { ok: false; error: string };
+  { ok: true; code: string; state: string } | { ok: false; error: string };
 
 /** Read an OAuth-style sign-in callback URL's query. */
 export function readCallbackParams(url: string): CallbackParams {

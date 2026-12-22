@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import React from 'react';
+import type React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../card';
 
 interface SectionCardProps extends React.ComponentProps<typeof Card> {

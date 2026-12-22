@@ -1,3 +1,5 @@
+import type React from 'react';
+
 import {
   cn,
   ColorPickerAlphaSlider,
@@ -5,8 +7,6 @@ import {
   ColorPickerEyeDropper,
   ColorPickerHueSlider,
 } from '@pixpilot/shadcn';
-
-import React from 'react';
 import { getId } from '../utils';
 
 export interface ColorPickerControlsProps extends React.ComponentProps<'div'> {

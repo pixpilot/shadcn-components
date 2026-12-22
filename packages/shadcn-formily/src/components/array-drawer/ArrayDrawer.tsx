@@ -1,7 +1,7 @@
+import type React from 'react';
 import type { ArrayComponentProps } from '../array-base';
-import { observer, useFieldSchema } from '@formily/react';
 
-import React from 'react';
+import { observer, useFieldSchema } from '@formily/react';
 import { useFormContext } from '../../hooks';
 import { ArrayBase, ArrayComponentProvider, useArrayComponents } from '../array-base';
 

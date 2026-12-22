@@ -283,7 +283,7 @@ describe('useFileUploadStore', () => {
             multiple: false,
           }),
         {
-          initialProps: { value: mockFileMetadata1 as FileMetadata | null },
+          initialProps: { value: mockFileMetadata1 },
         },
       );
 

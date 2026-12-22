@@ -24,7 +24,7 @@ export function getHiddenItemSchema(itemSchema: unknown): ISchema | null {
 
   // For non-object schemas (primitives, arrays), return as-is
   if (typeof jsonSchema !== 'object') {
-    return jsonSchema as ISchema;
+    return jsonSchema;
   }
 
   const objectSchema = jsonSchema as ISchema;
@@ -36,7 +36,7 @@ export function getHiddenItemSchema(itemSchema: unknown): ISchema | null {
     return {
       ...objectSchema,
       properties: {}, // Empty properties prevents mounting child field components
-    } as ISchema;
+    };
   }
 
   return objectSchema;

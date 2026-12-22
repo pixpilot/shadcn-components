@@ -43,7 +43,7 @@ function coerceOptions(options: unknown): ToggleGroupOption[] {
       return null;
     }
 
-    const coercedValue = value as ToggleGroupValue;
+    const coercedValue = value;
 
     return {
       value: coercedValue,

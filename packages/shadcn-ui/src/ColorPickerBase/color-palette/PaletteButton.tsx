@@ -1,5 +1,5 @@
+import type React from 'react';
 import { cn } from '@pixpilot/shadcn';
-import React from 'react';
 
 export interface ColorPickerPaletteButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   style?: React.CSSProperties;

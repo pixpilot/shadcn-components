@@ -1,7 +1,7 @@
+import type React from 'react';
 import type { ArrayComponentProps } from '../array-base';
 import { observer } from '@formily/react';
 import { cn, Popover, PopoverTrigger } from '@pixpilot/shadcn';
-import React from 'react';
 import { useFormContext } from '../../hooks';
 import { ArrayBase, ArrayComponentProvider } from '../array-base';
 import { ArrayItemsList, useArrayEditor, useArrayItemSchema } from '../array-common';

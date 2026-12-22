@@ -2,7 +2,7 @@
   "name": "@pixpilot/shadcn-dashboard",
   "type": "module",
   "version": "0.1.5",
-  "packageManager": "pnpm@10.34.5",
+  "packageManager": "pnpm@10.34.10",
   "description": "Responsive dashboard shell (sidebar, mobile sheet, header, main) and page building blocks built with shadcn/ui.",
   "author": "Mo Doaie <m.doaie@hotmail.com>",
   "license": "MIT",
@@ -57,8 +57,8 @@
     "format": "prettier --check . --ignore-path ../../.gitignore --ignore-path ../../.prettierignore"
   },
   "peerDependencies": {
-    "react": "^18 || ^19",
-    "react-dom": "^18 || ^19"
+    "react": "catalog:react-18-19",
+    "react-dom": "catalog:react-18-19"
   },
   "dependencies": {
     "@pixpilot/shadcn": "workspace:*",

@@ -7,10 +7,11 @@ import type {
 } from '@pixpilot/shadcn';
 
 import type { VariantProps } from 'class-variance-authority';
+import type React from 'react';
 import { cn, Button as OrgButton } from '@pixpilot/shadcn';
-import { Slottable } from '@radix-ui/react-slot';
 
-import React, { useCallback } from 'react';
+import { Slottable } from '@radix-ui/react-slot';
+import { useCallback } from 'react';
 import { AbsoluteFill } from '../absolute-fill';
 
 export interface ButtonProps

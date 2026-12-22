@@ -114,7 +114,7 @@ export function transformSchema(
           requiredKeys.forEach((key) => {
             const propertySchema = (
               currentSchema.properties as Record<string, ISchema>
-            )?.[key] as ISchema | undefined;
+            )?.[key];
             if (propertySchema && propertySchema.required !== true) {
               propertySchema.required = true;
             }

@@ -59,17 +59,17 @@ describe('useKanbanDrag', () => {
   });
 
   describe('sensors', () => {
-    /* `SensorOptions` is the empty base type, so the concrete constraints each
-       sensor was configured with have to be asserted back in. */
+    // Dnd Kit exposes the options through its empty SensorOptions base type.
     interface PointerSensorOptions {
       activationConstraint?: { delay?: number; tolerance?: number; distance?: number };
       bypassActivationConstraint?: (args: { event: { target: EventTarget } }) => boolean;
     }
 
-    const findSensor = (sensors: UseKanbanDragResult<never>['sensors'], type: unknown) =>
-      sensors.find((descriptor) => descriptor.sensor === type)?.options as
-        | PointerSensorOptions
-        | undefined;
+    const findSensor = (
+      sensors: UseKanbanDragResult<never>['sensors'],
+      type: unknown,
+    ): PointerSensorOptions | undefined =>
+      sensors.find((descriptor) => descriptor.sensor === type)?.options;
 
     it('should arm a touch drag only after a hold, so a swipe still scrolls', () => {
       const { result } = setupDrag({ externalItems: ITEMS, columns: COLUMNS });

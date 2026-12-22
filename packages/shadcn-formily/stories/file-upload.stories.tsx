@@ -1,8 +1,8 @@
 /* eslint-disable no-console */
 /* eslint-disable no-alert */
 import type { Meta, StoryObj } from '@storybook/react';
+import type React from 'react';
 import type { FileUploadProps } from '../src';
-import React from 'react';
 import {
   createForm,
   FileUpload,

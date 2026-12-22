@@ -1,8 +1,8 @@
 /* eslint-disable no-console */
 /* eslint-disable no-alert */
 import type { Meta, StoryObj } from '@storybook/react';
+import type React from 'react';
 import type { AvatarUploadProps } from '../src';
-import React from 'react';
 import { AvatarUpload, createForm, Form, JsonSchemaFormExtended } from '../src';
 import { SchemaFieldExtended } from '../src/components/schema-field';
 import { stripExif } from './utils';

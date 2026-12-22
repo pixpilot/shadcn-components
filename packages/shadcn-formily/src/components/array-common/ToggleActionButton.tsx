@@ -1,7 +1,7 @@
-import type { ActionContext, ToggleAction } from '../array-base';
+import type React from 'react';
 
+import type { ActionContext, ToggleAction } from '../array-base';
 import { Button, cn } from '@pixpilot/shadcn-ui';
-import React from 'react';
 
 export const ToggleActionButton: React.FC<{
   action: ToggleAction;

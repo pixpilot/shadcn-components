@@ -1,8 +1,8 @@
 'use client';
 
 import type { ComponentProps } from 'react';
+import type React from 'react';
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
-import React from 'react';
 
 // import '@internal/tailwind/globals.css';
 

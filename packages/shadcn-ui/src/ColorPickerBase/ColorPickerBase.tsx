@@ -44,8 +44,7 @@ const ColorPickerBase: React.FC<ColorPickerBaseProps> = (props) => {
 
   const [open, setOpen] = useState<boolean>(false);
 
-  const resolvedSections = (sections ??
-    DEFAULT_SECTIONS) as ReadonlyArray<ColorPickerBaseSection>;
+  const resolvedSections = sections ?? DEFAULT_SECTIONS;
 
   let colors = presetColors || COMMON_COLORS;
 

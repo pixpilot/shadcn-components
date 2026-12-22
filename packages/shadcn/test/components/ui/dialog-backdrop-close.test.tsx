@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 import { render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DialogContent } from '../../../src/components/ui/dialog';

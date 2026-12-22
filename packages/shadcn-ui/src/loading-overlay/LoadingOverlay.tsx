@@ -1,8 +1,9 @@
 /* eslint-disable ts/strict-boolean-expressions */
 'use client';
+import type React from 'react';
 import { cn } from '@pixpilot/shadcn';
 import { Loader2 } from 'lucide-react';
-import React, { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { useDelayedVisibility } from '../hooks';
 
 const DEFAULT_DELAY = 0;

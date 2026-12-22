@@ -1,7 +1,7 @@
 import type { ArrayField as FormilyArrayField } from '@formily/core';
+import type React from 'react';
 import { observer, useField, useFieldSchema } from '@formily/react';
 import { cn } from '@pixpilot/shadcn';
-import React from 'react';
 import { getArrayItemInfo } from '../../utils';
 import { useArrayComponents } from '../array-base';
 import { SortableContainer } from '../array-sortable';

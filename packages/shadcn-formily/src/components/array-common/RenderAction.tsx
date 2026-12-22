@@ -1,4 +1,5 @@
 import type { Schema } from '@formily/react';
+import type React from 'react';
 import type {
   ActionContext,
   ActionItem,
@@ -8,7 +9,6 @@ import type {
 } from '../array-base';
 import type { IArrayBaseContext } from '../array-base/array-context';
 import { Button } from '@pixpilot/shadcn-ui';
-import React from 'react';
 import { RenderBuiltInOperation } from './RenderBuiltInOperation';
 import { ToggleActionButton } from './ToggleActionButton';
 
@@ -21,9 +21,7 @@ export interface RenderActionProps {
   ) => boolean;
   isDisabled: (
     disabled:
-      | OperationOverride['disabled']
-      | CustomAction['disabled']
-      | ToggleAction['disabled'],
+      OperationOverride['disabled'] | CustomAction['disabled'] | ToggleAction['disabled'],
     ctx: ActionContext,
   ) => boolean;
   index: number;

@@ -85,8 +85,7 @@ interface KanbanFilter<T = Record<string, unknown>> {
 }
 
 type KanbanFilters<T> =
-  | KanbanFilter<T>[]
-  | ((column: KanbanColumn) => KanbanFilter<T>[] | undefined);
+  KanbanFilter<T>[] | ((column: KanbanColumn) => KanbanFilter<T>[] | undefined);
 
 interface KanbanFilterChangeEvent<T = Record<string, unknown>> {
   column: KanbanColumn;

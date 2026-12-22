@@ -39,7 +39,7 @@ function coerceToggleGroupValueArray(input: unknown): ToggleGroupValue[] {
     return [];
   }
 
-  return input.filter(isToggleGroupValue) as ToggleGroupValue[];
+  return input.filter(isToggleGroupValue);
 }
 
 /**

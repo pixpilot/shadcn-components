@@ -55,7 +55,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import * as React from 'react';
+import type * as React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {

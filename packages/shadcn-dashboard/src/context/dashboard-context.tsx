@@ -1,6 +1,7 @@
 'use client';
 
-import React, { createContext, use, useMemo, useState } from 'react';
+import type React from 'react';
+import { createContext, use, useMemo, useState } from 'react';
 
 export interface DashboardProps {
   children: React.ReactNode;

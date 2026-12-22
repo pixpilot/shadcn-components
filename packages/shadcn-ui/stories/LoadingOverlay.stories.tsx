@@ -160,7 +160,7 @@ export const DelayedLoader: Story = {
     placement: 'center',
     inDelay: 1000, // 1 second delay
   },
-  render: function DelayedLoader(args) {
+  render: function DelayedLoaderDemo(args) {
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
@@ -191,7 +191,7 @@ export const OutDelayedLoader: Story = {
     outDelay: OUT_DELAY,
     message: 'Finishing up...',
   },
-  render: function OutDelayedLoader(args) {
+  render: function OutDelayedLoaderDemo(args) {
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
@@ -374,7 +374,7 @@ export const ContainerScope: Story = {
     show: true,
     scope: 'container',
   },
-  render: function ContainerScope(args) {
+  render: function ContainerScopeDemo(args) {
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
@@ -407,7 +407,7 @@ export const ContainerScopeWithScrollbar: Story = {
     show: true,
     scope: 'container',
   },
-  render: function ContainerScopeWithScrollbar(args) {
+  render: function ContainerScopeWithScrollbarDemo(args) {
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {

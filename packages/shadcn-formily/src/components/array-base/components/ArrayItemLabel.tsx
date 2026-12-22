@@ -1,5 +1,5 @@
+import type React from 'react';
 import { observer, useField } from '@formily/react';
-import React from 'react';
 import { useLabel } from '../../../hooks';
 import { useIndex } from '../array-context';
 

@@ -1,9 +1,9 @@
 import type { Field } from '@formily/core';
 import type { FileUploadInlineProps as ShadcnFileUploadInlineProps } from '@pixpilot/shadcn-ui';
+import type React from 'react';
 import type { FormilyUploadProps } from './map-upload-props';
 import { connect, mapProps } from '@formily/react';
 import { FileUploadInline as ShadcnFileUploadInline } from '@pixpilot/shadcn-ui';
-import React from 'react';
 import { mapUploadProps } from './map-upload-props';
 import { useFileUploadFeedback } from './use-file-upload-feedback';
 

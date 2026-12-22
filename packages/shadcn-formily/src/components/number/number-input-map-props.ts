@@ -44,7 +44,7 @@ export function mapNumberInputProps(
       if (!Number.isNaN(nextValue)) {
         field.onInput(nextValue).catch(() => {});
       } else {
-        field.onInput(raw as unknown as number).catch(() => {});
+        field.onInput(raw).catch(() => {});
       }
     },
   };
