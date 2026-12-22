@@ -1,5 +1,15 @@
 # @pixpilot/shadcn-auth
 
+## 2.1.3
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies [6286729]
+  - @pixpilot/shadcn@2.5.0
+  - @pixpilot/shadcn-ui@3.22.0
+
 ## 2.1.2
 
 ### Patch Changes

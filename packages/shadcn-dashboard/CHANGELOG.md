@@ -1,5 +1,15 @@
 # @pixpilot/shadcn-dashboard
 
+## 0.1.5
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies [6286729]
+  - @pixpilot/shadcn@2.5.0
+  - @pixpilot/shadcn-ui@3.22.0
+
 ## 0.1.4
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @pixpilot/shadcn
 
+## 2.5.0
+
+### Minor Changes
+
+- add new components and update exports
+- 6286729: Add the shadcn/ui `Progress`, `Skeleton`, `Collapsible` (`CollapsibleTrigger`, `CollapsibleContent`) and `ScrollArea` (`ScrollBar`) components, on `radix-ui`. `Progress` passes its `value` to the Radix root, so the bar reports `aria-valuenow`.
+
 ## 2.4.1
 
 ### Patch Changes
