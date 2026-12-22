@@ -1,5 +1,12 @@
 # @pixpilot/shadcn-ui
 
+## 3.24.0
+
+### Minor Changes
+
+- add MCP registry and server for dashboard components
+- aba7eb4: Add `CollapsibleGroup`: a labelled group with an optional icon that opens and closes on click, with its content indented along a line. Groups can be nested.
+
 ## 3.23.0
 
 ### Minor Changes

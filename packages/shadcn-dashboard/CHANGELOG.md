@@ -1,5 +1,29 @@
 # @pixpilot/shadcn-dashboard
 
+## 0.2.0
+
+### Minor Changes
+
+- add collapsible sidebar
+- add MCP registry and server for dashboard components
+- 903de8f: The desktop sidebar has a button at the top that shrinks it to icons. Hovering an icon shows its label; groups and items with nested pages open a panel to the right, and the user menu becomes the avatar. The logo stays visible, and the browser remembers the choice.
+
+  `Dashboard` accepts `isSidebarCollapsed`, `defaultSidebarCollapsed`, `onSidebarCollapsedChange` and `sidebarStorageKey`, and `useDashboard` returns the state. Custom sidebar content can use `useIsInCollapsedSidebar` to fit the narrow sidebar.
+
+- aba7eb4: Add `DashboardUserMenu` with `DashboardUserMenuItem`, `DashboardUserMenuRow` and `DashboardUserMenuSeparator`: the user's name at the foot of the sidebar opens a panel above it that holds account items, the theme toggle and log out.
+
+  `DashboardSidebarTop` now fills the sidebar and scrolls on its own, and `DashboardSidebarBottom` stays in view below it, on desktop and in the mobile sheet. The bottom section has a divider and less spacing above it.
+
+  Add a stdio MCP server (`npx -y @pixpilot/shadcn-dashboard`) that lists, searches and documents the dashboard components for coding assistants.
+
+  `DashboardNavigationButtons` accepts `DashboardItemGroup` entries: groups of items that open and close on click, and open by themselves when they hold the current page. Items can have a `description` as a second line. Code that reads `DashboardNavProps['items']` now has to handle groups.
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies [aba7eb4]
+  - @pixpilot/shadcn-ui@3.24.0
+
 ## 0.1.6
 
 ### Patch Changes
