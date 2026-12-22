@@ -4,7 +4,6 @@ import type { KanbanFilter } from './types';
 
 import { cn, Popover, PopoverContent, PopoverTrigger } from '@pixpilot/shadcn-ui';
 import { Check, Filter } from 'lucide-react';
-import React from 'react';
 
 interface ColumnFilterButtonProps<T> {
   /** Filters available for this column. */

@@ -1,7 +1,6 @@
 import type { DashboardItem } from '../src/components/DashboardNavigation';
 
 import { fireEvent, render, screen } from '@testing-library/react';
-import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { DashboardNavigationButtons } from '../src/components/DashboardNavigation';
 

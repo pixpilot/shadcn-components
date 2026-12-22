@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
 import { PlusIcon } from 'lucide-react';
-import * as React from 'react';
 
 import { Button } from '../src/button';
 import { ButtonGroup } from '../src/button-group';

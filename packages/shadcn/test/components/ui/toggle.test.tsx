@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
-import React from 'react';
 import { Toggle } from '../../../src/components/ui/toggle';
 
 describe('toggle', () => {

@@ -1,7 +1,6 @@
 'use client';
 
 import type { UseFileUploadStoreResult } from '../file-upload/hooks/use-file-upload-store';
-import type { FileUploadCallbacks } from '../file-upload/types';
 import type { FileUploadRootProps } from './types';
 import {
   cn,

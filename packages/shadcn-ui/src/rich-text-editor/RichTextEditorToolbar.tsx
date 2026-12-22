@@ -1,5 +1,4 @@
 import type { Editor } from '@tiptap/core';
-import type { PredefinedToolbarOption } from './predefined-toolbar-items';
 import type { RichTextEditorSlots, ToolbarItems } from './RichTextEditor';
 
 import type { ToolbarButtonTooltipMode } from './ToolbarButton';

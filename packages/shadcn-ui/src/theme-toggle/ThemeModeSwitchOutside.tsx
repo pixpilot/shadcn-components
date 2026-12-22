@@ -2,7 +2,6 @@
 
 import { cn, Switch } from '@pixpilot/shadcn';
 import { MoonIcon, SunIcon } from 'lucide-react';
-import React from 'react';
 
 const DEFAULT_ICON_SIZE = 16;
 

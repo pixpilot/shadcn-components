@@ -1,5 +1,5 @@
 import type { UseFileUploadStoreResult } from './hooks/use-file-upload-store';
-import type { FileUploadCallbacks, FileUploadProps } from './types';
+import type { FileUploadProps } from './types';
 import { cn, FileUploadDropzone, FileUpload as OrgFileUpload } from '@pixpilot/shadcn';
 import { Upload } from 'lucide-react';
 import * as React from 'react';

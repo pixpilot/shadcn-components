@@ -9,7 +9,6 @@ import {
   DropdownMenuTrigger,
 } from '@pixpilot/shadcn';
 import { Check, Monitor, Moon, Sun } from 'lucide-react';
-import React from 'react';
 import { getId } from '../utils';
 
 export interface ThemeModeDropdownProps {

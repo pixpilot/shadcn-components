@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import React from 'react';
 import { createForm, Form } from '../src';
 import { JsonSchemaFormExtended } from '../src/components/json-schema-form-renderer';
 import { handleUpload } from './utils/file-upload';

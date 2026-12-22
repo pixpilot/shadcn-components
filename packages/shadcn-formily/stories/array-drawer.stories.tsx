@@ -3,7 +3,6 @@
 
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from '@pixpilot/shadcn';
-import React from 'react';
 
 import { createForm, Form, SchemaField } from '../src';
 import { createStories } from './array-stories';

@@ -10,7 +10,6 @@
 
 import { useSortable } from '@dnd-kit/sortable';
 import { act } from '@testing-library/react';
-import React from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';

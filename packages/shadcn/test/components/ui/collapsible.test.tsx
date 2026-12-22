@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import React from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../../src';
 
 describe('collapsible', () => {

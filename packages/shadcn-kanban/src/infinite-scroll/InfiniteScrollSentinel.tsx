@@ -4,7 +4,6 @@ import type { InfiniteScrollSentinelProps } from './types';
 
 import { cn } from '@pixpilot/shadcn-ui';
 import { Loader2 } from 'lucide-react';
-import React from 'react';
 import { useIntersectionObserver } from './use-intersection-observer';
 
 function DefaultLoading() {

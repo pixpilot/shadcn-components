@@ -1,6 +1,6 @@
 'use client';
 
-import type { ColorPickerBaseProps, ColorPickerBaseSection } from './types';
+import type { ColorPickerBaseProps } from './types';
 import { useCallback, useState } from 'react';
 import { COMMON_COLORS } from './color-palette';
 import { ColorPickerCompactControls } from './ColorPickerCompactControls';
