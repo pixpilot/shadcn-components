@@ -26,6 +26,7 @@ Peers: `react` and `react-dom` 18 or 19. Styling needs Tailwind CSS v4 with your
 | `DashboardSidebarUser`                                                        | Avatar, name, subtitle and an actions row that is always shown.          |
 | `DashboardPageContent`, `DashboardPageHeader`, `DashboardCard`                | Page width, page header, section card.                                   |
 | `DashboardProvider`, `useDashboard`                                           | Sidebar state, for custom pieces.                                        |
+| `useIsInCollapsedSidebar`                                                     | Whether custom content sits in the icons-only sidebar.                   |
 | `getInitials`                                                                 | Avatar initials helper.                                                  |
 
 ## Usage
@@ -97,6 +98,28 @@ import {
 - `DashboardUserMenu` takes any children. An existing `<DashboardNavigationButtons location="bottom" />` can move inside it unchanged.
 - `DashboardUserMenuItem`, nav items and links close the menu, and the sidebar sheet on mobile. Controls in a `DashboardUserMenuRow` leave it open.
 - Use `<DashboardUserMenuItem asChild><Link href="…">…</Link></DashboardUserMenuItem>` for real links.
+
+### Collapsed sidebar
+
+The button at the top of the desktop sidebar shrinks it to icons:
+
+- Hovering or focusing an icon shows its label.
+- An item navigates on click. A group, or an item with `children`, opens a panel to the right with its entries.
+- The user menu becomes the avatar. The mobile sheet always shows labels.
+
+Give every top-level item and group an `icon`; without one, the first letter of its label shows.
+
+The `logo` stays visible above the icons.
+
+The browser remembers the user's choice in `localStorage`, under `sidebarStorageKey`; give each dashboard its own key if one site has several. `defaultSidebarCollapsed` sets the state before the first choice. Server-rendered pages show that default until they hydrate.
+
+To store the state yourself, e.g. per account, control it:
+
+```tsx
+<Dashboard isSidebarCollapsed={isCollapsed} onSidebarCollapsedChange={setIsCollapsed}>
+```
+
+Custom sidebar content can adapt with `useIsInCollapsedSidebar()`.
 
 ### Navigation items
 

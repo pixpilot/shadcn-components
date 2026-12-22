@@ -14,8 +14,14 @@ import { cn } from '@pixpilot/shadcn-ui';
 import { ChevronsUpDown } from 'lucide-react';
 import { useState } from 'react';
 
+import {
+  SidebarCollapsedContext,
+  useIsInCollapsedSidebar,
+} from '../context/sidebar-collapsed-context';
 import { isNavigationClick } from '../utils/is-navigation-click';
+import { COLLAPSED_PANEL_OFFSET } from './collapsed-panel-offset';
 import { DashboardUserIdentity } from './DashboardUserIdentity';
+import { SidebarTooltip } from './SidebarTooltip';
 
 export interface DashboardUserMenuProps
   extends
@@ -32,7 +38,8 @@ export interface DashboardUserMenuProps
 
 /**
  * The user's name at the foot of the sidebar, as a button that opens a panel
- * above it holding the account items. Items and links close the panel; other
+ * above it holding the account items. In the collapsed sidebar only the avatar
+ * shows, and the panel opens to its right. Items and links close the panel; other
  * controls, such as a theme toggle, leave it open.
  *
  * A popover rather than a dropdown menu: a `menu` role allows only menu items,
@@ -49,34 +56,44 @@ export const DashboardUserMenu: React.FC<DashboardUserMenuProps> = ({
   ...props
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const isCollapsed = useIsInCollapsedSidebar();
+  const displayName = isLoading ? fallbackName : (name ?? fallbackName);
 
   return (
     // Modal so the panel can scroll while the mobile sheet locks scrolling.
     <Popover open={isOpen} onOpenChange={setIsOpen} modal>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          aria-label={isLoading ? fallbackName : undefined}
-          {...props}
-          className={cn(
-            'data-[state=open]:bg-accent h-auto w-full justify-between gap-2 px-2 py-1 text-left font-normal',
-            className,
-          )}
-        >
-          <DashboardUserIdentity
-            name={name}
-            fallbackName={fallbackName}
-            subtitle={subtitle}
-            isLoading={isLoading}
-          />
-          <ChevronsUpDown className="text-muted-foreground" aria-hidden="true" />
-        </Button>
-      </PopoverTrigger>
+      <SidebarTooltip label={displayName} disabled={!isCollapsed || isOpen}>
+        <PopoverTrigger asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            aria-label={isLoading || isCollapsed ? displayName : undefined}
+            {...props}
+            className={cn(
+              'h-auto w-full justify-between gap-2 px-2 py-1 text-left font-normal',
+              isOpen && 'bg-accent',
+              className,
+              isCollapsed && 'w-auto self-center p-1',
+            )}
+          >
+            <DashboardUserIdentity
+              name={name}
+              fallbackName={fallbackName}
+              subtitle={subtitle}
+              isLoading={isLoading}
+              avatarOnly={isCollapsed}
+            />
+            {!isCollapsed && (
+              <ChevronsUpDown className="text-muted-foreground" aria-hidden="true" />
+            )}
+          </Button>
+        </PopoverTrigger>
+      </SidebarTooltip>
 
       <PopoverContent
-        side="top"
-        align="start"
+        side={isCollapsed ? 'right' : 'top'}
+        align={isCollapsed ? 'end' : 'start'}
+        sideOffset={isCollapsed ? COLLAPSED_PANEL_OFFSET : undefined}
         collisionPadding={8}
         aria-label="Account menu"
         className={cn(
@@ -87,7 +104,7 @@ export const DashboardUserMenu: React.FC<DashboardUserMenuProps> = ({
           if (isNavigationClick(event)) setIsOpen(false);
         }}
       >
-        {children}
+        <SidebarCollapsedContext value={false}>{children}</SidebarCollapsedContext>
       </PopoverContent>
     </Popover>
   );

@@ -12,8 +12,30 @@ export const meta: ComponentMeta<DashboardOwnProps> = {
   htmlElement: 'div',
   props: defineProps<DashboardOwnProps>({
     logo: {
-      description: 'Shown beside the sidebar title on desktop, usually a DashboardLogo.',
+      description:
+        'Shown beside the sidebar title on desktop, and above the icons when the sidebar is collapsed; usually a DashboardLogo.',
       type: 'React.ReactNode',
+    },
+    isSidebarCollapsed: {
+      description:
+        'Whether the desktop sidebar is shrunk to its icons. Use with onSidebarCollapsedChange to control the state; it is then not saved in the browser.',
+      type: 'boolean',
+    },
+    defaultSidebarCollapsed: {
+      description:
+        'The state until the user first collapses or expands the sidebar; the choice is then remembered in localStorage.',
+      type: 'boolean',
+      defaultValue: 'false',
+    },
+    onSidebarCollapsedChange: {
+      description: 'Called when the user collapses or expands the sidebar.',
+      type: '(isCollapsed: boolean) => void',
+    },
+    sidebarStorageKey: {
+      description:
+        'The localStorage key that remembers whether the sidebar is collapsed. Set it when one site has several dashboards.',
+      type: 'string',
+      defaultValue: '"dashboard-sidebar-collapsed"',
     },
   }),
   examples: [
@@ -44,7 +66,7 @@ export const meta: ComponentMeta<DashboardOwnProps> = {
   ],
   notes: [
     'DashboardContent is the right-hand column; DashboardHeader (optional, right-aligns its children) and the scrolling DashboardMain go inside it. All three take standard div props.',
-    'useDashboard returns { isSidebarOpen, setIsSidebarOpen, logo } for custom pieces inside Dashboard. DashboardProvider is that context on its own; Dashboard already includes it.',
+    'useDashboard returns { isSidebarOpen, setIsSidebarOpen, isSidebarCollapsed, setIsSidebarCollapsed, logo } for custom pieces inside Dashboard. DashboardProvider is that context on its own; Dashboard already includes it.',
     'The package never routes or signs out by itself: pass router calls, user and brand in.',
   ],
   related: [

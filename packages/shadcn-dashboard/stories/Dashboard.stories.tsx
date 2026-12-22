@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import type { DashboardItem, DashboardNavProps } from '../src';
+import type { DashboardItem, DashboardNavProps, DashboardProps } from '../src';
 import { ThemeModeSwitchInside } from '@pixpilot/shadcn-ui';
 import {
   Briefcase,
@@ -11,6 +11,7 @@ import {
   KeyRound,
   LayoutDashboard,
   LogOut,
+  Settings,
   Shield,
   UserCog,
 } from 'lucide-react';
@@ -19,6 +20,7 @@ import {
   Dashboard,
   DashboardContent,
   DashboardHeader,
+  DashboardLogo,
   DashboardMain,
   DashboardNavigationButtons,
   DashboardSidebar,
@@ -98,11 +100,37 @@ function ThemeRow() {
   );
 }
 
-function DashboardExample({ items }: Pick<DashboardNavProps, 'items'>) {
+interface DashboardExampleProps
+  extends
+    Pick<DashboardNavProps, 'items'>,
+    Pick<DashboardProps, 'defaultSidebarCollapsed' | 'sidebarStorageKey'> {}
+
+/** A sample app icon; a real app passes its own. */
+function AppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-7">
+      <rect width="24" height="24" rx="6" className="fill-primary" />
+      <g className="fill-primary-foreground">
+        <rect x="6" y="6" width="5" height="12" rx="1.5" />
+        <rect x="13" y="6" width="5" height="5" rx="1.5" />
+        <rect x="13" y="13" width="5" height="5" rx="1.5" opacity="0.6" />
+      </g>
+    </svg>
+  );
+}
+
+function DashboardExample({ items, ...dashboardProps }: DashboardExampleProps) {
   const [pathname, setPathname] = useState('/overview');
 
   return (
-    <Dashboard>
+    <Dashboard
+      {...dashboardProps}
+      logo={
+        <DashboardLogo aria-label="Home" onClick={() => setPathname('/overview')}>
+          <AppIcon />
+        </DashboardLogo>
+      }
+    >
       <DashboardSidebar>
         <DashboardSidebarTop>
           <DashboardNavigationButtons
@@ -165,4 +193,31 @@ export const LongNavigation: Story = {
 /** Groups open and close on click; the one with the current page opens itself. */
 export const GroupedNavigation: Story = {
   render: () => <DashboardExample items={groupedItems} />,
+};
+
+const nestedItems: DashboardNavProps['items'] = [
+  ...groupedItems,
+  {
+    href: '/settings',
+    label: 'Settings',
+    icon: <Settings />,
+    children: [
+      { href: '/settings/profile', label: 'Profile', icon: null },
+      { href: '/settings/team', label: 'Team', icon: null },
+    ],
+  },
+];
+
+/**
+ * Shrunk to icons with the button at the top of the sidebar. Hover an icon for
+ * its label; groups and items with nested pages open a panel on click.
+ */
+export const CollapsedSidebar: Story = {
+  render: () => (
+    <DashboardExample
+      items={nestedItems}
+      defaultSidebarCollapsed
+      sidebarStorageKey="storybook-collapsed-sidebar"
+    />
+  ),
 };

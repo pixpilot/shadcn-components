@@ -15,21 +15,27 @@ export interface DashboardUserIdentityProps {
   isLoading?: boolean;
 }
 
+interface DashboardUserIdentityOwnProps extends DashboardUserIdentityProps {
+  /** Leaves out the name and subtitle, for the collapsed sidebar. */
+  avatarOnly?: boolean;
+}
+
 /**
  * Avatar, name and subtitle, shared by the static user block and the user menu.
  * Spans only, so it stays valid inside a `button`.
  */
-export const DashboardUserIdentity: React.FC<DashboardUserIdentityProps> = ({
+export const DashboardUserIdentity: React.FC<DashboardUserIdentityOwnProps> = ({
   name,
   fallbackName = 'Your account',
   subtitle,
   isLoading = false,
+  avatarOnly = false,
 }) => {
   if (isLoading) {
     return (
       <span className="flex min-w-0 flex-1 items-center gap-3" aria-busy="true">
         <span className="bg-muted h-8 w-8 shrink-0 animate-pulse rounded-full" />
-        <span className="bg-muted h-3 w-28 animate-pulse rounded" />
+        {!avatarOnly && <span className="bg-muted h-3 w-28 animate-pulse rounded" />}
       </span>
     );
   }
@@ -42,17 +48,21 @@ export const DashboardUserIdentity: React.FC<DashboardUserIdentityProps> = ({
         </AvatarFallback>
       </Avatar>
 
-      <span className="min-w-0 flex-1">
-        <span
-          className="block truncate text-sm leading-tight font-medium"
-          title={name ?? undefined}
-        >
-          {name ?? fallbackName}
+      {!avatarOnly && (
+        <span className="min-w-0 flex-1">
+          <span
+            className="block truncate text-sm leading-tight font-medium"
+            title={name ?? undefined}
+          >
+            {name ?? fallbackName}
+          </span>
+          {subtitle != null && (
+            <span className="text-muted-foreground block truncate text-xs">
+              {subtitle}
+            </span>
+          )}
         </span>
-        {subtitle != null && (
-          <span className="text-muted-foreground block truncate text-xs">{subtitle}</span>
-        )}
-      </span>
+      )}
     </span>
   );
 };

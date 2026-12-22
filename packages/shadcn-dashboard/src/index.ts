@@ -7,4 +7,5 @@ export * from './components/DashboardPageHeader';
 export * from './components/DashboardSidebarUser';
 export * from './components/DashboardUserMenu';
 export * from './context/dashboard-context';
+export { useIsInCollapsedSidebar } from './context/sidebar-collapsed-context';
 export * from './utils/get-initials';

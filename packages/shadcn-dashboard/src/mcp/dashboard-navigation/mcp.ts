@@ -66,6 +66,7 @@ export const meta: ComponentMeta<DashboardNavOwnProps> = {
     },
   ],
   notes: [
+    'Give every top-level item and group an icon: it is all the collapsed sidebar shows. Without one it shows the first letter of the label.',
     'For a group outside navigation, use CollapsibleGroup from @pixpilot/shadcn-ui.',
     'Can also be placed inside a DashboardUserMenu; choosing an item closes it.',
   ],

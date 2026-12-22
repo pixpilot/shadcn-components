@@ -1,8 +1,18 @@
 'use client';
+import type { ButtonProps } from '@pixpilot/shadcn-ui';
 import type React from 'react';
+import { Popover, PopoverContent, PopoverTrigger } from '@pixpilot/shadcn';
 import { Button, cn, CollapsibleGroup } from '@pixpilot/shadcn-ui';
 
 import { useState } from 'react';
+
+import {
+  SidebarCollapsedContext,
+  useIsInCollapsedSidebar,
+} from '../context/sidebar-collapsed-context';
+import { isNavigationClick } from '../utils/is-navigation-click';
+import { COLLAPSED_PANEL_OFFSET } from './collapsed-panel-offset';
+import { SidebarTooltip } from './SidebarTooltip';
 
 export interface DashboardItem {
   href: string;
@@ -92,6 +102,86 @@ const DashboardNavButton: React.FC<DashboardNavButtonProps> = ({
   </Button>
 );
 
+interface DashboardNavIconButtonProps extends ButtonProps {
+  icon: React.ReactNode;
+  label: string;
+  isActive: boolean;
+}
+
+/** An entry of the collapsed sidebar; without an icon it shows its first letter. */
+const DashboardNavIconButton: React.FC<DashboardNavIconButtonProps> = ({
+  icon,
+  label,
+  isActive,
+  ...props
+}) => (
+  <Button
+    type="button"
+    {...props}
+    variant="ghost"
+    size="icon"
+    aria-label={label}
+    className={cn(
+      '!rounded-md',
+      isActive
+        ? '!bg-primary/10 text-primary hover:text-primary'
+        : 'text-muted-foreground hover:bg-muted aria-expanded:bg-muted',
+    )}
+  >
+    {icon ?? <span aria-hidden="true">{label.trim().charAt(0).toUpperCase()}</span>}
+  </Button>
+);
+
+interface DashboardNavFlyoutProps {
+  icon: React.ReactNode;
+  label: string;
+  isActive: boolean;
+  children: React.ReactNode;
+}
+
+/**
+ * Collapsed sidebar only: an icon that opens the entries behind it in a panel to
+ * its right. It opens on click, so it also works with touch and the keyboard.
+ */
+const DashboardNavFlyout: React.FC<DashboardNavFlyoutProps> = ({
+  icon,
+  label,
+  isActive,
+  children,
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <SidebarTooltip label={label} disabled={isOpen}>
+        <PopoverTrigger asChild>
+          <DashboardNavIconButton icon={icon} label={label} isActive={isActive} />
+        </PopoverTrigger>
+      </SidebarTooltip>
+
+      <PopoverContent
+        side="right"
+        align="start"
+        sideOffset={COLLAPSED_PANEL_OFFSET}
+        collisionPadding={8}
+        aria-label={label}
+        className="flex max-h-(--radix-popover-content-available-height) w-56 flex-col gap-1 overflow-y-auto p-1"
+        onClick={(event) => {
+          if (isNavigationClick(event)) setIsOpen(false);
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="text-muted-foreground truncate px-4 py-1.5 text-xs font-medium"
+        >
+          {label}
+        </div>
+        <SidebarCollapsedContext value={false}>{children}</SidebarCollapsedContext>
+      </PopoverContent>
+    </Popover>
+  );
+};
+
 interface DashboardNavItemProps {
   item: DashboardItem;
   pathname: string;
@@ -105,6 +195,40 @@ const DashboardNavItem: React.FC<DashboardNavItemProps> = ({
   onItemClick,
 }) => {
   const isActive = isItemActive(item, pathname);
+  const isCollapsed = useIsInCollapsedSidebar();
+  const hasChildren = item.children != null && item.children.length > 0;
+
+  if (isCollapsed && !hasChildren) {
+    return (
+      <SidebarTooltip label={item.label}>
+        <DashboardNavIconButton
+          icon={item.icon}
+          label={item.label}
+          isActive={isActive}
+          aria-current={isActive ? 'page' : undefined}
+          data-dashboard-nav-item=""
+          onClick={() => onItemClick?.(item)}
+        />
+      </SidebarTooltip>
+    );
+  }
+
+  if (isCollapsed) {
+    // The panel lists the item's own page first: its icon no longer leads there.
+    return (
+      <DashboardNavFlyout icon={item.icon} label={item.label} isActive={isActive}>
+        {[item, ...(item.children ?? [])].map((entry) => (
+          <DashboardNavButton
+            key={entry.href}
+            item={entry}
+            isActive={isItemActive(entry, pathname)}
+            onItemClick={onItemClick}
+          />
+        ))}
+      </DashboardNavFlyout>
+    );
+  }
+
   const children = isActive ? item.children : undefined;
 
   return (
@@ -139,6 +263,7 @@ const DashboardNavGroup: React.FC<DashboardNavGroupProps> = ({
   pathname,
   onItemClick,
 }) => {
+  const isCollapsed = useIsInCollapsedSidebar();
   const hasActiveItem = group.items.some((item) => isItemActive(item, pathname));
   const [isOpen, setIsOpen] = useState(group.defaultOpen === true || hasActiveItem);
   const [hadActiveItem, setHadActiveItem] = useState(hasActiveItem);
@@ -148,6 +273,23 @@ const DashboardNavGroup: React.FC<DashboardNavGroupProps> = ({
   if (hasActiveItem !== hadActiveItem) {
     setHadActiveItem(hasActiveItem);
     if (hasActiveItem) setIsOpen(true);
+  }
+
+  const items = group.items.map((item) => (
+    <DashboardNavItem
+      key={item.href}
+      item={item}
+      pathname={pathname}
+      onItemClick={onItemClick}
+    />
+  ));
+
+  if (isCollapsed) {
+    return (
+      <DashboardNavFlyout icon={group.icon} label={group.label} isActive={hasActiveItem}>
+        {items}
+      </DashboardNavFlyout>
+    );
   }
 
   return (
@@ -162,14 +304,7 @@ const DashboardNavGroup: React.FC<DashboardNavGroupProps> = ({
         hasActiveItem && !isOpen && 'text-primary',
       )}
     >
-      {group.items.map((item) => (
-        <DashboardNavItem
-          key={item.href}
-          item={item}
-          pathname={pathname}
-          onItemClick={onItemClick}
-        />
-      ))}
+      {items}
     </CollapsibleGroup>
   );
 };
@@ -182,8 +317,13 @@ export const DashboardNavigationButtons: React.FC<DashboardNavProps> = ({
   className,
   ...props
 }) => {
+  const isCollapsed = useIsInCollapsedSidebar();
+
   return (
-    <div {...props} className={cn('flex flex-col gap-1', className)}>
+    <div
+      {...props}
+      className={cn('flex flex-col gap-1', isCollapsed && 'items-center', className)}
+    >
       {items.map((item) => {
         if (item.location !== location) return null;
 

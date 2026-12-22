@@ -4,10 +4,15 @@ import type React from 'react';
 import type { DashboardProps } from '../context/dashboard-context';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@pixpilot/shadcn';
 import { Button, cn } from '@pixpilot/shadcn-ui';
-import { Menu } from 'lucide-react';
+import { Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 
 import { DashboardProvider, useDashboard } from '../context/dashboard-context';
+import {
+  SidebarCollapsedContext,
+  useIsInCollapsedSidebar,
+} from '../context/sidebar-collapsed-context';
 import { isNavigationClick } from '../utils/is-navigation-click';
+import { SidebarTooltip } from './SidebarTooltip';
 
 const DashboardLayout: React.FC<React.HTMLAttributes<HTMLDivElement>> = (props) => {
   const { children, ...rest } = props;
@@ -44,11 +49,45 @@ const DashboardLayout: React.FC<React.HTMLAttributes<HTMLDivElement>> = (props) 
 
 export const Dashboard: React.FC<
   React.HTMLAttributes<HTMLDivElement> & DashboardProps
-> = ({ logo, ...props }) => {
+> = ({
+  logo,
+  isSidebarCollapsed,
+  defaultSidebarCollapsed,
+  onSidebarCollapsedChange,
+  sidebarStorageKey,
+  ...props
+}) => {
   return (
-    <DashboardProvider logo={logo}>
+    <DashboardProvider
+      logo={logo}
+      isSidebarCollapsed={isSidebarCollapsed}
+      defaultSidebarCollapsed={defaultSidebarCollapsed}
+      onSidebarCollapsedChange={onSidebarCollapsedChange}
+      sidebarStorageKey={sidebarStorageKey}
+    >
       <DashboardLayout {...props} />
     </DashboardProvider>
+  );
+};
+
+/** Shrinks the desktop sidebar to its icons and back. */
+const SidebarCollapseButton: React.FC<{ className?: string }> = ({ className }) => {
+  const { isSidebarCollapsed, setIsSidebarCollapsed } = useDashboard();
+  const label = isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar';
+
+  return (
+    <SidebarTooltip label={label}>
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon-sm"
+        aria-label={label}
+        className={cn('text-muted-foreground', className)}
+        onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+      >
+        {isSidebarCollapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
+      </Button>
+    </SidebarTooltip>
   );
 };
 
@@ -56,7 +95,7 @@ export const DashboardSidebar: React.FC<React.HTMLAttributes<HTMLDivElement>> = 
   children,
   ...props
 }) => {
-  const { isSidebarOpen, setIsSidebarOpen, logo } = useDashboard();
+  const { isSidebarOpen, setIsSidebarOpen, isSidebarCollapsed, logo } = useDashboard();
 
   /**
    * Dismisses the mobile sidebar once the click that navigates away has been
@@ -82,15 +121,27 @@ export const DashboardSidebar: React.FC<React.HTMLAttributes<HTMLDivElement>> = 
       <aside
         {...props}
         className={cn(
-          'border-border bg-card hidden h-full w-64 shrink-0 flex-col overflow-y-auto border-r p-4 pb-2 md:flex',
+          'border-border bg-card hidden h-full w-64 shrink-0 flex-col overflow-x-hidden overflow-y-auto border-r p-4 pb-2 transition-[width] duration-200 motion-reduce:transition-none md:flex',
           props.className,
+          // Last, so a custom width applies to the expanded sidebar only.
+          isSidebarCollapsed && 'w-16 px-2',
         )}
       >
-        <div className="mb-4 ml-3 flex shrink-0 items-start gap-2">
+        <div
+          className={cn(
+            'mb-4 flex shrink-0 items-center gap-2',
+            isSidebarCollapsed ? 'flex-col' : 'ml-3',
+          )}
+        >
           {logo != null && logo}
-          <div className="text-lg font-semibold">Dashboard</div>
+          {!isSidebarCollapsed && (
+            <div className="min-w-0 truncate text-lg font-semibold">Dashboard</div>
+          )}
+          <SidebarCollapseButton className={isSidebarCollapsed ? undefined : 'ml-auto'} />
         </div>
-        {children}
+        <SidebarCollapsedContext value={isSidebarCollapsed}>
+          {children}
+        </SidebarCollapsedContext>
       </aside>
 
       <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
@@ -121,13 +172,17 @@ export const DashboardSidebarTop: React.FC<React.HTMLAttributes<HTMLDivElement>>
   children,
   ...props
 }) => {
+  const isCollapsed = useIsInCollapsedSidebar();
+
   return (
     <div
       {...props}
       className={cn(
         // Negative margins put the scrollbar 2px from the sidebar's edge, in its
         // padding, and leave room for focus rings, which scrolling clips.
-        '-mt-1 -mr-3.5 -ml-2 flex min-h-32 flex-1 flex-col gap-2 overflow-y-auto py-1 pr-1 pl-2 [scrollbar-gutter:stable] [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]',
+        '-mt-1 -mr-3.5 -ml-2 flex min-h-32 flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto py-1 pr-1 pl-2 [scrollbar-gutter:stable] [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]',
+        // No room for a scrollbar beside the icons; it still scrolls.
+        isCollapsed && 'mx-0 px-1 [scrollbar-gutter:auto] [scrollbar-width:none]',
         props.className,
       )}
     >
