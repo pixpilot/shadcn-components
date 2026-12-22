@@ -1,5 +1,19 @@
 # @pixpilot/formily-shadcn
 
+## 2.3.0
+
+### Minor Changes
+
+- add segmented control
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies [7dd5e49]
+  - @pixpilot/shadcn@2.6.0
+  - @pixpilot/shadcn-ui@3.23.0
+
 ## 2.2.28
 
 ### Patch Changes
