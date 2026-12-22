@@ -1,5 +1,17 @@
 # @pixpilot/shadcn
 
+## 2.6.0
+
+### Minor Changes
+
+- add segmented control
+
+### Patch Changes
+
+- 7dd5e49: Add `SegmentedControl` and `SegmentedControlItem`: a compact pill-shaped switch between a few choices, where one is always chosen. `onValueChange` is typed to the union of `value` and never gets an empty value.
+
+  Require a Radix Slider version that supports `thumbAlignment` and `preserveThumbOrder`.
+
 ## 2.5.0
 
 ### Minor Changes
