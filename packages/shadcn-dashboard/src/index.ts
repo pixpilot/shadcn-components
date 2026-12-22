@@ -5,5 +5,6 @@ export * from './components/DashboardNavigation';
 export * from './components/DashboardPageContent';
 export * from './components/DashboardPageHeader';
 export * from './components/DashboardSidebarUser';
+export * from './components/DashboardUserMenu';
 export * from './context/dashboard-context';
 export * from './utils/get-initials';

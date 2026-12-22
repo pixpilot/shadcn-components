@@ -19,44 +19,45 @@ import { meta as CardMeta7 } from '../card/mcp';
 import { meta as CircleLoaderMeta8 } from '../circle-loader/mcp';
 import { meta as CloseButtonAbsoluteMeta9 } from '../close-button-absolute/mcp';
 import { meta as CloseButtonRoundedMeta10 } from '../close-button-rounded/mcp';
-import { meta as ColorPickerMeta11 } from '../ColorPicker/mcp';
-import { meta as ColorPickerBaseMeta12 } from '../ColorPickerBase/mcp';
-import { meta as ColorSelectMeta13 } from '../color-select/mcp';
-import { meta as ComboboxMeta14 } from '../combobox/mcp';
-import { meta as ConfirmationDialogMeta15 } from '../confirmation-dialog/mcp';
-import { meta as ContentCardMeta16 } from '../content-card/mcp';
-import { meta as DatePickerMeta17 } from '../date-picker/mcp';
-import { meta as DialogMeta18 } from '../dialog/mcp';
-import { meta as DrawerMeta19 } from '../drawer/mcp';
-import { meta as FileUploadMeta20 } from '../file-upload/mcp';
-import { meta as FileUploadInlineMeta21 } from '../file-upload-inline/mcp';
-import { meta as FileUploadRootMeta22 } from '../file-upload-root/mcp';
-import { meta as IconPickerMeta23 } from '../icon-selector/mcp';
-import { meta as IconToggleMeta24 } from '../icon-toggle/mcp';
-import { meta as InputMeta25 } from '../input/mcp';
-import { meta as LayoutMeta26 } from '../layout/mcp';
-import { meta as LoadingOverlayMeta27 } from '../loading-overlay/mcp';
-import { meta as OverlayProviderMeta28 } from '../overlay-provider/mcp';
-import { meta as PaginationMeta29 } from '../pagination/mcp';
-import { meta as PopoverMeta30 } from '../popover/mcp';
-import { meta as RatingMeta31 } from '../rating/mcp';
-import { meta as registerDialogMeta32 } from '../dialog-registry/mcp';
-import { meta as registerDrawerMeta33 } from '../drawer-registry/mcp';
-import { meta as RichTextEditorMeta34 } from '../rich-text-editor/mcp';
-import { meta as ScaledPreviewMeta35 } from '../scaled-preview/mcp';
-import { meta as SegmentedControlMeta36 } from '../segmented-control/mcp';
-import { meta as SelectMeta37 } from '../select/mcp';
-import { meta as ShakeStylesMeta38 } from '../shake-styles/mcp';
-import { meta as SliderMeta39 } from '../slider/mcp';
-import { meta as TabsMeta40 } from '../tabs/mcp';
-import { meta as TagsInputMeta41 } from '../tags-input/mcp';
-import { meta as ThemeModeToggleButtonMeta42 } from '../theme-toggle/mcp';
-import { meta as ThemeProviderMeta43 } from '../theme-provider/mcp';
-import { meta as ToastMeta44 } from '../toast/mcp';
-import { meta as ToggleButtonMeta45 } from '../toggle-button/mcp';
-import { meta as ToggleGroupMeta46 } from '../toggle-group/mcp';
-import { meta as TooltipMeta47 } from '../tooltip/mcp';
-import { meta as TypeToConfirmDialogMeta48 } from '../type-to-confirm-dialog/mcp';
+import { meta as CollapsibleGroupMeta11 } from '../collapsible-group/mcp';
+import { meta as ColorPickerMeta12 } from '../ColorPicker/mcp';
+import { meta as ColorPickerBaseMeta13 } from '../ColorPickerBase/mcp';
+import { meta as ColorSelectMeta14 } from '../color-select/mcp';
+import { meta as ComboboxMeta15 } from '../combobox/mcp';
+import { meta as ConfirmationDialogMeta16 } from '../confirmation-dialog/mcp';
+import { meta as ContentCardMeta17 } from '../content-card/mcp';
+import { meta as DatePickerMeta18 } from '../date-picker/mcp';
+import { meta as DialogMeta19 } from '../dialog/mcp';
+import { meta as DrawerMeta20 } from '../drawer/mcp';
+import { meta as FileUploadMeta21 } from '../file-upload/mcp';
+import { meta as FileUploadInlineMeta22 } from '../file-upload-inline/mcp';
+import { meta as FileUploadRootMeta23 } from '../file-upload-root/mcp';
+import { meta as IconPickerMeta24 } from '../icon-selector/mcp';
+import { meta as IconToggleMeta25 } from '../icon-toggle/mcp';
+import { meta as InputMeta26 } from '../input/mcp';
+import { meta as LayoutMeta27 } from '../layout/mcp';
+import { meta as LoadingOverlayMeta28 } from '../loading-overlay/mcp';
+import { meta as OverlayProviderMeta29 } from '../overlay-provider/mcp';
+import { meta as PaginationMeta30 } from '../pagination/mcp';
+import { meta as PopoverMeta31 } from '../popover/mcp';
+import { meta as RatingMeta32 } from '../rating/mcp';
+import { meta as registerDialogMeta33 } from '../dialog-registry/mcp';
+import { meta as registerDrawerMeta34 } from '../drawer-registry/mcp';
+import { meta as RichTextEditorMeta35 } from '../rich-text-editor/mcp';
+import { meta as ScaledPreviewMeta36 } from '../scaled-preview/mcp';
+import { meta as SegmentedControlMeta37 } from '../segmented-control/mcp';
+import { meta as SelectMeta38 } from '../select/mcp';
+import { meta as ShakeStylesMeta39 } from '../shake-styles/mcp';
+import { meta as SliderMeta40 } from '../slider/mcp';
+import { meta as TabsMeta41 } from '../tabs/mcp';
+import { meta as TagsInputMeta42 } from '../tags-input/mcp';
+import { meta as ThemeModeToggleButtonMeta43 } from '../theme-toggle/mcp';
+import { meta as ThemeProviderMeta44 } from '../theme-provider/mcp';
+import { meta as ToastMeta45 } from '../toast/mcp';
+import { meta as ToggleButtonMeta46 } from '../toggle-button/mcp';
+import { meta as ToggleGroupMeta47 } from '../toggle-group/mcp';
+import { meta as TooltipMeta48 } from '../tooltip/mcp';
+import { meta as TypeToConfirmDialogMeta49 } from '../type-to-confirm-dialog/mcp';
 
 function withHtmlElementNote<
   TComponent extends { htmlElement?: string; notes?: readonly string[] },
@@ -87,44 +88,45 @@ export const mcpRegistry = {
   "CircleLoader": withHtmlElementNote(CircleLoaderMeta8),
   "CloseButtonAbsolute": withHtmlElementNote(CloseButtonAbsoluteMeta9),
   "CloseButtonRounded": withHtmlElementNote(CloseButtonRoundedMeta10),
-  "ColorPicker": withHtmlElementNote(ColorPickerMeta11),
-  "ColorPickerBase": withHtmlElementNote(ColorPickerBaseMeta12),
-  "ColorSelect": withHtmlElementNote(ColorSelectMeta13),
-  "Combobox": withHtmlElementNote(ComboboxMeta14),
-  "ConfirmationDialog": withHtmlElementNote(ConfirmationDialogMeta15),
-  "ContentCard": withHtmlElementNote(ContentCardMeta16),
-  "DatePicker": withHtmlElementNote(DatePickerMeta17),
-  "Dialog": withHtmlElementNote(DialogMeta18),
-  "Drawer": withHtmlElementNote(DrawerMeta19),
-  "FileUpload": withHtmlElementNote(FileUploadMeta20),
-  "FileUploadInline": withHtmlElementNote(FileUploadInlineMeta21),
-  "FileUploadRoot": withHtmlElementNote(FileUploadRootMeta22),
-  "IconPicker": withHtmlElementNote(IconPickerMeta23),
-  "IconToggle": withHtmlElementNote(IconToggleMeta24),
-  "Input": withHtmlElementNote(InputMeta25),
-  "Layout": withHtmlElementNote(LayoutMeta26),
-  "LoadingOverlay": withHtmlElementNote(LoadingOverlayMeta27),
-  "OverlayProvider": withHtmlElementNote(OverlayProviderMeta28),
-  "Pagination": withHtmlElementNote(PaginationMeta29),
-  "Popover": withHtmlElementNote(PopoverMeta30),
-  "Rating": withHtmlElementNote(RatingMeta31),
-  "registerDialog": withHtmlElementNote(registerDialogMeta32),
-  "registerDrawer": withHtmlElementNote(registerDrawerMeta33),
-  "RichTextEditor": withHtmlElementNote(RichTextEditorMeta34),
-  "ScaledPreview": withHtmlElementNote(ScaledPreviewMeta35),
-  "SegmentedControl": withHtmlElementNote(SegmentedControlMeta36),
-  "Select": withHtmlElementNote(SelectMeta37),
-  "ShakeStyles": withHtmlElementNote(ShakeStylesMeta38),
-  "Slider": withHtmlElementNote(SliderMeta39),
-  "Tabs": withHtmlElementNote(TabsMeta40),
-  "TagsInput": withHtmlElementNote(TagsInputMeta41),
-  "ThemeModeToggleButton": withHtmlElementNote(ThemeModeToggleButtonMeta42),
-  "ThemeProvider": withHtmlElementNote(ThemeProviderMeta43),
-  "Toast": withHtmlElementNote(ToastMeta44),
-  "ToggleButton": withHtmlElementNote(ToggleButtonMeta45),
-  "ToggleGroup": withHtmlElementNote(ToggleGroupMeta46),
-  "Tooltip": withHtmlElementNote(TooltipMeta47),
-  "TypeToConfirmDialog": withHtmlElementNote(TypeToConfirmDialogMeta48),
+  "CollapsibleGroup": withHtmlElementNote(CollapsibleGroupMeta11),
+  "ColorPicker": withHtmlElementNote(ColorPickerMeta12),
+  "ColorPickerBase": withHtmlElementNote(ColorPickerBaseMeta13),
+  "ColorSelect": withHtmlElementNote(ColorSelectMeta14),
+  "Combobox": withHtmlElementNote(ComboboxMeta15),
+  "ConfirmationDialog": withHtmlElementNote(ConfirmationDialogMeta16),
+  "ContentCard": withHtmlElementNote(ContentCardMeta17),
+  "DatePicker": withHtmlElementNote(DatePickerMeta18),
+  "Dialog": withHtmlElementNote(DialogMeta19),
+  "Drawer": withHtmlElementNote(DrawerMeta20),
+  "FileUpload": withHtmlElementNote(FileUploadMeta21),
+  "FileUploadInline": withHtmlElementNote(FileUploadInlineMeta22),
+  "FileUploadRoot": withHtmlElementNote(FileUploadRootMeta23),
+  "IconPicker": withHtmlElementNote(IconPickerMeta24),
+  "IconToggle": withHtmlElementNote(IconToggleMeta25),
+  "Input": withHtmlElementNote(InputMeta26),
+  "Layout": withHtmlElementNote(LayoutMeta27),
+  "LoadingOverlay": withHtmlElementNote(LoadingOverlayMeta28),
+  "OverlayProvider": withHtmlElementNote(OverlayProviderMeta29),
+  "Pagination": withHtmlElementNote(PaginationMeta30),
+  "Popover": withHtmlElementNote(PopoverMeta31),
+  "Rating": withHtmlElementNote(RatingMeta32),
+  "registerDialog": withHtmlElementNote(registerDialogMeta33),
+  "registerDrawer": withHtmlElementNote(registerDrawerMeta34),
+  "RichTextEditor": withHtmlElementNote(RichTextEditorMeta35),
+  "ScaledPreview": withHtmlElementNote(ScaledPreviewMeta36),
+  "SegmentedControl": withHtmlElementNote(SegmentedControlMeta37),
+  "Select": withHtmlElementNote(SelectMeta38),
+  "ShakeStyles": withHtmlElementNote(ShakeStylesMeta39),
+  "Slider": withHtmlElementNote(SliderMeta40),
+  "Tabs": withHtmlElementNote(TabsMeta41),
+  "TagsInput": withHtmlElementNote(TagsInputMeta42),
+  "ThemeModeToggleButton": withHtmlElementNote(ThemeModeToggleButtonMeta43),
+  "ThemeProvider": withHtmlElementNote(ThemeProviderMeta44),
+  "Toast": withHtmlElementNote(ToastMeta45),
+  "ToggleButton": withHtmlElementNote(ToggleButtonMeta46),
+  "ToggleGroup": withHtmlElementNote(ToggleGroupMeta47),
+  "Tooltip": withHtmlElementNote(TooltipMeta48),
+  "TypeToConfirmDialog": withHtmlElementNote(TypeToConfirmDialogMeta49),
 } as const;
 
 /** Type of the generated component metadata registry. */

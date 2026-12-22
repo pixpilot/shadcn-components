@@ -16,6 +16,7 @@ export * from './card';
 export * from './circle-loader';
 export * from './close-button-absolute';
 export * from './close-button-rounded';
+export * from './collapsible-group';
 export * from './color-select';
 export * from './ColorPicker';
 export * from './ColorPickerBase';

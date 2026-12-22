@@ -1,12 +1,33 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import type { DashboardItem, DashboardNavProps } from '../src';
+import { ThemeModeSwitchInside } from '@pixpilot/shadcn-ui';
+import {
+  Briefcase,
+  CreditCard,
+  FileText,
+  Folder,
+  Globe,
+  History,
+  KeyRound,
+  LayoutDashboard,
+  LogOut,
+  Shield,
+  UserCog,
+} from 'lucide-react';
+import { useState } from 'react';
 import {
   Dashboard,
   DashboardContent,
   DashboardHeader,
   DashboardMain,
+  DashboardNavigationButtons,
   DashboardSidebar,
   DashboardSidebarBottom,
   DashboardSidebarTop,
+  DashboardUserMenu,
+  DashboardUserMenuItem,
+  DashboardUserMenuRow,
+  DashboardUserMenuSeparator,
 } from '../src';
 
 const meta: Meta<typeof Dashboard> = {
@@ -21,79 +42,127 @@ export default meta;
 
 type Story = StoryObj<typeof Dashboard>;
 
-const navLinkClass =
-  'block rounded-md px-3 py-2 text-sm font-medium hover:bg-muted transition-colors';
+const topItems: DashboardItem[] = [
+  { href: '/overview', label: 'Overview', icon: <LayoutDashboard /> },
+  { href: '/applications', label: 'Applications', icon: <Briefcase /> },
+  { href: '/resumes', label: 'Resumes', icon: <FileText /> },
+];
 
-function SidebarTopContent() {
+const manyItems: DashboardItem[] = [
+  ...topItems,
+  ...Array.from({ length: 30 }, (_, index) => ({
+    href: `/project-${index + 1}/`,
+    label: `Project ${index + 1}`,
+    icon: <Folder />,
+  })),
+];
+
+const groupedItems: DashboardNavProps['items'] = [
+  ...topItems,
+  {
+    label: 'Recents',
+    icon: <History />,
+    defaultOpen: true,
+    items: [
+      { href: '/pixpilot', label: 'pixpilot.store', description: 'Domains', icon: null },
+      { href: '/web', label: 'rehearsal-web', description: 'Workers', icon: null },
+    ],
+  },
+  {
+    label: 'Domains',
+    icon: <Globe />,
+    items: [
+      { href: '/registrations', label: 'Registrations', icon: null },
+      { href: '/transfers', label: 'Transfers', icon: null },
+    ],
+  },
+];
+
+function ThemeRow() {
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+  );
+
   return (
-    <nav className="flex flex-col gap-1">
-      <a href="#overview" className={navLinkClass}>
-        Overview
-      </a>
-      <a href="#applications" className={navLinkClass}>
-        Applications
-      </a>
-      <a href="#resumes" className={navLinkClass}>
-        Resumes
-      </a>
-      <a href="#settings" className={navLinkClass}>
-        Settings
-      </a>
-    </nav>
+    <DashboardUserMenuRow label="Theme">
+      <ThemeModeSwitchInside
+        size="sm"
+        value={theme}
+        onChange={(next) => {
+          document.documentElement.classList.toggle('dark', next === 'dark');
+          document.documentElement.classList.toggle('light', next !== 'dark');
+          setTheme(next);
+        }}
+      />
+    </DashboardUserMenuRow>
   );
 }
 
-function SidebarBottomContent() {
-  return (
-    <div className="flex items-center gap-3">
-      <div className="border-border bg-background flex h-9 w-9 items-center justify-center rounded-full border text-sm font-semibold">
-        U
-      </div>
-      <div className="min-w-0">
-        <div className="truncate text-sm font-medium">Jane Doe</div>
-        <div className="text-muted-foreground truncate text-xs">jane@example.com</div>
-      </div>
-    </div>
-  );
-}
+function DashboardExample({ items }: Pick<DashboardNavProps, 'items'>) {
+  const [pathname, setPathname] = useState('/overview');
 
-/**
- * Full dashboard shell. On desktop the sidebar top stays pinned to the top and
- * the sidebar bottom is pinned to the bottom. On small screens open the menu
- * (hamburger) — the two sections stack, separated by a divider.
- */
-export const Default: Story = {
-  render: () => (
+  return (
     <Dashboard>
       <DashboardSidebar>
         <DashboardSidebarTop>
-          <SidebarTopContent />
+          <DashboardNavigationButtons
+            items={items}
+            pathname={pathname}
+            onItemClick={(item) => setPathname(item.href)}
+          />
         </DashboardSidebarTop>
 
         <DashboardSidebarBottom>
-          <SidebarBottomContent />
+          <DashboardUserMenu name="Jane Doe" subtitle="Admin">
+            <DashboardUserMenuItem onClick={() => setPathname('/billing')}>
+              <CreditCard /> Billing
+            </DashboardUserMenuItem>
+            <DashboardUserMenuItem onClick={() => setPathname('/account')}>
+              <UserCog /> Account settings
+            </DashboardUserMenuItem>
+            <DashboardUserMenuItem onClick={() => setPathname('/api-keys')}>
+              <KeyRound /> API keys
+            </DashboardUserMenuItem>
+            <DashboardUserMenuItem onClick={() => setPathname('/admin')}>
+              <Shield /> Admin
+            </DashboardUserMenuItem>
+            <DashboardUserMenuSeparator />
+            <ThemeRow />
+            <DashboardUserMenuSeparator />
+            <DashboardUserMenuItem variant="destructive">
+              <LogOut /> Log out
+            </DashboardUserMenuItem>
+          </DashboardUserMenu>
         </DashboardSidebarBottom>
       </DashboardSidebar>
 
       <DashboardContent>
-        <DashboardHeader>
-          <button
-            type="button"
-            className="border-border bg-background flex h-9 w-9 items-center justify-center rounded-full border text-sm font-semibold"
-            aria-label="User menu"
-          >
-            U
-          </button>
-        </DashboardHeader>
+        <DashboardHeader />
 
         <DashboardMain>
           <h1 className="text-2xl font-semibold">Page content</h1>
-          <p className="text-muted-foreground mt-2">
-            The sidebar bottom section should sit at the very bottom of the sidebar on
-            desktop.
-          </p>
+          <p className="text-muted-foreground mt-2">Current page: {pathname}</p>
         </DashboardMain>
       </DashboardContent>
     </Dashboard>
-  ),
+  );
+}
+
+/**
+ * Full dashboard shell. The user's name is pinned to the bottom of the sidebar;
+ * click it for the account items, theme and log out. On small screens open the
+ * sidebar with the hamburger.
+ */
+export const Default: Story = {
+  render: () => <DashboardExample items={topItems} />,
+};
+
+/** More items than fit: only the navigation scrolls, the name stays in view. */
+export const LongNavigation: Story = {
+  render: () => <DashboardExample items={manyItems} />,
+};
+
+/** Groups open and close on click; the one with the current page opens itself. */
+export const GroupedNavigation: Story = {
+  render: () => <DashboardExample items={groupedItems} />,
 };

@@ -766,6 +766,9 @@ importers:
 
   packages/shadcn-dashboard:
     dependencies:
+      '@modelcontextprotocol/sdk':
+        specifier: catalog:prod
+        version: 1.32.3(zod@4.6.7)
       '@pixpilot/shadcn':
         specifier: workspace:*
         version: link:../shadcn
@@ -775,10 +778,16 @@ importers:
       lucide-react:
         specifier: catalog:prod
         version: 1.26.0(react@19.2.8)
+      zod:
+        specifier: catalog:prod
+        version: 4.6.7
     devDependencies:
       '@internal/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
+      '@internal/mcp':
+        specifier: workspace:*
+        version: link:../mcp
       '@internal/prettier-config':
         specifier: workspace:*
         version: link:../../tooling/prettier
@@ -830,6 +839,9 @@ importers:
       tsdown:
         specifier: catalog:dev
         version: 0.15.12(typescript@5.9.3)
+      tsx:
+        specifier: catalog:dev
+        version: 4.23.16
       typescript:
         specifier: catalog:dev
         version: 5.9.3
@@ -8818,9 +8830,6 @@ packages:
     peerDependencies:
       zod: ^3.25.28 || ^4
 
-  zod@4.4.3:
-    resolution: {integrity: sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==}
-
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
@@ -10229,28 +10238,6 @@ snapshots:
       '@types/mdx': 2.0.13
       '@types/react': 19.3.4
       react: 19.2.8
-
-  '@modelcontextprotocol/sdk@1.32.3(zod@4.4.3)':
-    dependencies:
-      '@hono/node-server': 1.19.14(hono@4.12.28)
-      ajv: 8.17.1
-      ajv-formats: 3.0.1
-      content-type: 1.0.5
-      cors: 2.8.6
-      cross-spawn: 7.0.6
-      eventsource: 3.0.7
-      eventsource-parser: 3.0.8
-      express: 5.2.1
-      express-rate-limit: 8.5.2(express@5.2.1)
-      hono: 4.12.28
-      jose: 6.2.3
-      json-schema-typed: 8.0.2
-      pkce-challenge: 5.0.1
-      raw-body: 3.0.2
-      zod: 4.4.3
-      zod-to-json-schema: 3.25.2(zod@4.4.3)
-    transitivePeerDependencies:
-      - supports-color
 
   '@modelcontextprotocol/sdk@1.32.3(zod@4.6.7)':
     dependencies:
@@ -12374,7 +12361,7 @@ snapshots:
       std-env: 3.9.0
       test-exclude: 7.0.1
       tinyrainbow: 2.0.0
-      vitest: 3.2.7(@types/debug@4.1.12)(@types/node@22.20.8)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@27.4.0)(lightningcss@1.33.0)(msw@2.15.0(@types/node@22.20.8)(typescript@5.9.3))(tsx@4.23.16)(yaml@2.9.1)
+      vitest: 3.2.7(@types/debug@4.1.12)(@types/node@22.20.8)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@27.4.0(postcss@8.5.35))(lightningcss@1.33.0)(msw@2.15.0(@types/node@22.20.8)(typescript@5.9.3))(tsx@4.23.16)(yaml@2.9.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -12466,7 +12453,7 @@ snapshots:
       sirv: 3.0.1
       tinyglobby: 0.2.15
       tinyrainbow: 2.0.0
-      vitest: 3.2.7(@types/debug@4.1.12)(@types/node@22.20.8)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@27.4.0)(lightningcss@1.33.0)(msw@2.15.0(@types/node@22.20.8)(typescript@5.9.3))(tsx@4.23.16)(yaml@2.9.1)
+      vitest: 3.2.7(@types/debug@4.1.12)(@types/node@22.20.8)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@27.4.0(postcss@8.5.35))(lightningcss@1.33.0)(msw@2.15.0(@types/node@22.20.8)(typescript@5.9.3))(tsx@4.23.16)(yaml@2.9.1)
 
   '@vitest/utils@2.0.5':
     dependencies:
@@ -16257,7 +16244,7 @@ snapshots:
       '@emotion/react': 11.14.0(@types/react@19.3.4)(react@19.2.8)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.2.8))(@types/react@19.3.4)(react@19.2.8)
       '@floating-ui/react': 0.27.20(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@modelcontextprotocol/sdk': 1.32.3(zod@4.4.3)
+      '@modelcontextprotocol/sdk': 1.32.3(zod@4.6.7)
       '@pixpilot/dom': 0.0.1
       '@pixpilot/hash': 0.2.1
       '@pixpilot/object': 2.4.3
@@ -16298,7 +16285,7 @@ snapshots:
       tinycolor2: 1.6.0
       ts-to-json: 1.8.3
       typescript: 5.9.3
-      zod: 4.4.3
+      zod: 4.6.7
       zustand: 5.0.14(@types/react@19.3.4)(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))
     transitivePeerDependencies:
       - '@cfworker/json-schema'
@@ -16944,50 +16931,6 @@ snapshots:
       - tsx
       - yaml
 
-  vitest@3.2.7(@types/debug@4.1.12)(@types/node@22.20.8)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@27.4.0)(lightningcss@1.33.0)(msw@2.15.0(@types/node@22.20.8)(typescript@5.9.3))(tsx@4.23.16)(yaml@2.9.1):
-    dependencies:
-      '@types/chai': 5.2.2
-      '@vitest/expect': 3.2.7
-      '@vitest/mocker': 3.2.7(msw@2.15.0(@types/node@22.20.8)(typescript@5.9.3))(vite@7.0.5(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))
-      '@vitest/pretty-format': 3.2.7
-      '@vitest/runner': 3.2.7
-      '@vitest/snapshot': 3.2.7
-      '@vitest/spy': 3.2.7
-      '@vitest/utils': 3.2.7
-      chai: 5.2.1
-      debug: 4.4.3
-      expect-type: 1.2.2
-      magic-string: 0.30.21
-      pathe: 2.0.3
-      picomatch: 4.0.3
-      std-env: 3.9.0
-      tinybench: 2.9.0
-      tinyexec: 0.3.2
-      tinyglobby: 0.2.15
-      tinypool: 1.1.1
-      tinyrainbow: 2.0.0
-      vite: 7.0.5(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)
-      vite-node: 3.2.4(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)
-      why-is-node-running: 2.3.0
-    optionalDependencies:
-      '@types/debug': 4.1.12
-      '@types/node': 22.20.8
-      '@vitest/ui': 3.2.7(vitest@3.2.7)
-      jsdom: 27.4.0(postcss@8.5.35)
-    transitivePeerDependencies:
-      - jiti
-      - less
-      - lightningcss
-      - msw
-      - sass
-      - sass-embedded
-      - stylus
-      - sugarss
-      - supports-color
-      - terser
-      - tsx
-      - yaml
-
   vitest@3.2.7(@types/debug@4.1.12)(@types/node@24.1.0)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@27.4.0(postcss@8.5.35))(lightningcss@1.33.0)(msw@2.15.0(@types/node@24.1.0)(typescript@5.9.3))(tsx@4.23.16)(yaml@2.9.1):
     dependencies:
       '@types/chai': 5.2.2
@@ -17183,15 +17126,9 @@ snapshots:
 
   yocto-queue@1.2.2: {}
 
-  zod-to-json-schema@3.25.2(zod@4.4.3):
-    dependencies:
-      zod: 4.4.3
-
   zod-to-json-schema@3.25.2(zod@4.6.7):
     dependencies:
       zod: 4.6.7
-
-  zod@4.4.3: {}
 
   zod@4.6.7: {}
 

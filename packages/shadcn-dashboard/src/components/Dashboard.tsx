@@ -7,6 +7,7 @@ import { Button, cn } from '@pixpilot/shadcn-ui';
 import { Menu } from 'lucide-react';
 
 import { DashboardProvider, useDashboard } from '../context/dashboard-context';
+import { isNavigationClick } from '../utils/is-navigation-click';
 
 const DashboardLayout: React.FC<React.HTMLAttributes<HTMLDivElement>> = (props) => {
   const { children, ...rest } = props;
@@ -61,11 +62,9 @@ export const DashboardSidebar: React.FC<React.HTMLAttributes<HTMLDivElement>> = 
    * Dismisses the mobile sidebar once the click that navigates away has been
    * made — otherwise the sheet stays open over the page it just moved to.
    *
-   * Only things that actually navigate count: a link, or a nav item from
-   * {@link DashboardNavigationButtons}, which routes from an `onClick` and so
-   * is a `button` rather than an `a`. The sidebar also holds controls that
-   * stay on the page — the theme toggle, log out — and closing on those would
-   * be wrong, so this deliberately does not match every button.
+   * Only links, nav items and user menu items count, see
+   * {@link isNavigationClick}. The user menu's panel is portaled out of the
+   * sheet, but React still bubbles its clicks to here.
    *
    * Bound on the bubble phase, and it must stay there. Closing during capture
    * tears the sheet down before the click has reached the nav item it started
@@ -73,7 +72,7 @@ export const DashboardSidebar: React.FC<React.HTMLAttributes<HTMLDivElement>> = 
    * menu closes without going anywhere.
    */
   const closeSidebarAfterNavigation = (event: React.MouseEvent<HTMLDivElement>) => {
-    if ((event.target as HTMLElement).closest('a[href], [data-dashboard-nav-item]')) {
+    if (isNavigationClick(event)) {
       setIsSidebarOpen(false);
     }
   };
@@ -83,11 +82,11 @@ export const DashboardSidebar: React.FC<React.HTMLAttributes<HTMLDivElement>> = 
       <aside
         {...props}
         className={cn(
-          'border-border bg-card hidden h-full w-64 shrink-0 flex-col overflow-y-auto border-r p-4 md:flex',
+          'border-border bg-card hidden h-full w-64 shrink-0 flex-col overflow-y-auto border-r p-4 pb-2 md:flex',
           props.className,
         )}
       >
-        <div className="mb-4 ml-3 flex items-start gap-2">
+        <div className="mb-4 ml-3 flex shrink-0 items-start gap-2">
           {logo != null && logo}
           <div className="text-lg font-semibold">Dashboard</div>
         </div>
@@ -103,7 +102,7 @@ export const DashboardSidebar: React.FC<React.HTMLAttributes<HTMLDivElement>> = 
           <SheetHeader className="border-border border-b px-4 py-4">
             <SheetTitle>Dashboard</SheetTitle>
           </SheetHeader>
-          <div className="flex h-[calc(100dvh-4.25rem)] flex-col overflow-y-auto p-4">
+          <div className="-mt-4 flex min-h-0 flex-1 flex-col overflow-y-auto p-4 pb-2">
             {children}
           </div>
         </SheetContent>
@@ -113,24 +112,33 @@ export const DashboardSidebar: React.FC<React.HTMLAttributes<HTMLDivElement>> = 
 };
 
 /**
- * Renders at the top of the sidebar. On desktop it sits directly below the
- * sidebar title; on small screens it stacks above the bottom section.
+ * Renders at the top of the sidebar, below its title. It fills the space left
+ * by {@link DashboardSidebarBottom} and scrolls on its own when its items do not
+ * fit. The minimum height keeps it usable when the bottom section is tall; the
+ * whole sidebar scrolls then.
  */
 export const DashboardSidebarTop: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
   children,
   ...props
 }) => {
   return (
-    <div {...props} className={cn('flex flex-col gap-2', props.className)}>
+    <div
+      {...props}
+      className={cn(
+        // Negative margins put the scrollbar 2px from the sidebar's edge, in its
+        // padding, and leave room for focus rings, which scrolling clips.
+        '-mt-1 -mr-3.5 -ml-2 flex min-h-32 flex-1 flex-col gap-2 overflow-y-auto py-1 pr-1 pl-2 [scrollbar-gutter:stable] [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]',
+        props.className,
+      )}
+    >
       {children}
     </div>
   );
 };
 
 /**
- * Renders at the bottom of the sidebar. On desktop (`md+`) it is pinned to the
- * bottom via `mt-auto`; on small screens it simply stacks under the top section,
- * separated by a divider.
+ * Renders at the bottom of the sidebar, under a divider, and stays in view
+ * while the top section scrolls. Keep it short, e.g. a `DashboardUserMenu`.
  */
 export const DashboardSidebarBottom: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
   children,
@@ -139,7 +147,10 @@ export const DashboardSidebarBottom: React.FC<React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       {...props}
-      className={cn('mt-6 flex flex-col gap-2 pt-6 md:mt-auto', props.className)}
+      className={cn(
+        'border-border mt-auto flex shrink-0 flex-col gap-2 border-t pt-2',
+        props.className,
+      )}
     >
       {children}
     </div>

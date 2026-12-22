@@ -1,4 +1,7 @@
-import type { DashboardItem } from '../src/components/DashboardNavigation';
+import type {
+  DashboardItem,
+  DashboardNavProps,
+} from '../src/components/DashboardNavigation';
 
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
@@ -107,6 +110,51 @@ describe('dashboardNavigationButtons', () => {
       'aria-current',
       'page',
     );
+  });
+
+  describe('groups', () => {
+    const grouped: DashboardNavProps['items'] = [
+      { href: '/home', label: 'Home', icon: null },
+      {
+        label: 'Recents',
+        items: [{ href: '/domains', label: 'Shop', description: 'Domains', icon: null }],
+      },
+    ];
+
+    it('should open on click without navigating', () => {
+      const onItemClick = vi.fn();
+      render(
+        <DashboardNavigationButtons
+          items={grouped}
+          pathname="/home"
+          onItemClick={onItemClick}
+        />,
+      );
+      expect(screen.queryByText('Shop')).toBeNull();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Recents' }));
+      expect(onItemClick).not.toHaveBeenCalled();
+      expect(screen.getByText('Domains')).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: /Shop/u }));
+      expect(onItemClick).toHaveBeenCalledWith(
+        expect.objectContaining({ href: '/domains' }),
+      );
+    });
+
+    it('should open when navigation enters it, and let the user close it', () => {
+      const { rerender } = render(
+        <DashboardNavigationButtons items={grouped} pathname="/home" />,
+      );
+      rerender(<DashboardNavigationButtons items={grouped} pathname="/domains" />);
+      expect(screen.getByRole('button', { name: /Shop/u })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Recents' }));
+      expect(screen.queryByText('Shop')).toBeNull();
+    });
   });
 
   it('should render only the items for the requested location', () => {
