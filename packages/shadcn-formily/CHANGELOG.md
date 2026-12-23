@@ -1,5 +1,13 @@
 # @pixpilot/formily-shadcn
 
+## 2.3.1
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies [aba7eb4]
+  - @pixpilot/shadcn-ui@3.24.0
+
 ## 2.3.0
 
 ### Minor Changes

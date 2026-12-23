@@ -1,5 +1,13 @@
 # @pixpilot/shadcn-kanban
 
+## 1.1.10
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies [aba7eb4]
+  - @pixpilot/shadcn-ui@3.24.0
+
 ## 1.1.9
 
 ### Patch Changes
