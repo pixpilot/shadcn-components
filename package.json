@@ -30,7 +30,7 @@
     "lint:ws": "pnpm dlx sherif@latest",
     "fix:all": "pnpm format:fix && pnpm lint:fix && pnpm typecheck",
     "postinstall": "pnpm lint:ws",
-    "test": "turbo run test",
+    "test": "turbo run test --concurrency=4",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage --config tooling/vitest/index.js",
     "typecheck": "turbo run typecheck",
