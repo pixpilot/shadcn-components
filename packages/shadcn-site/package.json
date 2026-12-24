@@ -1,7 +1,7 @@
 {
   "name": "@pixpilot/shadcn-site",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "packageManager": "pnpm@10.34.10",
   "description": "The layout of an app's public pages: one ruled column, dots, cells, header and footer, in dark or light.",
   "author": "Mo Doaie <m.doaie@hotmail.com>",
