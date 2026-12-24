@@ -66,8 +66,8 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "catalog:prod",
-    "@pixpilot/shadcn": "workspace:*",
-    "@pixpilot/shadcn-ui": "workspace:*",
+    "@pixpilot/shadcn": "workspace:^",
+    "@pixpilot/shadcn-ui": "workspace:^",
     "lucide-react": "catalog:prod",
     "zod": "catalog:prod"
   },

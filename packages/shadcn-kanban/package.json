@@ -64,7 +64,7 @@
     "@dnd-kit/core": "catalog:prod",
     "@dnd-kit/sortable": "catalog:prod",
     "@dnd-kit/utilities": "catalog:prod",
-    "@pixpilot/shadcn-ui": "workspace:*",
+    "@pixpilot/shadcn-ui": "workspace:^",
     "@tanstack/react-virtual": "catalog:prod",
     "lucide-react": "catalog:prod"
   },

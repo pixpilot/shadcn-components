@@ -62,7 +62,7 @@
     "@iconify/react": "catalog:prod",
     "@modelcontextprotocol/sdk": "catalog:prod",
     "@pixpilot/hash": "catalog:prod",
-    "@pixpilot/shadcn": "workspace:*",
+    "@pixpilot/shadcn": "workspace:^",
     "@pixpilot/string": "catalog:prod",
     "@radix-ui/react-slot": "catalog:prod",
     "@tanstack/react-virtual": "catalog:prod",

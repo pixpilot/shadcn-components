@@ -1,6 +1,6 @@
 # One copy of the UI kit, and the latest hash
 
-Status: todo · Depends on: none.
+Status: done · Depends on: none.
 
 **Docs:** [shadcn-ui](../../packages/shadcn-ui/README.md), [shadcn-dashboard](../../packages/shadcn-dashboard/README.md)
 
@@ -17,10 +17,29 @@ An app on the latest pixpilot packages installs one copy of `shadcn`, `shadcn-ui
 
 ## Done when
 
-- [ ] `unit` Tests and typecheck pass.
-- [ ] `integ` `pnpm pack` of `shadcn-dashboard` shows `^` ranges for `@pixpilot/shadcn` and `@pixpilot/shadcn-ui`.
-- [ ] `integ` `pnpm why -r @pixpilot/hash` shows only 0.6.x from our own packages.
+- [x] `unit` Tests and typecheck pass.
+- [x] `integ` `pnpm pack` of `shadcn-dashboard` shows `^` ranges for `@pixpilot/shadcn` and `@pixpilot/shadcn-ui`.
+- [x] `integ` `pnpm why -r @pixpilot/hash` shows only 0.6.x from our own packages.
 
 ## Open questions
 
 - None.
+
+## Report
+
+**Changes beyond the task file**
+
+- `pnpm-lock.yaml`: pnpm also rewrote how it notes vitest's `jsdom` peer. No version changed there.
+
+**Unverified**
+
+- One copy in a real app: not tried; it needs the release first. `pnpm pack` of all five packages shows `^` ranges.
+
+**Risks before production**
+
+- Old `hash` in this repo: Open (untracked): `storybook-addon-playwright` 7.15.0 still brings 0.2.1, for development only, so apps don't get it from our packages; next: raise it in the addon's own repo.
+- Already published versions: Open (untracked): they keep their exact ranges; next: update every pixpilot package in an app together, then remove its `overrides`.
+
+**Needs you**
+
+1. Review, commit and release (changeset: `.changeset/one-ui-kit-copy.md`). Pull first: `main` is one release commit behind.

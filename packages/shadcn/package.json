@@ -68,7 +68,6 @@
     "@diceui/tags-input": "catalog:prod",
     "@floating-ui/react": "catalog:prod",
     "@hookform/resolvers": "catalog:prod",
-    "@pixpilot/hash": "catalog:prod",
     "@radix-ui/react-alert-dialog": "catalog:prod",
     "@radix-ui/react-avatar": "catalog:prod",
     "@radix-ui/react-checkbox": "catalog:prod",

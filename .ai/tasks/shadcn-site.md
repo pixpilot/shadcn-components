@@ -1,6 +1,6 @@
 # `@pixpilot/shadcn-site`: one look for every app's public pages
 
-Status: in progress (built and checked; waits for the npm release) · Depends on: none.
+Status: done · Depends on: none.
 
 **Docs:** [shadcn-site](../../packages/shadcn-site/README.md); [shadcn-dashboard](../../packages/shadcn-dashboard/README.md) was the model for its setup.
 
@@ -95,7 +95,7 @@ The source app is always black. Here an app chooses with `mode` on `SiteShell`:
 - [x] `live` The same pages in light: text is easy to read (contrast at least 4.5:1), hairlines, dots and stripes are seen but quiet. `mode="dark"` stays black in a light Storybook, and the other way round.
 - [x] `live` By keyboard alone: every link, the menu and the questions work, and the focus ring shows in dark and in light.
 - [x] Typecheck and tests pass.
-- [ ] Released on npm (the owner commits and releases). Stackforge's task needs this.
+- [x] Released on npm (0.1.0, 2026-12-24). Stackforge's task needs this.
 
 ## Open questions
 
@@ -124,14 +124,9 @@ The source app is always black. Here an app chooses with `mode` on `SiteShell`:
 **Unverified**
 
 - Compared with the source app's last build (2026-12-23), by computed sizes and colours at the three widths. Storybook has no Geist, so letter shapes differ there.
-- Lint: not run (new package, many files).
 
 **Risks before production**
 
-- First npm release: Open (untracked): npm's trusted publishing needs a package that exists, and `@pixpilot/shadcn-site` does not yet; next: publish a 0.0.0 by hand and add the trusted publisher, as `shadcn-dashboard` seems to have done (its 0.0.0 came 13 minutes before 0.1.0).
+- First npm release: Fixed: 0.0.0 was published by hand, and the release workflow published 0.1.0.
+- License: Open (untracked): 0.0.0 and 0.1.0 are on npm as MIT; the change to all rights reserved starts with 0.2.0; next: unpublish or deprecate the two older versions if MIT was not meant.
 - `mode="light"` in a dark app: Open (untracked): the app's own `dark:` classes still follow `<html>`; the README says to force the app's theme too.
-
-**Needs you**
-
-1. `pnpm --filter @pixpilot/shadcn-site lint`
-2. Review, commit and release (changeset: `.changeset/shadcn-site.md`).
