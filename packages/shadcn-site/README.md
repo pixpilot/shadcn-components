@@ -216,3 +216,7 @@ The package ships a local stdio MCP server, so coding assistants can look up the
 ```
 
 Tools: `list_components`, `search_components`, `get_component_details`. Metadata lives in `src/mcp/<component>/mcp.ts`; run `pnpm run mcp:generate` after changing it.
+
+## License
+
+All rights reserved: only Pixpilot's own apps may use this package. See [LICENSE](LICENSE).

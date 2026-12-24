@@ -5,7 +5,7 @@
   "packageManager": "pnpm@10.34.10",
   "description": "The layout of an app's public pages: one ruled column, dots, cells, header and footer, in dark or light.",
   "author": "Mo Doaie <m.doaie@hotmail.com>",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://github.com/pixpilot/shadcn-components",
   "repository": {
     "type": "git",

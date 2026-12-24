@@ -69,4 +69,4 @@ This project uses [Changesets](https://github.com/changesets/changesets) for ver
 
 ## 📄 License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except [shadcn-site](./packages/shadcn-site/LICENSE), which is all rights reserved.
