@@ -1,5 +1,21 @@
 # @internal/storybook
 
+## 0.0.277
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies [02ddb56]
+  - @pixpilot/shadcn@2.6.1
+  - @pixpilot/shadcn-auth@2.1.6
+  - @pixpilot/formily-shadcn@2.3.2
+  - @pixpilot/shadcn-kanban@1.1.11
+  - @pixpilot/shadcn-ui@3.24.1
+
 ## 0.0.276
 
 ### Patch Changes
