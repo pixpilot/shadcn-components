@@ -1064,6 +1064,88 @@ importers:
         specifier: catalog:dev
         version: 3.2.7(@types/debug@4.1.12)(@types/node@22.20.8)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@27.4.0(postcss@8.5.35))(lightningcss@1.33.0)(msw@2.15.0(@types/node@22.20.8)(typescript@5.9.3))(tsx@4.23.16)(yaml@2.9.1)
 
+  packages/shadcn-site:
+    dependencies:
+      '@modelcontextprotocol/sdk':
+        specifier: catalog:prod
+        version: 1.32.3(zod@4.6.7)
+      '@pixpilot/shadcn':
+        specifier: workspace:^
+        version: link:../shadcn
+      zod:
+        specifier: catalog:prod
+        version: 4.6.7
+    devDependencies:
+      '@internal/eslint-config':
+        specifier: workspace:*
+        version: link:../../tooling/eslint
+      '@internal/mcp':
+        specifier: workspace:*
+        version: link:../mcp
+      '@internal/prettier-config':
+        specifier: workspace:*
+        version: link:../../tooling/prettier
+      '@internal/tsconfig':
+        specifier: workspace:*
+        version: link:../../tooling/typescript
+      '@internal/tsdown-config':
+        specifier: workspace:*
+        version: link:../../tooling/tsdown
+      '@internal/vitest-config':
+        specifier: workspace:*
+        version: link:../../tooling/vitest
+      '@storybook/react':
+        specifier: catalog:dev
+        version: 8.6.20(@storybook/test@8.6.20(storybook@8.6.20(prettier@3.10.3)))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@8.6.20(prettier@3.10.3))(typescript@5.9.3)
+      '@testing-library/jest-dom':
+        specifier: catalog:dev
+        version: 6.9.1
+      '@testing-library/react':
+        specifier: catalog:dev
+        version: 16.3.3(@testing-library/dom@10.4.0)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@types/node':
+        specifier: catalog:dev
+        version: 22.20.8
+      '@types/react':
+        specifier: catalog:dev
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: catalog:dev
+        version: 19.3.0(@types/react@19.3.4)
+      '@vitest/coverage-v8':
+        specifier: catalog:dev
+        version: 3.2.7(vitest@3.2.7)
+      '@vitest/ui':
+        specifier: catalog:dev
+        version: 3.2.7(vitest@3.2.7)
+      eslint:
+        specifier: catalog:dev
+        version: 9.39.4(jiti@2.7.0)
+      jsdom:
+        specifier: catalog:dev
+        version: 27.4.0(postcss@8.5.35)
+      react:
+        specifier: catalog:prod
+        version: 19.2.8
+      react-dom:
+        specifier: catalog:prod
+        version: 19.2.8(react@19.2.8)
+      tsdown:
+        specifier: catalog:dev
+        version: 0.15.12(typescript@5.9.3)
+      tsx:
+        specifier: catalog:dev
+        version: 4.23.16
+      typescript:
+        specifier: catalog:dev
+        version: 5.9.3
+      typescript-eslint:
+        specifier: catalog:dev
+        version: 8.77.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3)
+      vitest:
+        specifier: catalog:dev
+        version: 3.2.7(@types/debug@4.1.12)(@types/node@22.20.8)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@27.4.0(postcss@8.5.35))(lightningcss@1.33.0)(msw@2.15.0(@types/node@22.20.8)(typescript@5.9.3))(tsx@4.23.16)(yaml@2.9.1)
+
   packages/shadcn-ui:
     dependencies:
       '@ebay/nice-modal-react':

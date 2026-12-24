@@ -1,0 +1,93 @@
+/*
+ * The colours of the public pages, light and dark.
+ *
+ * `data-site` is the page itself (SiteShell sets it). `data-site-page` goes on
+ * <html>, for menus and dialogs, which open outside the page's own element.
+ *
+ * Each colour is set twice, as `--x` and `--color-x`: Tailwind themes read one
+ * or the other, depending on `@theme inline`.
+ */
+[data-site],
+:root[data-site-page] {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --foreground: #1f1f1f;
+  --card: #fafafa;
+  --card-foreground: #1f1f1f;
+  --popover: #ffffff;
+  --popover-foreground: #1f1f1f;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #1f1f1f;
+  --muted: #f5f5f5;
+  --muted-foreground: #5c5c5c;
+  --accent: #f5f5f5;
+  --accent-foreground: #1f1f1f;
+  --border: #e2e2e2;
+  --input: #b5b5b5;
+  --ring: #555555;
+
+  --site-title: #000000;
+  --site-number: #333333;
+  --site-dots: #cfcfcf;
+  --site-stripe: #ececec;
+  --site-button-hover: #333333;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* Dark by the app's theme, unless the page is always light; or always dark. */
+.dark [data-site]:not(.light),
+[data-site].dark,
+:root.dark[data-site-page] {
+  color-scheme: dark;
+
+  --background: #000000;
+  --foreground: #ededed;
+  --card: #0b0b0b;
+  --card-foreground: #ededed;
+  --popover: #171717;
+  --popover-foreground: #ededed;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ededed;
+  --muted: #111111;
+  --muted-foreground: #a8a8a8;
+  --accent: #1a1a1a;
+  --accent-foreground: #ededed;
+  --border: #2b2b2b;
+  --input: #4a4a4a;
+  --ring: #bdbdbd;
+
+  --site-title: #ffffff;
+  --site-number: #d6d6d6;
+  --site-dots: #3d3d3d;
+  --site-stripe: #161616;
+  --site-button-hover: #d6d6d6;
+}
+
+/* A link to a part of the same page glides there. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-site-page] {
+    scroll-behavior: smooth;
+  }
+}
