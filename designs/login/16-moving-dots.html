@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>16 Moving dots</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../pricing/shared.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.card{border-color:#5a5a5a}
+</style>
+<script src="shared.js"></script>
+<script>
+/* A slow wave runs through the dots for four seconds and while the mouse moves; the dots around the mouse light up. Still for people who ask for less motion. */
+dotField(18, (x, y, w, h, t, m) => { const wave = Math.sin(x * 0.011 + t * 0.7) * Math.cos(y * 0.013 - t * 0.5); const near = Math.max(0, 1 - Math.hypot(x - m.x, y - m.y) / 170) * m.glow; return 0.13 + Math.max(0, wave) * 0.34 + near * 0.6; }, true);
+window.design = () => stage(`<canvas aria-hidden="true"></canvas>${card(crosses)}`);
+</script>
+</head>
+<body></body>
+</html>

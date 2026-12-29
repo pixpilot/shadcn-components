@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4 Price list</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.hd{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end;padding:56px 48px 28px}
+.it{display:grid;grid-template-columns:4fr 4fr 3fr 190px;align-items:center;gap:8px 28px;padding:30px 48px;border-top:1px solid var(--l)}.it:hover{background:#0b0b0b}
+.it .nm{font-size:clamp(32px,3.4vw,46px);line-height:1.05;letter-spacing:-.045em;font-weight:500;color:#fff}.it .pr{text-align:right}.it .pr b{display:block;font-size:clamp(32px,3.4vw,46px);line-height:1.05;letter-spacing:-.045em;font-weight:500;color:#fff}.it .bt{width:100%}
+.it.sm{padding:22px 48px}.it.sm :is(.nm,.pr b){font-size:28px}
+@media(max-width:920px){.hd{padding:44px 18px 24px}.it,.it.sm{grid-template-columns:minmax(0,1fr) auto;padding:26px 18px}.it .in{grid-row:2;grid-column:1/-1}.it .bt{grid-column:1/-1;margin-top:10px}.it .pr{max-width:9em}}
+</style>
+<script src="shared.js"></script>
+<script>
+window.design = () => `${top_()}
+<section><div class="hd"><h2>Every month</h2>${controls()}</div>${plans().map((p) => `<div class="it"><div><h3 class="nm">${p.name}</h3><p class="mu">${p.text}</p></div><div class="in"><p class="wh">${n(p.credits)} credits, ${time(p.credits)} of video</p><p class="mu">${features(p).join(' · ')}</p></div><div class="pr"><b class="num">${perMonth(p)}</b><span class="mu">${after(p)}</span></div><a class="bt ${p.id === 'creator' || S.few ? 'on' : ''}" href="#">${cta(p)}</a></div>`).join('')}</section>
+<section><div class="hd"><h2>Once</h2><p class="mu">Credits from a pack last 12 months.</p></div>${packs().map((p) => `<div class="it sm"><h3 class="nm">${n(p.credits)} credits</h3><p class="mu in">${time(p.credits)} of video</p><div class="pr"><b class="num">${cash(p.price[S.cur])}</b></div><a class="bt" href="#">Buy</a></div>`).join('')}</section>
+${costSection()}`;
+</script>
+</head>
+<body></body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>20 Dashes and dots</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.dd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px dashed #4a4a4a}.dd .plan+.plan{border-left:1px dashed #4a4a4a}
+/* A small ring where the dashed lines meet. */
+.dd .plan+.plan::before,.dd .plan+.plan::after{content:"";position:absolute;left:-6px;width:11px;height:11px;border:1px solid #8a8a8a;border-radius:50%;background:#000}
+.dd .plan+.plan::before{top:-6px}.dd .plan+.plan::after{bottom:-6px}
+.dd .hot h3::after{content:"";display:inline-block;width:9px;height:9px;margin-left:12px;border-radius:50%;background:#fff;vertical-align:.12em}
+@media(max-width:920px){.dd{grid-template-columns:minmax(0,1fr)}.dd .plan+.plan{border-left:0;border-top:1px dashed #4a4a4a}.dd .plan+.plan::after{top:-6px;bottom:auto;left:auto;right:-6px}}
+</style>
+<script src="shared.js"></script>
+<script>
+const deco = (p) => '';
+const packDeco = (p) => '';
+window.design = () => decorated(
+  `<div class="dd">${plans().map((p) => `<div class="plan ${isHot(p) ? 'hot' : ''}">${deco(p)}${planBody(p)}</div>`).join('')}</div>`,
+  `<div class="dd sm">${packs().map((p) => `<div class="plan pack">${packDeco(p)}${packBody(p)}</div>`).join('')}</div>`);
+</script>
+</head>
+<body></body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>20 Dot shadow</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../pricing/shared.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.hold{position:relative;width:min(100%,460px)}.hold::before{content:"";position:absolute;inset:0;transform:translate(26px,26px);background:radial-gradient(#9a9a9a 1.200px,transparent 1.500px) 0 0/9px 9px}
+.hold .card{width:100%;border-color:#8a8a8a}
+@media(max-width:920px){.hold{width:calc(100% - 16px);justify-self:start}.hold::before{transform:translate(16px,16px)}}
+</style>
+<script src="shared.js"></script>
+<script>
+/* The box's shadow is printed in dots. */
+window.design = () => stage(`<div class="hold">${card()}</div>`);
+</script>
+</head>
+<body></body>
+</html>

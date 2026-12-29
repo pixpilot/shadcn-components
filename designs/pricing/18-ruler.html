@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>18 Ruler</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.rl{--g:30px;border:1px solid var(--l)}
+.tk{position:relative;height:34px;border-bottom:1px solid var(--l);background:repeating-linear-gradient(90deg,#8a8a8a 0 1px,transparent 1px 60px) 0 100%/100% 18px no-repeat,repeating-linear-gradient(90deg,#4f4f4f 0 1px,transparent 1px 12px) 0 100%/100% 9px no-repeat}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) var(--g) minmax(0,1fr) var(--g) minmax(0,1fr)}
+.gt{border-inline:1px solid var(--l);background:repeating-linear-gradient(135deg,#363636 0 1px,transparent 1px 8px)}
+.hot{background:#0d0d0d}.hot::before{content:"";position:absolute;left:50%;top:-35px;width:22px;height:26px;transform:translateX(-50%);background:#fff;clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%)}
+.hot::after{content:"";position:absolute;inset:-1px 0 auto;height:2px;background:#fff}
+.void{grid-column:span 3;background:var(--dots)}
+@media(max-width:920px){.rw{grid-template-columns:minmax(0,1fr)}.gt{height:22px;border-inline:0;border-block:1px solid var(--l)}.void{display:none}.hot::before{display:none}.rw:has(.void) .gt{display:none}}
+</style>
+<script src="shared.js"></script>
+<script>
+const gap = '<div class="gt" aria-hidden="true"></div>';
+const ruled = (cells) => `<div class="rl"><div class="tk" aria-hidden="true"></div><div class="rw">${cells.join(gap)}${S.few ? `${gap}<div class="void" aria-hidden="true"></div>` : ''}</div></div>`;
+window.design = () => decorated(
+  ruled(plans().map((p) => `<div class="plan ${isHot(p) ? 'hot' : ''}">${planBody(p)}</div>`)),
+  ruled(packs().map((p) => `<div class="plan pack">${packBody(p)}</div>`)));
+</script>
+</head>
+<body></body>
+</html>

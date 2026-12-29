@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>5 Timeline</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.hd{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;padding:28px 48px}
+.tl{--w:230px;--e:300px;position:relative}
+.tr{display:grid;grid-template-columns:var(--w) minmax(0,1fr) var(--e);border-top:1px solid var(--l)}.tr>*{padding:24px}.tr>:first-child{padding-left:48px}.tr>:last-child{padding-right:48px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-left:1px solid var(--l)}
+.lane{border-left:1px solid var(--l);padding-inline:0!important;display:flex;align-items:center;position:relative;background:repeating-linear-gradient(90deg,var(--l) 0 1px,transparent 1px 20%)}
+.clip{height:58px;border:1px solid var(--i);border-left:0;border-radius:0 10px 10px 0;background:#171717;min-width:6px;transition:background .2s}.tag{padding:0 14px;color:var(--m);white-space:nowrap;background:#000;border-radius:8px;margin-left:8px}
+.clip.in+.tag{display:none}.clip span{display:none}.clip.in span{display:block;margin:14px 0 0 8px;padding:0 8px;width:max-content;white-space:nowrap;position:relative;z-index:2;background:inherit}.clip.lit span{background:#fff}.tag{position:relative;z-index:2}
+.clip.lit{background:#fff;color:#000;border-color:#fff}
+.ruler .lane{height:92px;padding:0!important;background:none;display:block}.ruler i{white-space:nowrap;position:absolute;bottom:8px;font-style:normal;font-size:16px;color:var(--m);transform:translateX(-50%)}.ruler i:first-of-type{transform:none;padding-left:8px}.ruler i:last-of-type{transform:translateX(-100%);padding-right:8px}
+.ruler input{position:absolute;inset:0 -10px auto;width:calc(100% + 20px);z-index:3;opacity:0;height:44px}.ruler input:focus-visible~.hold{outline:2px solid #bdbdbd;outline-offset:3px}
+.hold{position:absolute;top:8px;transform:translateX(-50%);background:#fff;color:#000;border-radius:8px;padding:2px 12px;font-weight:500;white-space:nowrap;z-index:2;pointer-events:none}
+.line{position:absolute;top:0;bottom:0;width:2px;background:#fff;z-index:1;pointer-events:none;mix-blend-mode:difference}
+.pr b{font-size:32px;font-weight:500;letter-spacing:-.04em;color:#fff;display:block;line-height:1.1}.grp{position:relative;z-index:2;background:#000;padding:20px 48px;border-top:1px solid var(--l);color:#fff}
+@media(max-width:920px){.hd,.grp{position:relative;z-index:2;background:#000;padding:22px 18px}.tr{grid-template-columns:minmax(0,1fr)}.tr>:first-child,.tr>*,.tr>:last-child{padding:14px 18px}.tr>:last-child{border-left:0}.lane{border-left:0;padding:0!important;margin:0 18px}.tr>:not(.lane){position:relative;z-index:2;background:#000}.ruler>:first-child{padding-bottom:0}.ruler i:nth-of-type(5){display:none}.ruler>:last-child{display:none!important}}
+</style>
+<script src="shared.js"></script>
+<script>
+const max = () => (S.few ? 500 : 3000);
+const TIGHT = 0.22;
+const track = (p, name, sub, price, note, label, on) => `<div class="tr"><div><h3>${name}</h3><p class="mu">${sub}</p></div><div class="lane"><div class="clip ${p.credits / max() > TIGHT ? 'in' : ''}" data-len="${p.credits}" style="width:${(p.credits / max()) * 100}%"><span>${time(p.credits)}</span></div><span class="tag">${time(p.credits)}</span></div><div><div class="pr"><b class="num">${price}</b><span class="mu">${note}</span></div><a class="bt ${on ? 'on' : ''}" href="#">${label}</a></div></div>`;
+window.onCalc = () => {
+  const lane = document.querySelector('.ruler .lane'), box = document.querySelector('.tl');
+  const at = Math.min(need() / max(), 1);
+  const hold = document.querySelector('.hold');
+  hold.style.left = `clamp(48px, ${at * 100}%, calc(100% - 48px))`;
+  hold.textContent = time(need());
+  document.querySelector('.line').style.left = `${lane.getBoundingClientRect().left - box.getBoundingClientRect().left + at * lane.clientWidth}px`;
+  document.querySelectorAll('.clip').forEach((c) => c.classList.toggle('lit', +c.dataset.len >= need()));
+};
+addEventListener('resize', () => window.onCalc());
+window.design = () => `${top_('<p class="mu" style="font-size:17px">Drag the white marker to the length you need. Everything long enough lights up.</p>')}
+<section class="hd"><h3>Every month</h3>${controls()}</section>
+<section class="tl"><div class="line"></div><div class="tr ruler"><div class="mu">I need</div><div class="lane"><input data-key="sec" data-calc="sec" type="range" aria-label="Video you need" min="0" max="${max()}" step="${S.few ? 10 : 30}" value="${S.sec}"><div class="hold num"></div>${[0, 1, 2, 3, 4, 5].map((i) => `<i style="left:${i * 20}%">${S.few ? `${i * 100}s` : i * 10}${S.few || i < 5 ? '' : ' min'}</i>`).join('')}</div><div></div></div>
+${plans().map((p) => track(p, p.name, `${n(p.credits)} credits, ${p.storage}<br>${p.mark}`, perMonth(p), after(p), p.price[S.cur] === 0 ? 'Start' : 'Choose', p.id === 'creator' || S.few)).join('')}
+<div class="grp"><h3>Once, when you need more</h3><p class="mu">Credits from a pack last 12 months.</p></div>
+${packs().map((p) => track(p, `${n(p.credits)} credits`, p.name, cash(p.price[S.cur]), 'once', 'Buy', false)).join('')}</section>
+<section class="split"><div><h2>What a credit buys</h2></div><div>${costTable()}</div></section>`;
+</script>
+</head>
+<body></body>
+</html>

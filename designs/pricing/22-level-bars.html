@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>22 Level bars</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.lv .plan+.plan{border-left:1px solid var(--l)}.lv .plan:first-child{padding-left:0}.lv .plan:last-child{padding-right:0}
+.bars{display:flex;align-items:flex-end;gap:5px;height:34px;margin-bottom:24px}.bars i{width:7px;height:calc(10px + var(--n)*8px);background:#2f2f2f}.bars .f{background:#8a8a8a}.hot .bars .f{background:#fff}
+@media(max-width:920px){.lv{grid-template-columns:minmax(0,1fr)}.lv .plan,.lv .plan:first-child,.lv .plan:last-child{padding:30px 0}.lv .plan+.plan{border-left:0;border-top:1px solid var(--l)}}
+</style>
+<script src="shared.js"></script>
+<script>
+/* One bar for the smallest, all of them for the biggest. */
+const bars = (p, all) => { const at = all.findIndex((x) => x.id === p.id); return `<div class="bars" aria-hidden="true">${all.map((_, i) => `<i class="${i <= at ? 'f' : ''}" style="--n:${i}"></i>`).join('')}</div>`; };
+const deco = (p) => bars(p, PLANS);
+const packDeco = (p) => S.few ? '' : bars(p, PACKS);
+window.design = () => decorated(
+  `<div class="lv">${plans().map((p) => `<div class="plan ${isHot(p) ? 'hot' : ''}">${deco(p)}${planBody(p)}</div>`).join('')}</div>`,
+  `<div class="lv sm">${packs().map((p) => `<div class="plan pack">${packDeco(p)}${packBody(p)}</div>`).join('')}</div>`);
+</script>
+</head>
+<body></body>
+</html>

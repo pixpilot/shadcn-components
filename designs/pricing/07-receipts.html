@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>7 Receipts</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.desk{background:var(--dots);padding:56px 40px 72px}.desk .ctl{justify-content:center;margin-bottom:48px}
+.rs{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:40px 36px}
+.r{width:min(100%,340px);background:#fff;color:#111;font:400 16px/1.6 "Geist Mono",ui-monospace,monospace;padding:32px 24px 44px;--z:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%;transition:transform .25s}
+.r:nth-child(1){transform:rotate(-1.6deg)}.r:nth-child(2){transform:translateY(-14px) rotate(.5deg)}.r:nth-child(3){transform:rotate(1.8deg)}.r:is(:hover,:focus-within){transform:translateY(-18px)}
+.r h3{color:#000;font-size:30px;text-align:center}.r .c{text-align:center;color:#555}
+.r dl{border-block:1.5px dashed #999;margin:20px 0;padding:14px 0}.r dl div{display:flex;align-items:baseline;gap:8px}.r dt::after{content:""}.r dl div::before{content:"";order:1;flex:1;border-bottom:2px dotted #bbb;min-width:12px}.r dd{order:2;text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:baseline}.tot b{font:500 46px/1 Geist,sans-serif;letter-spacing:-.05em}
+.r .bt{width:100%;margin-top:22px;background:#fff;color:#000;border:1.5px solid #000;font-family:Geist,sans-serif}.r .bt:hover,.r .bt.on{background:#000;color:#fff}
+.code{height:44px;margin-top:22px;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 5px,#000 5px 6px,#fff 6px 10px,#000 10px 14px,#fff 14px 16px)}
+.cps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;padding:36px 48px 56px}
+.cp{display:grid;grid-template-columns:1fr auto;background:#fff;color:#111;border-radius:12px;-webkit-mask:radial-gradient(circle 11px at calc(100% - 112px) 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 112px) 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle 11px at calc(100% - 112px) 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 112px) 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat}
+.cp>div{padding:22px}.cp b{display:block;font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.04em}.cp a{width:112px;display:grid;place-content:center;text-align:center;border-left:2px dashed #aaa;font-weight:500;border-radius:0 12px 12px 0}.cp a:hover{background:#000;color:#fff}.cp a strong{font-size:26px;font-weight:500;letter-spacing:-.04em}
+.hd{padding:44px 48px 0}
+@media(max-width:920px){.desk{padding:40px 14px 56px}.r:nth-child(n){transform:none}.cps{padding:28px 18px 44px}.hd{padding:40px 18px 0}}
+@media(prefers-reduced-motion:reduce){.r{transition:none}}
+</style>
+<script src="shared.js"></script>
+<script>
+const line = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`;
+window.onCalc = () => { document.querySelector('#mine').innerHTML = `<h3>Your video</h3><p class="c">Worked out as you slide</p><dl>${line('Video', time(S.sec))}${line('Custom music', S.music ? time(S.music) : 'none')}${line('Voice', 'included')}${line('Captions', 'included')}${line('Every shape', 'included')}</dl><p class="tot"><span>Credits</span><b class="num">${n(need())}</b></p><div class="code" aria-hidden="true"></div>`; };
+window.design = () => `${top_()}
+<section class="desk"><div class="ctl">${yearSwitch()}${currency()}</div><div class="rs">${plans().map((p) => `<article class="r"><h3>${p.name}</h3><p class="c">${p.text}</p><dl>${line('Credits', n(p.credits))}${line('Video', time(p.credits))}${line('Storage', p.storage)}${line('Longest', p.longest)}${line('Our mark', p.mark === 'No mark' ? 'no' : 'yes')}</dl><p class="tot"><span>Total</span><b class="num">${perMonth(p)}</b></p><p style="text-align:right;color:#555">${after(p)}</p><a class="bt ${p.id === 'creator' || S.few ? 'on' : ''}" href="#">${cta(p)}</a><div class="code" aria-hidden="true"></div></article>`).join('')}</div></section>
+<section><div class="hd"><h2>Need more? Tear one off</h2><p class="mu" style="margin-top:14px">Buy once. Credits from a pack last 12 months.</p></div><div class="cps">${packs().map((p) => `<div class="cp"><div><b class="num">${n(p.credits)} credits</b>${time(p.credits)} of video</div><a href="#" aria-label="Buy ${n(p.credits)} credits for ${cash(p.price[S.cur])}"><strong class="num">${cash(p.price[S.cur])}</strong>Buy</a></div>`).join('')}</div></section>
+<section class="split"><div><h2>What a credit buys</h2><div style="margin-top:28px">${costTable()}</div><label for="sec" style="display:flex;justify-content:space-between;margin-top:32px"><span>Video</span><output data-out="sec"></output></label><input id="sec" data-key="sec" data-calc="sec" type="range" min="0" max="3000" step="15" value="${S.sec}"><label for="music" style="display:flex;justify-content:space-between;margin-top:12px"><span>Custom music</span><output data-out="music"></output></label><input id="music" data-key="music" data-calc="music" type="range" min="0" max="600" step="4" value="${S.music}"></div><div class="dot" style="display:grid;place-items:center"><div class="r" id="mine" style="transform:rotate(1.2deg)" aria-live="polite"></div></div></section>`;
+</script>
+</head>
+<body></body>
+</html>

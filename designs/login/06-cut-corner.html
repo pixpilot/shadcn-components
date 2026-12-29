@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>6 Cut corner</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../pricing/shared.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.cut{position:relative;width:100%;background:#6b6b6b;clip-path:polygon(0 0,calc(100% - 64px) 0,100% 64px,100% 100%,0 100%);padding:1px}
+.cut .box{clip-path:polygon(0 0,calc(100% - 63.600px) 0,100% 63.600px,100% 100%,0 100%);padding-bottom:38px}
+.cut .box::after{content:"";position:absolute;left:32px;bottom:0;width:72px;height:3px;background:#fff}
+.hold{position:relative;width:100%}.hold::before{content:"";position:absolute;right:0;top:0;width:54px;height:54px;clip-path:polygon(18% 0,100% 0,100% 82%);background:repeating-linear-gradient(135deg,#8a8a8a 0 1px,transparent 1px 6px)}
+@media(max-width:920px){.cut .box::after{left:20px}}
+</style>
+<script src="shared.js"></script>
+<script>
+window.design = () => centred(`<div class="hold"><div class="cut"><div class="box">${step()}</div></div></div>`);
+</script>
+</head>
+<body></body>
+</html>

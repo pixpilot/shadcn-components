@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>21 Top line</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.tl .plan{padding:34px 0 0;border-top:1px solid #3a3a3a}
+.tl .plan::before{content:"";position:absolute;left:0;top:-2px;width:36px;height:3px;background:#8a8a8a}
+.tl .plan::after{content:"";position:absolute;right:0;top:34px;width:40px;height:24px;background:radial-gradient(#5a5a5a 1.3px,transparent 1.7px) 0 0/8px 8px}
+.tl .hot::before{width:100%;background:#fff}.tl .hot::after{background:radial-gradient(#fff 1.3px,transparent 1.7px) 0 0/8px 8px}
+.tl h3{padding-right:56px}
+@media(max-width:920px){.tl{grid-template-columns:minmax(0,1fr);gap:48px}.tl .plan{padding:28px 0 0}.tl .plan::after{top:28px}}
+</style>
+<script src="shared.js"></script>
+<script>
+const deco = (p) => '';
+const packDeco = (p) => '';
+window.design = () => decorated(
+  `<div class="tl">${plans().map((p) => `<div class="plan ${isHot(p) ? 'hot' : ''}">${deco(p)}${planBody(p)}</div>`).join('')}</div>`,
+  `<div class="tl sm">${packs().map((p) => `<div class="plan pack">${packDeco(p)}${packBody(p)}</div>`).join('')}</div>`);
+</script>
+</head>
+<body></body>
+</html>

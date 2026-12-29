@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>14 All cells</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../pricing/shared.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.stage{background:var(--dots)}.card{width:min(100%,520px);border-color:#4a4a4a}.card>*+*,.cells>*+*{border-top:1px solid var(--l)!important}.card>.x{border:0!important}
+.t{padding:40px 32px 34px}.t h2{font-size:38px;line-height:1.05;letter-spacing:-.045em}.t p{margin-top:12px}
+.w{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:18px;width:100%;min-height:80px;padding:0 32px;border:0;background:none;color:#fff;font-size:20px;letter-spacing:-.015em;text-align:left}.w::after{content:"→";font-size:24px;color:var(--m)}.w svg{width:24px;height:24px}
+.w:hover,.w.on{background:#fff;color:#000}.w:hover::after,.w.on::after{color:#000}.w.on:hover{background:#d6d6d6}.w:focus-visible{outline-offset:-4px}.w.on:focus-visible{outline-color:#000}.w.small{min-height:62px;font-size:17px;color:var(--m)}.w.small:hover{color:#000}
+.f{display:grid;padding:18px 32px 14px;gap:2px}.f label{color:var(--m);font-size:16px}.f input{border:0;background:none;padding:4px 0;min-height:44px;color:#fff;font-size:22px;letter-spacing:-.02em}.f input:focus-visible{outline:0}.f:focus-within{box-shadow:inset 3px 0 #fff}
+.card .foot{padding:20px 32px}
+@media(max-width:920px){.t,.f,.w,.card .foot{padding-inline:20px}.t{padding-block:30px 26px}.t h2{font-size:32px}.w{font-size:18px;gap:14px}}
+</style>
+<script src="shared.js"></script>
+<script>
+/* No buttons inside a box: every line of the box is a cell, and a whole cell is the button. */
+const PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="m11.3 11.7 8.2-8.2M16 7l3 3"/></svg>';
+const w = (icon, words, set = '', cls = '') => `<button ${set === 'send' ? '' : 'type="button"'} class="w ${cls}" ${set && set !== 'send' ? `data-set="${set}"` : ''}>${icon || '<span></span>'}<span>${words}</span></button>`;
+const f = (id, label, type, value = '') => `<div class="f"><label for="${id}">${label}</label><input id="${id}" data-key="${id}" type="${type}" value="${esc(value)}" autocomplete="off" ${S.bad && id === 'email' ? 'aria-invalid="true" aria-describedby="bad"' : ''}>${S.bad && id === 'email' ? `<p class="bad" id="bad" role="alert">${S.bad}</p>` : ''}</div>`;
+const t = (title, words = '') => `<div class="t"><h2>${title}</h2>${words}</div>`;
+const pass = () => `<form data-form="password" class="cells" novalidate>${f('user', 'Your email', 'email')}${f('pass', 'Password', 'password')}${w('', 'Sign in', 'send', 'on')}</form>`;
+const steps = {
+  signin: () => t('Welcome to Acme', '<p class="mu">Choose how you sign in.</p>') + w(G, 'Sign in with Google') + w(MAIL, 'Email me a sign-in link', 'step:email') + (S.ways === 'now' ? '' : S.open ? pass() : w(PEN, S.ways === 'invite' ? 'Have an invitation? Sign in here' : 'Use my password', 'open:true', S.ways === 'invite' ? 'small' : '')),
+  email: () => t('Sign in with email', '<p class="mu">No password. We email you a link that works once.</p>') + `<form data-form="email" class="cells" novalidate>${f('email', 'Your email', 'email', S.email)}${w(MAIL, 'Email me a sign-in link', 'send', 'on')}</form>` + w('', S.ways === 'now' ? 'Back to sign in' : 'Sign in with a password instead', 'step:signin', 'small'),
+  sent: () => t('Check your email', `<p class="mu">We sent a sign-in link to ${address()}. Open it in this browser. It works once.</p><p class="mu">Can’t find it? Look in your spam folder.</p>`) + w(MAIL, 'Use a different email', 'step:email') + w('', 'Back to sign in', 'step:signin', 'small'),
+};
+window.design = () => stage(`<div class="card">${crosses}${steps[S.step]()}${foot()}</div>`);
+</script>
+</head>
+<body></body>
+</html>

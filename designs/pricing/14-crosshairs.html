@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>14 Crosshairs</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--l)}.gr>*+*{border-left:1px solid var(--l)}
+.x{position:absolute;width:19px;height:19px;z-index:1;pointer-events:none;background:linear-gradient(#b5b5b5 0 0) 50%/1px 100% no-repeat,linear-gradient(#b5b5b5 0 0) 50%/100% 1px no-repeat}
+.x:nth-of-type(1){left:-10px;top:-10px}.x:nth-of-type(2){right:-10px;top:-10px}.x:nth-of-type(3){left:-10px;bottom:-10px}.x:nth-of-type(4){right:-10px;bottom:-10px}
+.hot::before{content:"";position:absolute;inset:0 0 auto;height:210px;background:radial-gradient(#7a7a7a 1px,transparent 1.3px) 50% 0/12px 12px;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}.hot>*{position:relative}.hot>.x{position:absolute}
+.hot h3,.hot h3+.mu{background:#000;padding-inline:8px;margin-left:-8px}
+.void{grid-column:span 2}
+@media(max-width:920px){.gr{grid-template-columns:minmax(0,1fr)}.gr>*+*{border-left:0;border-top:1px solid var(--l)}.void{display:none}}
+</style>
+<script src="shared.js"></script>
+<script>
+const rest = () => (S.few ? '<div class="void" aria-hidden="true"></div>' : '');
+
+const crosses = '<i class="x" aria-hidden="true"></i>'.repeat(4);
+window.design = () => decorated(
+  `<div class="gr">${plans().map((p) => `<div class="plan ${isHot(p) ? 'hot' : ''}">${crosses}${planBody(p)}</div>`).join('')}${rest()}</div>`,
+  `<div class="gr">${packs().map((p) => `<div class="plan pack">${crosses}${packBody(p)}</div>`).join('')}${rest()}</div>`);
+</script>
+</head>
+<body></body>
+</html>

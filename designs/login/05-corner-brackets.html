@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>5 Corner brackets</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../pricing/shared.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.mid{background:radial-gradient(#5a5a5a 1px,transparent 1.4px) 50% 50%/20px 20px}.mid h1,.mid .legal{background:#000;padding:4px 14px}
+.box{background:#0b0b0b;border:1px solid var(--l)}.box .fld input,.box .bt:not(.on){background:#000}.box .bt:not(.on):hover{background:#fff}
+.box::before,.box::after,.br::before,.br::after{content:"";position:absolute;width:26px;height:26px;border:0 solid #fff}
+.box::before{left:-13px;top:-13px;border-width:2px 0 0 2px}.box::after{right:-13px;top:-13px;border-width:2px 2px 0 0}.br::before{left:-13px;bottom:-13px;border-width:0 0 2px 2px}.br::after{right:-13px;bottom:-13px;border-width:0 2px 2px 0}
+.mid{gap:38px}
+</style>
+<script src="shared.js"></script>
+<script>
+window.design = () => centred(`<div class="box">${step()}<i class="br" aria-hidden="true"></i></div>`);
+</script>
+</head>
+<body></body>
+</html>

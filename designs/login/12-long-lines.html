@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>12 Long lines</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../pricing/shared.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.stage{padding:0;grid-template:minmax(72px,1fr) auto minmax(72px,1fr)/minmax(0,1fr) minmax(0,460px) minmax(0,1fr);place-items:stretch}
+.stage>*{border:solid var(--l);border-width:0 1px 1px 0}.stage>:nth-child(3n){border-right:0}.stage>:nth-child(n+7){border-bottom:0}
+.d{background:var(--dots)}.stage .card{width:auto;border-color:#4a4a4a;border-width:1px;margin:-1px 0 0 -1px}
+@media(max-width:920px){.stage{grid-template-columns:14px minmax(0,1fr) 14px;grid-template-rows:48px auto minmax(48px,1fr)}}
+</style>
+<script src="shared.js"></script>
+<script>
+/* The box's own lines go on to the edges of the page; dots only beside it. */
+const empty = (dots) => `<div class="${dots ? 'd' : ''}" aria-hidden="true"></div>`;
+window.design = () => stage(empty() + empty(true) + empty() + empty(true) + card(crosses) + empty(true) + empty() + empty(true) + empty());
+</script>
+</head>
+<body></body>
+</html>

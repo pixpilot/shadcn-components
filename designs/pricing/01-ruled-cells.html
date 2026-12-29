@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>1 Ruled cells</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:28px 32px}
+.cell{display:flex;flex-direction:column;align-items:flex-start;padding:36px 32px}
+.cell .price{margin:28px 0 8px}.cell ul{margin:26px 0 32px;width:100%}.cell li{padding:12px 0;border-top:1px solid var(--l)}.cell .bt{width:100%;margin-top:auto}
+.pack{padding:30px 32px}.pack .price{font-size:40px;margin:16px 0 20px}
+@media(max-width:920px){.bar{padding:24px 18px}.cell,.pack{padding:32px 18px}}
+</style>
+<script src="shared.js"></script>
+<script>
+const rest = () => (S.few ? '<div class="dot span2" aria-hidden="true"></div>' : '');
+window.design = () => `${top_()}
+<section><div class="bar"><h3>Every month</h3>${controls()}</div></section>
+<section class="c3">${plans().map((p) => `<div class="cell"><h3>${p.name}</h3><p class="mu">${p.text}</p><p class="price num">${perMonth(p)}</p><p class="mu">${after(p)}</p><ul><li class="wh">${n(p.credits)} credits, ${time(p.credits)} of video</li>${features(p).map((f) => `<li>${f}</li>`).join('')}</ul><a class="bt ${p.id === 'creator' || S.few ? 'on' : ''}" href="#">${cta(p)}</a></div>`).join('')}${rest()}</section>
+<section><div class="bar"><h3>Once, when you need more</h3><p class="mu">Credits from a pack last 12 months.</p></div></section>
+<section class="c3">${packs().map((p) => `<div class="cell pack"><p class="wh">${n(p.credits)} credits</p><p class="mu">${time(p.credits)} of video</p><p class="price num">${cash(p.price[S.cur])}</p><a class="bt" href="#">Buy ${n(p.credits)} credits</a></div>`).join('')}${rest()}</section>
+${costSection()}`;
+</script>
+</head>
+<body></body>
+</html>

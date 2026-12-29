@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>16 Cut corners</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cut{position:relative;display:grid;--k:56px;--ln:#404040;--bg:#0c0c0c}
+.cut::before{content:"";position:absolute;inset:0;background:var(--ln);clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% var(--k),100% 100%,0 100%)}
+.cut .plan{background:var(--bg);margin:1px;clip-path:polygon(0 0,calc(100% - var(--k) + .4px) 0,100% calc(var(--k) - .4px),100% 100%,0 100%)}
+.cut::after{content:"";position:absolute;right:0;top:0;width:calc(var(--k) - 10px);height:calc(var(--k) - 10px);clip-path:polygon(0 0,100% 0,100% 100%);background:repeating-linear-gradient(45deg,#8a8a8a 0 1.5px,#1a1a1a 1.5px 6px)}
+.cut .plan::after{content:"";position:absolute;left:0;bottom:0;width:44px;height:4px;background:#5a5a5a}
+.cut.hot{--ln:#fff;--bg:#121212}.cut.hot::after{background:#fff}.cut.hot .plan::after{background:#fff;width:100%}
+.cut h3{padding-right:48px}.cut.sm{--k:40px}
+.void{grid-column:span 2}
+@media(max-width:920px){.cs{grid-template-columns:minmax(0,1fr);gap:18px}.void{display:none}}
+</style>
+<script src="shared.js"></script>
+<script>
+window.design = () => decorated(
+  `<div class="cs">${plans().map((p) => `<div class="cut ${isHot(p) ? 'hot' : ''}"><div class="plan">${planBody(p)}</div></div>`).join('')}</div>`,
+  `<div class="cs">${packs().map((p) => `<div class="cut sm"><div class="plan pack">${packBody(p)}</div></div>`).join('')}</div>`);
+</script>
+</head>
+<body></body>
+</html>

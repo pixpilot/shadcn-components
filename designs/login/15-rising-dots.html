@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>15 Rising dots</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../pricing/shared.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.card{border-color:#5a5a5a}
+</style>
+<script src="shared.js"></script>
+<script>
+/* Printed dots grow towards the bottom of the page, in soft hills behind the box. */
+dotField(15, (x, y, w, h) => { const hill = 0.46 + 0.13 * Math.sin((x / w) * 6.3 + 0.6) + 0.05 * Math.sin((x / w) * 15); return Math.max(0, (y / h - hill) * 1.7); });
+window.design = () => stage(`<canvas aria-hidden="true"></canvas>${card()}`);
+</script>
+</head>
+<body></body>
+</html>

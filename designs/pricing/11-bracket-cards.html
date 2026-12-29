@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>11 Bracket cards</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.hd{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;padding:44px 48px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:36px;padding:44px 48px 64px}.cards.one{grid-template-columns:minmax(0,400px)}
+.cd{position:relative;display:flex;flex-direction:column;padding:34px 30px 30px;background:#121212;border:1px solid var(--l)}
+.cd .hdr{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px}.bdg{border:1px solid currentColor;padding:4px 12px;font-size:16px;font-weight:500}
+.cd .sub{margin-top:12px;min-height:3.1em}.cd .pr{display:flex;align-items:baseline;gap:10px;margin-top:18px}.cd .price{font-size:64px}
+.cd .bill{margin-top:8px;padding-bottom:24px;border-bottom:1px dashed #4a4a4a}
+.cd ul{display:grid;gap:14px;margin:24px 0 34px}.cd li{display:grid;grid-template-columns:18px 1fr;gap:14px;align-items:center}.cd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cd .bt{margin-top:auto;min-height:54px;gap:12px;border-radius:3px;background:#1c1c1c;border-color:#383838}.cd .bt:hover{background:#fff;color:#000}.cd .bt svg{transition:transform .2s}.cd .bt:hover svg{transform:translateX(4px)}
+.cd.hot{background:#efefef;border-color:#efefef;color:#161616}.hot :is(h3,.price){color:#0b0b0b}.hot .mu{color:#555}.hot .bill{border-color:#a5a5a5}.hot .bt{background:#111;border-color:#111;color:#fff}.hot .bt:hover{background:#333;color:#fff}
+.br{position:absolute;inset:-11px;pointer-events:none;--b:#8a8a8a;background:linear-gradient(var(--b) 0 0) 0 0/20px 2px,linear-gradient(var(--b) 0 0) 0 0/2px 20px,linear-gradient(var(--b) 0 0) 100% 0/20px 2px,linear-gradient(var(--b) 0 0) 100% 0/2px 20px,linear-gradient(var(--b) 0 0) 0 100%/20px 2px,linear-gradient(var(--b) 0 0) 0 100%/2px 20px,linear-gradient(var(--b) 0 0) 100% 100%/20px 2px,linear-gradient(var(--b) 0 0) 100% 100%/2px 20px;background-repeat:no-repeat}
+.pk{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:24px 26px}.pk .bt{margin:0;min-height:48px}
+@media(max-width:920px){.hd{padding:36px 18px 0}.cards{padding:36px 22px 48px}.cd{padding:28px 22px 22px}.cd .sub{min-height:0}}
+@media(prefers-reduced-motion:reduce){.cd .bt svg{transition:none}}
+</style>
+<script src="shared.js"></script>
+<script>
+const TICK = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg>';
+const ARROW = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>';
+const hot = (p) => p.id === 'creator' || S.few;
+const billed = (p) => (p.price[S.cur] === 0 ? 'No card needed' : S.year ? `${cash(p.price[S.cur] * 10)} paid once a year` : 'Paid monthly');
+window.design = () => `${top_()}
+<section><div class="hd"><h3>Every month</h3>${controls()}</div><div class="cards ${S.few ? 'one' : ''}">${plans().map((p) => `<article class="cd ${hot(p) ? 'hot' : ''}">${hot(p) ? '<span class="br" aria-hidden="true"></span>' : ''}<div class="hdr"><h3>${p.name}</h3>${hot(p) && !S.few ? '<span class="bdg">Recommended</span>' : ''}</div><p class="mu sub">${p.text}</p><div class="pr"><span class="price num">${perMonth(p)}</span>${p.price[S.cur] ? '<span class="mu">/ month</span>' : ''}</div><p class="mu bill">${billed(p)}</p><ul>${[`${n(p.credits)} credits a month`, `${time(p.credits)} of video`, ...features(p)].map((f) => `<li>${TICK}<span>${f}</span></li>`).join('')}</ul><a class="bt" href="#">${cta(p)}${ARROW}</a></article>`).join('')}</div></section>
+<section><div class="hd"><h3>Once, when you need more</h3><p class="mu">Credits from a pack last 12 months.</p></div><div class="cards ${S.few ? 'one' : ''}">${packs().map((p) => `<article class="cd pk"><div><h3>${n(p.credits)} credits</h3><p class="mu">${time(p.credits)} of video</p></div><a class="bt num" href="#">${cash(p.price[S.cur])}${ARROW}</a></article>`).join('')}</div></section>
+${costSection()}`;
+</script>
+</head>
+<body></body>
+</html>

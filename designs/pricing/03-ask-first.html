@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3 Ask first</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.ask{display:grid;grid-template-columns:7fr 5fr}.ask>*{padding:56px 48px}.ask>*+*{border-left:1px solid var(--l)}
+.huge{font-size:clamp(56px,8vw,112px);line-height:1;letter-spacing:-.06em;font-weight:500;color:#fff;margin:20px 0 28px}
+.ends{display:flex;justify-content:space-between;color:var(--m);font-size:16px}
+.ans{border:1px solid var(--i);border-radius:16px;background:#0b0b0b;padding:28px}.ans .price{margin:18px 0 8px}.ans .bt{margin-top:24px;width:100%}
+.cell{display:flex;flex-direction:column;align-items:flex-start;padding:30px 32px;transition:background .2s,color .2s}.cell .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;width:100%}.cell .bt{margin-top:22px}.cell b{font-size:32px;font-weight:500;letter-spacing:-.04em;color:#fff}
+.cell.lit{background:#fff;color:#1f1f1f}.cell.lit :is(h3,b,.wh){color:#000}.cell.lit .mu{color:#4a4a4a}.cell.lit .bt{background:#000;color:#fff;border-color:#000}
+.hd{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:28px 32px}
+@media(max-width:920px){.ask{grid-template-columns:minmax(0,1fr)}.ask>*{padding:44px 18px}.ask>*+*{border-left:0;border-top:1px solid var(--l)}.cell{padding:28px 18px}.hd{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){.cell{transition:none}}
+</style>
+<script src="shared.js"></script>
+<script>
+window.onCalc = () => {
+  const { plan, pack, count } = best();
+  const have = plan.credits + (pack ? pack.credits * count : 0);
+  document.querySelector('#ans').innerHTML = `<p class="mu">What fits</p><h3>${plan.name}${pack ? `, and ${count > 1 ? `${count} × ` : ''}${n(pack.credits)} credits` : ''}</h3><p class="price num">${pack ? cash(+perMonth(plan).slice(1) + pack.price[S.cur] * count) : perMonth(plan)}</p><p class="mu">${pack ? 'for this month' : after(plan)}</p><p style="margin-top:18px">${n(have)} credits. ${n(have - need())} left over.</p><a class="bt on" href="#">${pack ? 'Get started' : cta(plan)}</a>`;
+  document.querySelectorAll('[data-id]').forEach((e) => e.classList.toggle('lit', e.dataset.id === plan.id || e.dataset.id === pack?.id));
+};
+const rest = () => (S.few ? '<div class="dot span2" aria-hidden="true"></div>' : '');
+window.design = () => `<section class="ask"><div><h1>How much video do you need?</h1><p class="huge num" data-out="sec"></p><input data-key="sec" data-calc="sec" type="range" aria-label="Video a month" min="0" max="3600" step="15" value="${S.sec}"><p class="ends"><span>None</span><span>1 hour a month</span></p>
+<label class="ends" for="music" style="margin-top:20px"><span>Custom music</span><output class="wh" data-out="music"></output></label><input id="music" data-key="music" data-calc="music" type="range" min="0" max="600" step="4" value="${S.music}"><p style="margin-top:16px">1 second of video is 1 credit. You need <span class="wh" data-out="need"></span>.</p></div><div class="dot"><div class="ans" id="ans" aria-live="polite"></div></div></section>
+<section class="hd"><h3>Every month</h3>${controls()}</section>
+<section class="c3">${plans().map((p) => `<div class="cell" data-id="${p.id}"><div class="row"><h3>${p.name}</h3><b class="num">${perMonth(p)}</b></div><p class="mu">${after(p)}</p><p class="wh" style="margin-top:16px">${n(p.credits)} credits, ${time(p.credits)}</p>${features(p).map((f) => `<p class="mu">${f}</p>`).join('')}<a class="bt" href="#">${cta(p)}</a></div>`).join('')}${rest()}</section>
+<section class="hd"><h3>Once, when you need more</h3><p class="mu">Credits from a pack last 12 months.</p></section>
+<section class="c3">${packs().map((p) => `<div class="cell" data-id="${p.id}"><div class="row"><h3>${n(p.credits)} credits</h3><b class="num">${cash(p.price[S.cur])}</b></div><p class="mu">${time(p.credits)} of video</p><a class="bt" href="#">Buy</a></div>`).join('')}${rest()}</section>
+<section class="split"><div><h2>What a credit buys</h2></div><div>${costTable()}</div></section>`;
+</script>
+</head>
+<body></body>
+</html>

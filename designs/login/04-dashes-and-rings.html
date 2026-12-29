@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4 Dashes and rings</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../pricing/shared.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.two{position:relative;width:100%;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-block:1px dashed #4a4a4a}.mid{grid-template-columns:minmax(0,calc(var(--n)*400px));}
+.two>.c{position:relative;padding:36px 32px;display:grid;align-content:start}.two>.c+.c{border-left:1px dashed #4a4a4a}
+.two::before,.two::after,.two>.c::before,.two>.c::after{content:"";position:absolute;left:-6px;width:11px;height:11px;border:1px solid #8a8a8a;border-radius:50%;background:#000}.two>.c::before{top:-6px}.two>.c::after{bottom:-6px}.two::before{left:auto;right:-6px;top:-6px}.two::after{left:auto;right:-6px;bottom:-6px}
+.two h2{font-size:24px}.two .on-now::after{content:"";display:inline-block;width:9px;height:9px;margin-left:12px;border-radius:50%;background:#fff;vertical-align:.12em}
+@media(max-width:920px){.two{grid-template-columns:minmax(0,1fr)}.two>.c{padding:30px 16px}.two>.c+.c{border-left:0;border-top:1px dashed #4a4a4a}.two>.c::after{display:none}}
+</style>
+<script src="shared.js"></script>
+<script>
+/* Every way at once: there is no separate email step. */
+const cell = (title, body, on = false) => `<div class="c"><div class="st"><h2 class="${on ? 'on-now' : ''}">${title}</h2>${body}</div></div>`;
+window.design = () => {
+  const sent = S.step === 'sent';
+  const cells = [
+    cell('With Google', `<p class="mu">Use the account you already have.</p>${google(true)}`),
+    sent ? cell('Check your email', sentWords() + sentLinks(), true) : cell('With an email link', emailForm()),
+    ...(S.ways === 'now' ? [] : [cell(S.ways === 'invite' ? 'With an invitation' : 'With a password', passwordForm())]),
+  ];
+  return `<section class="mid" style="--n:${cells.length}">${welcome()}<div class="two">${cells.join('')}</div>${sent ? '' : legal()}</section>`;
+};
+</script>
+</head>
+<body></body>
+</html>

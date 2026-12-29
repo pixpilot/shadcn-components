@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3 Ruled rows</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../pricing/shared.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.rows{align-content:start}.rows>*{border-bottom:1px solid var(--l)}.rows .hd{padding:72px 48px 48px}.rows .hd .legal{margin-top:20px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:20px;width:100%;min-height:112px;padding:20px 48px;border:0;border-bottom:1px solid var(--l);background:none;color:#fff;text-align:left}
+.row b{font-size:clamp(25px,2.900vw,38px);line-height:1.15;font-weight:500;letter-spacing:-.04em}.row svg{width:30px;height:30px}.row i{font:400 30px/1 Geist,sans-serif;color:var(--m);transition:transform .2s}
+.row:hover{background:#fff;color:#000}.row:hover i{color:#000;transform:translateX(8px)}
+.open{display:grid;grid-template-columns:72px minmax(0,460px);gap:20px;padding:40px 48px}.open>.st{grid-column:2}
+@media(max-width:920px){.rows .hd{padding:44px 18px 32px}.row{grid-template-columns:34px minmax(0,1fr) auto;gap:14px;padding:16px 18px;min-height:88px}.open{grid-template-columns:minmax(0,1fr);padding:28px 18px}.open>.st{grid-column:1}}
+@media(prefers-reduced-motion:reduce){.row i{transition:none}}
+</style>
+<script src="shared.js"></script>
+<script>
+const KEY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="m11.300 11.700 8.200-8.200M16 7l3 3"/></svg>';
+const row = (icon, words, set = '') => `<button type="button" class="row" ${set && `data-set="${set}"`}>${icon}<b>${words}</b><i aria-hidden="true">→</i></button>`;
+const secret = () => (S.ways === 'now' ? '' : S.open ? `<div class="open">${passwordForm()}</div>` : row(KEY, S.ways === 'invite' ? 'I have an invitation' : 'Use my password', 'open:true'));
+window.design = () => `<section class="rows"><div class="hd">${welcome()}${S.step === 'sent' ? '' : legal()}</div>${S.step === 'signin' ? row(G, 'Sign in with Google') + row(MAIL, 'Email me a sign-in link', 'step:email') + secret() : `<div class="open">${step()}</div>`}</section>`;
+</script>
+</head>
+<body></body>
+</html>

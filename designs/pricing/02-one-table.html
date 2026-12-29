@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2 One table</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.big{width:100%;border-collapse:collapse;table-layout:fixed}
+.big th,.big td{padding:18px 28px;text-align:left;vertical-align:top;border-bottom:1px solid var(--l);font-weight:400}
+.big tr>*+*{border-left:1px solid var(--l)}.big tr>:first-child{padding-left:48px;color:var(--m)}
+.big thead th{padding-top:36px;padding-bottom:32px;vertical-align:bottom}.big thead .price{margin:18px 0 6px}.big thead .bt{margin-top:24px;width:100%}
+.big .grp th{padding-top:44px;color:#fff;font-size:23px;letter-spacing:-.025em;font-weight:500}.big td{color:#fff}.big .lit{background:#0b0b0b}
+.seg small{display:none}.pick{display:none}.packs td .bt{margin-top:14px}.packs b{font-size:32px;font-weight:500;letter-spacing:-.04em;display:block}
+@media(max-width:920px){.pick{display:flex;margin:18px}.pick button{flex:1}.big .off{display:none}.big th,.big td{padding:16px 18px}.big tr>:first-child{padding-left:18px}.big thead tr{display:block}.big thead th{display:block;border-left:0!important}.big thead th.off{display:none}.big thead th:first-child{padding:6px 18px 24px}.big thead th:not(:first-child){background:none}.big tbody,.big tbody tr{display:block}.big tbody tr{display:grid;grid-template-columns:1fr 1fr}.big .grp{grid-template-columns:1fr!important}.packs{grid-template-columns:1fr!important}.packs td{border-left:0!important}}
+</style>
+<script src="shared.js"></script>
+<script>
+const row = (label, f) => `<tr><th scope="row">${label}</th>${plans().map((p) => `<td class="${cls(p)}">${f(p)}</td>`).join('')}</tr>`;
+const cls = (p) => `${p.id === S.col ? '' : 'off'} ${p.id === 'creator' ? 'lit' : ''}`;
+const group = (t, extra = '') => `<tr class="grp"><th scope="colgroup" colspan="${plans().length + 1}">${t}${extra}</th></tr>`;
+window.design = () => `${top_()}
+<section>${S.few ? '' : `<div class="seg pick" role="group" aria-label="Plan">${plans().map((p) => `<button data-key="c${p.id}" data-set="col:${p.id}" aria-pressed="${p.id === S.col}">${p.name}</button>`).join('')}</div>`}
+<table class="big"><thead><tr><th>${controls()}${S.few ? '' : '<p style="margin-top:12px">Yearly: 2 months free</p>'}</th>${plans().map((p) => `<th scope="col" class="${cls(p)}"><h3>${p.name}</h3><p class="price num">${perMonth(p)}</p><p class="mu">${after(p)}</p><a class="bt ${p.id === 'creator' || S.few ? 'on' : ''}" href="#">${cta(p)}</a></th>`).join('')}</tr></thead>
+<tbody>${row('Credits every month', (p) => n(p.credits))}${row('That makes', (p) => `${time(p.credits)} of video`)}${row('Longest video', (p) => p.longest)}${row('Storage', (p) => p.storage)}${row('Our mark on videos', (p) => (p.mark === 'No mark' ? 'No' : 'Yes'))}
+${group('Need more? Buy once')}<tr class="packs"><th scope="row">Lasts 12 months, works with every plan</th>${packs().map((p) => `<td><b class="num">${cash(p.price[S.cur])}</b>${n(p.credits)} credits<br><span class="mu">${time(p.credits)} of video</span><br><a class="bt" href="#">Buy</a></td>`).join('')}</tr>
+${group('What a credit buys')}${COSTS.map(([a, b, c]) => `<tr><th scope="row" class="wh">${c}</th><td colspan="${plans().length}">${a}<br><span class="mu">${b}</span></td></tr>`).join('')}</tbody></table></section>
+<section class="split"><div><h2>Work out yours</h2></div><div><div style="margin-top:-36px">${calculator()}</div></div></section>`;
+</script>
+</head>
+<body></body>
+</html>

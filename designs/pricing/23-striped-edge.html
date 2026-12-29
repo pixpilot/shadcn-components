@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>23 Striped edge</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.se{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.se .plan{border-bottom:1px solid var(--l)}.se .plan+.plan{border-left:1px solid var(--l)}
+.se .plan::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:repeating-linear-gradient(135deg,#6a6a6a 0 1px,transparent 1px 6px)}
+.se .hot::before{background:#fff}.se .plan{padding-top:46px}.se.sm .plan::before{height:8px}.se.sm .plan{padding-top:36px}
+@media(max-width:920px){.se{grid-template-columns:minmax(0,1fr)}.se .plan+.plan{border-left:0}}
+</style>
+<script src="shared.js"></script>
+<script>
+const deco = (p) => '';
+const packDeco = (p) => '';
+window.design = () => decorated(
+  `<div class="se">${plans().map((p) => `<div class="plan ${isHot(p) ? 'hot' : ''}">${deco(p)}${planBody(p)}</div>`).join('')}</div>`,
+  `<div class="se sm">${packs().map((p) => `<div class="plan pack">${packDeco(p)}${packBody(p)}</div>`).join('')}</div>`);
+</script>
+</head>
+<body></body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>6 Stacks</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:28px 32px}
+.cell{display:flex;flex-direction:column;padding:0 32px 36px}
+.scene{height:330px;margin:0 -32px 28px;background:var(--dots);border-bottom:1px solid var(--l);display:grid;place-items:end center;padding-bottom:62px;perspective:1400px;overflow:hidden}
+.sheets{position:relative;width:150px;height:150px;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(-45deg)}
+.sheets i{position:absolute;inset:0;border:1.5px solid #8a8a8a;border-radius:14px;background:#0b0b0b;transform:translateZ(calc(var(--n)*15px));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sheets i:last-child{background:#fff;border-color:#fff;display:grid;place-items:center;font:500 25px/1 Geist,sans-serif;letter-spacing:-.04em;color:#000}
+.cell:is(:hover,:focus-within) .sheets i{transform:translateZ(calc(var(--n)*21px))}
+.cell .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.cell .price{font-size:44px}
+.cell ul{margin:18px 0 26px;color:var(--m)}.cell .bt{margin-top:auto;width:100%}
+.sm .scene{height:300px}.sm .sheets{width:120px;height:120px}
+@media(max-width:920px){.bar{padding:24px 18px}.cell{padding:0 18px 32px}.scene{margin-inline:-18px}}
+@media(prefers-reduced-motion:reduce){.sheets i{transition:none}}
+</style>
+<script src="shared.js"></script>
+<script>
+const SHEET = 300;
+const stack = (p) => { const k = Math.ceil(p.credits / SHEET); return `<div class="scene" aria-hidden="true"><div class="sheets">${Array.from({ length: k }, (_, i) => `<i style="--n:${i}">${i === k - 1 ? n(p.credits) : ''}</i>`).join('')}</div></div>`; };
+const rest = () => (S.few ? '<div class="dot span2" aria-hidden="true"></div>' : '');
+window.design = () => `${top_(`<p class="mu" style="font-size:17px">Each sheet is up to ${SHEET} credits. A taller stack makes more video.</p>`)}
+<section><div class="bar"><h3>Every month</h3>${controls()}</div></section>
+<section class="c3">${plans().map((p) => `<div class="cell">${stack(p)}<div class="row"><h3>${p.name}</h3><p class="price num">${perMonth(p)}</p></div><div class="row mu"><span>${time(p.credits)} of video</span><span style="text-align:right">${after(p)}</span></div><ul>${features(p).map((f) => `<li>${f}</li>`).join('')}</ul><a class="bt ${p.id === 'creator' || S.few ? 'on' : ''}" href="#">${cta(p)}</a></div>`).join('')}${rest()}</section>
+<section><div class="bar"><h3>Once, when you need more</h3><p class="mu">Credits from a pack last 12 months.</p></div></section>
+<section class="c3">${packs().map((p) => `<div class="cell sm">${stack(p)}<div class="row"><h3>${n(p.credits)} credits</h3><p class="price num" style="font-size:34px">${cash(p.price[S.cur])}</p></div><p class="mu" style="margin-bottom:22px">${time(p.credits)} of video</p><a class="bt" href="#">Buy</a></div>`).join('')}${rest()}</section>
+${costSection()}`;
+</script>
+</head>
+<body></body>
+</html>

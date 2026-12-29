@@ -6,8 +6,8 @@ import {
   cn,
   Command,
   Popover,
+  PopoverAnchor,
   PopoverContent,
-  PopoverTrigger,
   TagsInputInLineLabel,
 } from '@pixpilot/shadcn';
 
@@ -93,6 +93,7 @@ export function TagsInput(props: TagsInputProps) {
   const [searchValue, setSearchValue] = useState('');
   const [freeInputValue, setFreeInputValue] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  const anchorRef = useRef<HTMLDivElement>(null);
 
   const hasOptions = options.length > 0;
 
@@ -304,7 +305,8 @@ export function TagsInput(props: TagsInputProps) {
     <Wrapper {...(showLabel ? { className: cn('relative', className) } : {})}>
       {showLabel ? <TagsInputInLineLabel>{label}</TagsInputInLineLabel> : null}
       <Popover open={open && !disabled && !readOnly} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
+        {/* Not a trigger: the input opens the list itself, and a click in it must not close it. */}
+        <PopoverAnchor ref={anchorRef} className="w-full">
           <TagsInputInline
             {...restProps}
             className={cn('w-full', className)}
@@ -382,13 +384,18 @@ export function TagsInput(props: TagsInputProps) {
             onAddCurrentInput={handleAddCurrentInput}
             showClear={value.length > 0 && !disabled && !readOnly}
           />
-        </PopoverTrigger>
+        </PopoverAnchor>
         <PopoverContent
           className="p-0"
           align="start"
           style={{ width: 'var(--radix-popover-trigger-width)' }}
           onOpenAutoFocus={(e) => {
             e.preventDefault();
+          }}
+          onInteractOutside={(e) => {
+            if (e.target instanceof Node && anchorRef.current?.contains(e.target)) {
+              e.preventDefault();
+            }
           }}
         >
           <Command shouldFilter={false} value={searchValue} loop>

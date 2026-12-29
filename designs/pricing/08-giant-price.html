@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>8 Giant price</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.stage{display:flex;flex-direction:column;min-height:min(820px,88vh);padding:36px 48px 0}
+.names{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.names>div:first-child{display:flex;flex-wrap:wrap;gap:4px 32px}.names>div:first-child button{border:0;background:none;padding:4px 0;font-size:clamp(28px,3.4vw,46px);font-weight:500;letter-spacing:-.045em;color:#767676}.names>div:first-child button:hover{color:#d6d6d6}.names button[data-set^=col][aria-pressed=true]{color:#fff!important;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:10px}
+.giant{flex:1;display:flex;align-items:center;font-weight:500;color:#fff;line-height:.8;letter-spacing:-.075em;font-size:min(calc(150vw / var(--c)),calc(1900px / var(--c)),460px);padding:48px 0 40px;margin-left:-.05em;white-space:nowrap}
+.say{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:20px;padding-bottom:28px}
+.go{display:flex;justify-content:space-between;align-items:center;background:#fff;color:#000;margin:0 -48px;padding:26px 48px;font-size:clamp(26px,3vw,40px);font-weight:500;letter-spacing:-.04em}.go:hover{background:#d6d6d6}
+.facts{display:grid;grid-template-columns:repeat(4,1fr)}.facts>*{padding:28px 32px}.facts>*+*{border-left:1px solid var(--l)}.facts b{display:block;font-size:32px;font-weight:500;letter-spacing:-.04em;color:#fff;line-height:1.2}.facts>:first-child{padding-left:48px}
+.pk{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:8px 40px;padding:20px 48px;border-top:1px solid var(--l)}.pk b{font-size:clamp(48px,8vw,112px);line-height:1;font-weight:500;letter-spacing:-.065em;color:#fff}.pk:hover,.pk:focus-visible{background:#fff;color:#000}.pk:hover :is(b,.mu),.pk:focus-visible :is(b,.mu){color:#000}.pk strong{font-size:32px;font-weight:500;letter-spacing:-.04em}
+.hd{padding:56px 48px 28px}
+@media(max-width:920px){.stage{padding:28px 18px 0;min-height:640px}.go{margin:0 -18px;padding:22px 18px}.facts{grid-template-columns:1fr 1fr}.facts>*,.facts>:first-child{padding:20px 18px}.facts>:nth-child(3){border-left:0}.facts>:nth-child(n+3){border-top:1px solid var(--l)}.facts b{font-size:26px}.pk{padding:18px;grid-template-columns:minmax(0,1fr) auto}.pk .mu{grid-row:2}.hd{padding:44px 18px 24px}}
+</style>
+<script src="shared.js"></script>
+<script>
+window.design = () => { const p = plans().find((x) => x.id === S.col) ?? plans()[0]; const c = perMonth(p);
+return `<h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Pricing</h1><section class="stage"><div class="names"><div role="group" aria-label="Plan">${plans().map((x) => `<button data-key="c${x.id}" data-set="col:${x.id}" aria-pressed="${x === p}">${x.name}</button>`).join('')}</div>${controls()}</div><p class="giant num" style="--c:${Math.max(c.replace('.', '').length, 2.4)}">${c}</p><div class="say"><p class="wh">${after(p)}</p><p class="mu">${p.text}</p></div><a class="go" href="#"><span>${cta(p)}</span><span aria-hidden="true">→</span></a></section>
+<section class="facts"><p><b class="num">${n(p.credits)}</b><span class="mu">credits a month</span></p><p><b>${time(p.credits)}</b><span class="mu">of video</span></p><p><b>${p.longest}</b><span class="mu">longest video</span></p><p><b>${p.storage}</b><span class="mu">storage, ${p.mark.toLowerCase()}</span></p></section>
+<section><div class="hd"><h2>Or buy credits once</h2><p class="mu" style="margin-top:14px">Credits from a pack last 12 months.</p></div>${packs().map((x) => `<a class="pk" href="#" aria-label="Buy ${n(x.credits)} credits for ${cash(x.price[S.cur])}"><b class="num">${n(x.credits)}</b><span class="mu">${time(x.credits)} of video</span><strong class="num">${cash(x.price[S.cur])} →</strong></a>`).join('')}</section>
+${costSection()}`; };
+</script>
+</head>
+<body></body>
+</html>

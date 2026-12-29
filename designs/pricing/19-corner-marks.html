@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>19 Corner marks</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.cm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+/* No box: only its four corners. */
+.cm .plan{--b:#6a6a6a;--s:16px;--t:1px;background:linear-gradient(var(--b) 0 0) 0 0/var(--s) var(--t),linear-gradient(var(--b) 0 0) 0 0/var(--t) var(--s),linear-gradient(var(--b) 0 0) 100% 0/var(--s) var(--t),linear-gradient(var(--b) 0 0) 100% 0/var(--t) var(--s),linear-gradient(var(--b) 0 0) 0 100%/var(--s) var(--t),linear-gradient(var(--b) 0 0) 0 100%/var(--t) var(--s),linear-gradient(var(--b) 0 0) 100% 100%/var(--s) var(--t),linear-gradient(var(--b) 0 0) 100% 100%/var(--t) var(--s);background-repeat:no-repeat}
+.cm .hot{--b:#fff;--s:30px;--t:2px}
+@media(max-width:920px){.cm{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
+<script src="shared.js"></script>
+<script>
+const deco = (p) => '';
+const packDeco = (p) => '';
+window.design = () => decorated(
+  `<div class="cm">${plans().map((p) => `<div class="plan ${isHot(p) ? 'hot' : ''}">${deco(p)}${planBody(p)}</div>`).join('')}</div>`,
+  `<div class="cm sm">${packs().map((p) => `<div class="plan pack">${packDeco(p)}${packBody(p)}</div>`).join('')}</div>`);
+</script>
+</head>
+<body></body>
+</html>

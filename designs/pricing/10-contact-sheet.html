@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>10 Contact sheet</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:24px 48px}.bar label,.bar .lab{color:var(--m)}
+.sh{display:grid;grid-template-columns:340px minmax(0,1fr)}.sh .tx{padding:40px 32px 40px 48px;display:flex;flex-direction:column;align-items:flex-start}.sh .price{margin:22px 0 6px}.sh .bt{margin-top:26px}
+.sh .film{border-left:1px solid var(--l);padding:40px 48px 40px 32px;display:flex;flex-direction:column;gap:18px}
+.count{font-size:clamp(34px,3.9vw,56px);line-height:1;font-weight:500;letter-spacing:-.05em;color:#fff}.count span{font-size:20px;letter-spacing:-.01em;color:var(--m);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--f,58px),1fr));gap:5px}
+.grid i{aspect-ratio:16/9;border-radius:4px;background:#171717 center/cover;animation:on .35s both;animation-delay:calc(min(var(--n),60)*9ms)}
+@keyframes on{from{opacity:0;transform:scale(.8)}}
+.pk{padding:28px 32px;display:flex;flex-direction:column;gap:16px}.pk .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.pk .bt{margin-top:auto}.pk b{font-size:32px;font-weight:500;letter-spacing:-.04em;color:#fff}.pk .grid{--f:30px;gap:3px}.pk .grid i{border-radius:2px}
+@media(max-width:920px){.bar{padding:22px 18px}.sh{grid-template-columns:minmax(0,1fr)}.sh .tx{padding:36px 18px 20px}.sh .film{border-left:0;padding:8px 18px 36px}.grid{--f:44px}.pk{padding:26px 18px}}
+@media(prefers-reduced-motion:reduce){.grid i{animation:none}}
+</style>
+<script src="shared.js"></script>
+<script>
+S.len = '30';
+const STILLS = ['bakery', 'space-game', 'houseplant'].map((x) => `stills/${x}.jpg`);
+const LENGTHS = [['15', '15 sec'], ['30', '30 sec'], ['60', '1 min']];
+const made = (p) => Math.floor(p.credits / S.len);
+const sheet = (p) => `<div class="grid" aria-hidden="true">${Array.from({ length: made(p) }, (_, i) => `<i style="--n:${i};background-image:url(${STILLS[(i * 7 + Math.floor(i / 5)) % 3]})"></i>`).join('')}</div>`;
+const videos = (p) => `${n(made(p))} ${made(p) === 1 ? 'video' : 'videos'}`;
+const length = () => `<div class="ctl"><span class="lab">My videos are</span><div class="seg" role="group" aria-label="Length of a video">${LENGTHS.map(([v, l]) => `<button data-key="l${v}" data-set="len:${v}" aria-pressed="${S.len === v}">${l}</button>`).join('')}</div></div>`;
+const rest = () => (S.few ? '<div class="dot span2" aria-hidden="true"></div>' : '');
+window.design = () => `<section class="top"><h1>See how many videos you get</h1><p class="mu">Every picture is one finished video. 1 credit makes 1 second.</p></section>
+<section class="bar">${length()}${controls()}</section>
+${plans().map((p) => `<section class="sh"><div class="tx"><h3>${p.name}</h3><p class="price num">${perMonth(p)}</p><p class="mu">${after(p)}</p><p style="margin-top:18px">${n(p.credits)} credits</p>${features(p).map((f) => `<p class="mu">${f}</p>`).join('')}<a class="bt ${p.id === 'creator' || S.few ? 'on' : ''}" href="#">${cta(p)}</a></div><div class="film"><p class="count num">${videos(p)} <span>a month</span></p>${sheet(p)}</div></section>`).join('')}
+<section class="bar"><h3>Once, when you need more</h3><p class="mu">Credits from a pack last 12 months.</p></section>
+<section class="c3">${packs().map((p) => `<div class="pk"><div class="row"><h3>${n(p.credits)} credits</h3><b class="num">${cash(p.price[S.cur])}</b></div><p class="mu">${videos(p)}</p>${sheet(p)}<a class="bt" href="#">Buy</a></div>`).join('')}${rest()}</section>
+${costSection()}`;
+</script>
+</head>
+<body></body>
+</html>

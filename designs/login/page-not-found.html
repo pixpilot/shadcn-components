@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page not found, on moving dots</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../pricing/shared.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.nf{display:grid;justify-items:center;text-align:center;width:100%}.num404{width:min(100%,640px);aspect-ratio:640/250;margin-bottom:34px}
+.words{display:grid;justify-items:center;gap:16px;padding:0 10px}.words h1{font-size:clamp(34px,3.9vw,56px)}.words p{font-size:18px}.words .bt{min-height:56px;padding:0 32px;font-size:18px;margin-top:14px}
+</style>
+<script src="shared.js"></script>
+<script>
+window.noSteps = true;
+/* The background of design 16. The number is printed in the same dots, only larger, and there are none behind the words. */
+let shape = null;
+const box = (selector) => { const c = document.querySelector('canvas').getBoundingClientRect(), r = document.querySelector(selector).getBoundingClientRect(); return { x: r.x - c.x, y: r.y - c.y, w: r.width, h: r.height }; };
+function measure(w, h) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true }), n = box('.num404');
+  g.font = `600 ${n.h * 1.32}px Geist, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff';
+  g.fillText('404', n.x + n.w / 2, n.y + n.h * 0.97, n.w);
+  shape = { w, h, words: box('.words'), pixels: g.getImageData(0, 0, w, h).data };
+}
+const inNumber = (x, y) => shape.pixels[(Math.floor(y) * shape.w + Math.floor(x)) * 4 + 3] > 120;
+const clear = (x, y, r) => { const dx = Math.max(r.x - x, x - r.x - r.w, 0), dy = Math.max(r.y - y, y - r.y - r.h, 0); return Math.min(1, Math.max(0, (Math.hypot(dx, dy) - 14) / 90)); };
+dotField(innerWidth < 700 ? 10 : 14, (x, y, w, h, t, m) => {
+  if (!shape || shape.w !== Math.floor(w) || shape.h !== Math.floor(h)) measure(Math.floor(w), Math.floor(h));
+  const wave = Math.max(0, Math.sin(x * 0.011 + t * 0.7) * Math.cos(y * 0.013 - t * 0.5)), near = Math.max(0, 1 - Math.hypot(x - m.x, y - m.y) / 170) * m.glow;
+  if (inNumber(x, y)) return 0.8 + near * 0.2;
+  return (0.12 + wave * 0.3 + near * 0.5) * clear(x, y, shape.words);
+}, true);
+window.design = () => stage('<canvas aria-hidden="true"></canvas><div class="nf"><div class="num404" aria-hidden="true"></div><div class="words"><h1>Page not found</h1><p class="mu">The page you’re looking for may have moved or been removed.</p><a class="bt on" href="#">Back to home</a></div></div>');
+document.fonts?.load('600 100px Geist', '404').then(() => { shape = null; window.onDraw?.(); });
+</script>
+</head>
+<body></body>
+</html>

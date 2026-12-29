@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>11 Halo</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../pricing/shared.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.card{box-shadow:0 0 0 14px #000}
+</style>
+<script src="shared.js"></script>
+<script>
+/* Fine dots, brightest around the box and gone before the edges. */
+dotField(13, (x, y, w, h) => { const a = (x - w / 2) / Math.min(w * 0.62, 520), b = (y - h / 2) / (h * 0.56); return Math.max(0, 0.85 - (a * a + b * b) * 0.85); });
+window.design = () => stage(`<canvas aria-hidden="true"></canvas>${card(crosses)}`);
+</script>
+</head>
+<body></body>
+</html>

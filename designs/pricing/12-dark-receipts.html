@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>12 Dark receipts</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.desk{background:var(--dots);padding:52px 40px 68px}.desk .ctl{justify-content:center;margin-bottom:40px}
+.rs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;align-items:start}.rs.one{grid-template-columns:minmax(0,390px);justify-content:center}
+.r{background:#1a1a1a;padding:52px 24px 56px;-webkit-mask:radial-gradient(circle 9px at 50% 0,#0000 96%,#000) 50% 0/27px 51% repeat-x,radial-gradient(circle 9px at 50% 100%,#0000 96%,#000) 50% 100%/27px 51% repeat-x;mask:radial-gradient(circle 9px at 50% 0,#0000 96%,#000) 50% 0/27px 51% repeat-x,radial-gradient(circle 9px at 50% 100%,#0000 96%,#000) 50% 100%/27px 51% repeat-x}
+.r.on{background:#262626}.r>p:first-child{text-align:center;color:#b4b4b4}.r h3{text-align:center;font-size:30px;padding-bottom:26px;border-bottom:1px solid #5a5a5a}
+.r :is(dl,fieldset){margin:0;border:0;padding:16px 0 0;min-width:0}.ln{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:42px}.ln :is(dt,.k){color:#b4b4b4}.ln :is(dd,.a){color:#fff;font-weight:500;text-align:right}
+legend{padding:14px 0 0;color:#fff;font-weight:500;float:left;width:100%}legend+*{clear:both}label.ln{cursor:pointer}
+.a{display:flex;align-items:center;gap:10px}.a span{min-width:2.4em}.a input{appearance:none;width:24px;height:24px;margin:0;background:#444;display:grid;place-items:center;cursor:pointer}.a input:checked{background:#fff}.a input:checked::after{content:"";width:6px;height:11px;border:solid #000;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.am{border-top:2px dashed #5a5a5a;margin-top:18px;padding-top:20px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}.am b{font-size:44px;line-height:1;font-weight:500;letter-spacing:-.05em;color:#fff}
+.r .nx{color:#b4b4b4;text-align:right;min-height:1.55em;margin-top:4px}.r .bt{width:100%;margin-top:20px;gap:14px;border-radius:3px;min-height:52px;background:#fff;color:#111;border-color:#fff}.r .bt:hover{background:#d6d6d6}.bt svg{width:20px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+@media(max-width:920px){.desk{padding:36px 14px 48px}.r{padding-inline:20px}}
+</style>
+<script src="shared.js"></script>
+<script>
+/* Packs ticked on each receipt, such as "free:p300". */
+const ADDED = new Set();
+const NEXT = '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 2l6 6-6 6M10 2l6 6-6 6"/></svg>';
+const row = (a, b) => `<div class="ln"><dt>${a}</dt><dd>${b}</dd></div>`;
+const plain = (p) => p.price[S.cur] * (S.year ? 10 : 1);
+window.onCalc = () => plans().forEach((p) => {
+  const el = document.querySelector(`[data-r="${p.id}"]`), extra = packs().filter((x) => ADDED.has(`${p.id}:${x.id}`));
+  const once = extra.reduce((a, x) => a + x.price[S.cur], 0), credits = p.credits + extra.reduce((a, x) => a + x.credits, 0);
+  el.querySelector('.am b').textContent = cash(plain(p) + once);
+  el.querySelector('[data-c]').textContent = n(credits); el.querySelector('[data-t]').textContent = time(credits);
+  /* Any purchase takes the mark off new videos. */
+  el.querySelector('[data-m]').textContent = p.mark === 'No mark' || once ? 'No' : 'Yes';
+  el.querySelector('[data-b]').textContent = once && !plain(p) ? 'Get started' : cta(p);
+  el.querySelector('.nx').textContent = plain(p) ? `then ${cash(plain(p))} every ${S.year ? 'year' : 'month'}` : once ? 'once, the plan stays free' : 'for ever';
+});
+addEventListener('change', (e) => { const k = e.target.dataset.add; if (!k) return; e.target.checked ? ADDED.add(k) : ADDED.delete(k); window.onCalc(); });
+window.design = () => `${top_()}
+<section class="desk"><div class="ctl">${yearSwitch()}${currency()}</div><div class="rs ${S.few ? 'one' : ''}">${plans().map((p) => `<article class="r ${p.id === 'creator' ? 'on' : ''}" data-r="${p.id}"><p>Acme</p><h3>${p.name}</h3><dl>${row('Plan', p.price[S.cur] ? `${cash(plain(p))} a ${S.year ? 'year' : 'month'}` : 'Free')}${row('Credits', '<span data-c class="num"></span>')}${row('Video', '<span data-t></span>')}${row('Longest video', p.longest)}${row('Storage', p.storage)}${row('Our mark', '<span data-m></span>')}</dl>
+<fieldset><legend>Add credits, once</legend>${packs().map((x) => `<label class="ln"><span class="k">${n(x.credits)} credits</span><span class="a"><input type="checkbox" data-key="${p.id}${x.id}" data-add="${p.id}:${x.id}" ${ADDED.has(`${p.id}:${x.id}`) ? 'checked' : ''}><span class="num">${cash(x.price[S.cur])}</span></span></label>`).join('')}</fieldset>
+<p class="am"><span>Pay today</span><b class="num" aria-live="polite"></b></p><p class="nx"></p><a class="bt" href="#">${NEXT}<span data-b></span></a></article>`).join('')}</div><p class="mu" style="text-align:center;margin-top:32px">Credits you add last 12 months.</p></section>
+${costSection()}`;
+</script>
+</head>
+<body></body>
+</html>

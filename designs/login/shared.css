@@ -1,0 +1,28 @@
+/* What the sign-in designs add to ../pricing/shared.css. For these pictures only. */
+.col{display:flex;flex-direction:column}.col main{flex:1;display:grid;min-width:0}
+:where(form){margin:0}
+.mid{display:grid;place-content:center;justify-items:center;grid-template-columns:minmax(0,440px);gap:26px;padding:64px 20px}
+.mid h1{font-size:clamp(34px,3.6vw,46px);text-align:center}
+.box{position:relative;width:100%;padding:34px 32px 30px;background:#000}
+.st{display:grid;gap:14px;min-width:0}.st h2{font-size:28px;line-height:1.15;letter-spacing:-.03em}.st h2+p{margin-top:-6px}
+.st .bt{width:100%;min-height:50px}.bt{gap:12px}.bt svg{flex:none}
+.fld{display:grid;gap:8px}.fld label{color:#fff}
+.fld input{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--i);border-radius:10px;background:#0b0b0b;color:#fff}
+.bad{color:#ff9b9b}.fld input[aria-invalid=true]{border-color:#ff9b9b}
+.or{display:flex;align-items:center;gap:14px;color:var(--m);font-size:16px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--l)}
+.lk{border:0;background:none;padding:6px 0;min-height:44px;color:#fff;text-decoration:underline;text-decoration-color:#6b6b6b;text-underline-offset:5px;justify-self:start}.lk:hover{text-decoration-color:#fff}
+.lk.q{color:var(--m)}.lks{display:flex;flex-wrap:wrap;gap:0 22px}
+.legal{font-size:16px;color:var(--m);text-wrap:balance}.legal a{color:#fff;text-decoration:underline;text-decoration-color:#6b6b6b;text-underline-offset:4px}.mid>.legal{text-align:center}
+.to{color:#fff;overflow-wrap:anywhere}
+.sample .seg{border-color:#4a4a4a}.sample .seg button{border:0;min-height:34px;padding:0 10px}
+@media(max-width:920px){.mid{padding:44px 18px}.box{padding:28px 20px 24px}}
+/* Designs 11 to 20. */
+.stage{--dots:radial-gradient(#5a5a5a 1px,transparent 1.4px) 50% 50%/20px 20px;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;padding:72px 20px;min-width:0}
+.stage>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.card{position:relative;width:min(100%,460px);background:#000;border:1px solid #3a3a3a}.in{padding:40px 38px 36px}.foot{padding:18px 38px 20px;border-top:1px solid var(--l)}
+.card .st{gap:16px}.card .st h2{font-size:34px;letter-spacing:-.045em;margin-bottom:8px}
+.x{position:absolute;width:19px;height:19px;z-index:1;pointer-events:none;background:linear-gradient(#b5b5b5 0 0) 50%/1px 100% no-repeat,linear-gradient(#b5b5b5 0 0) 50%/100% 1px no-repeat}
+.x:nth-of-type(1){left:-10px;top:-10px}.x:nth-of-type(2){right:-10px;top:-10px}.x:nth-of-type(3){left:-10px;bottom:-10px}.x:nth-of-type(4){right:-10px;bottom:-10px}
+@media(max-width:920px){.stage{padding:48px 18px}.in{padding:30px 22px 26px}.foot{padding:16px 22px 18px}.card .st h2{font-size:30px}}
+/* The light look, near enough for a picture: every colour turned around. */
+.fr{background:#000}[data-look=light] .fr{filter:invert(1) hue-rotate(180deg)}[data-look=light] .bt svg path[fill],[data-look=light] .w svg path[fill],[data-look=light] .row svg path[fill]{filter:invert(1) hue-rotate(180deg)}

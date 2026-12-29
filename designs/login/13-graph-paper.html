@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>13 Graph paper</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../pricing/shared.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.card{width:min(100%,480px);border-color:#5a5a5a;--u:96px}
+.paper{position:absolute;z-index:-1;left:calc(var(--u)*-12);top:calc(var(--u)*-9);width:calc(var(--u)*30);height:calc(var(--u)*30);background:linear-gradient(90deg,#242424 1px,transparent 1px) -1px -1px/var(--u) var(--u),linear-gradient(#242424 1px,transparent 1px) -1px -1px/var(--u) var(--u)}
+.card{z-index:0}.stage{z-index:0}.sheet{position:absolute;inset:0;background:#000;z-index:-1}
+.sq{position:absolute;z-index:-1;left:calc(var(--x)*var(--u) - 1px);top:calc(var(--y)*var(--u) - 1px);width:var(--u);height:var(--u);background:radial-gradient(#6b6b6b 1px,transparent 1.3px) 0 0/12px 12px}
+.sq.z{background:repeating-linear-gradient(135deg,#3d3d3d 0 1px,transparent 1px 9px)}.sq.f{background:#141414}
+</style>
+<script src="shared.js"></script>
+<script>
+/* x and y count squares from the box's top left corner. */
+const SQUARES = [[-1, 0], [-2, 1, 'z'], [-1, 2, 'f'], [-3, 3], [-1, 4, 'z'], [-2, -1, 'f'], [5, 1], [6, 0, 'f'], [5, 3, 'z'], [7, 2], [6, 4], [0, -1, 'z'], [3, -1], [1, 6], [4, 5, 'f'], [2, 5, 'z'], [-4, 1, 'f'], [8, 4, 'z']];
+window.design = () => stage(card(`<div class="paper" aria-hidden="true"></div>${SQUARES.map(([x, y, k = '']) => `<span class="sq ${k}" style="--x:${x};--y:${y}" aria-hidden="true"></span>`).join('')}<div class="sheet"></div>`));
+/* The box is always whole squares tall and wide, so its edges sit on the lines. */
+window.onDraw = () => { const c = document.querySelector('.card'), u = c.offsetWidth / (c.offsetWidth > 420 ? 5 : 4); c.style.setProperty('--u', `${u}px`); c.style.minHeight = ''; c.style.minHeight = `${Math.ceil(c.offsetHeight / u - 0.02) * u}px`; };
+addEventListener('resize', () => window.onDraw());
+</script>
+</head>
+<body></body>
+</html>

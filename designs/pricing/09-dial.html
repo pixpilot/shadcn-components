@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>9 Dial</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.ds{display:grid;grid-template-columns:7fr 5fr}.ds>*+*{border-left:1px solid var(--l)}
+.dial{position:relative;background:var(--dots);display:grid;place-items:center;padding:36px 24px}
+.dial svg{width:min(100%,600px);height:auto;display:block;touch-action:none;cursor:grab;user-select:none}.dial svg:active{cursor:grabbing}
+.dial input{position:absolute;opacity:0;width:1px;height:1px;left:50%;top:50%;pointer-events:none}.dial input:focus-visible+svg .knob{stroke:#bdbdbd;stroke-width:12}
+.dial text{font-family:Geist,sans-serif;fill:#a8a8a8;font-size:18px;text-anchor:middle}.dial .v{fill:#fff;font-size:66px;font-weight:500;letter-spacing:-3px}.dial .lb{fill:#d6d6d6}
+.side{display:flex;flex-direction:column}.side>*+*{border-top:1px solid var(--l)}.side .h{padding:44px 36px 36px}
+.pl{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:22px 36px;flex:1;align-content:center;transition:background .2s}.pl b{font-size:34px;font-weight:500;letter-spacing:-.045em;color:#fff;text-align:right}.pl .bt{grid-column:1/-1;display:none;margin-top:14px}
+.pl.lit{background:#fff;color:#111}.pl.lit :is(h3,b){color:#000}.pl.lit .mu{color:#4a4a4a}.pl.lit .bt{display:flex;background:#000;border-color:#000}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:28px 32px}
+.pack{padding:30px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}.pack.lit{background:#fff;color:#111}.pack.lit :is(h3){color:#000}.pack.lit .mu{color:#4a4a4a}.pack.lit .bt{background:#000;border-color:#000}
+@media(max-width:920px){.ds{grid-template-columns:minmax(0,1fr)}.ds>*+*{border-left:0;border-top:1px solid var(--l)}.side .h{padding:36px 18px}.pl,.pack,.bar{padding:20px 18px}.dial{padding:20px 8px}.dial text{font-size:29px}.dial .fit{display:none}}
+</style>
+<script src="shared.js"></script>
+<script>
+const TOP = () => (S.few ? 600 : 3600);
+const SWEEP = 280;
+const at = (f, r) => { const a = ((f * SWEEP - SWEEP / 2 - 90) * Math.PI) / 180; return [300 + r * Math.cos(a), 300 + r * Math.sin(a)].map((x) => x.toFixed(1)); };
+const arc = (f, r) => `M${at(0, r)}A${r} ${r} 0 ${f * SWEEP > 180 ? 1 : 0} 1 ${at(f, r)}`;
+window.onCalc = () => {
+  const f = Math.min(S.sec / TOP(), 1), { plan, pack, count } = best();
+  document.querySelector('.val').setAttribute('d', arc(Math.max(f, 0.0001), 212));
+  const [x, y] = at(f, 212), k = document.querySelector('.knob'); k.setAttribute('cx', x); k.setAttribute('cy', y);
+  document.querySelector('.v').textContent = time(S.sec); document.querySelector('.cr').textContent = `${n(need())} credits`;
+  document.querySelector('.fit').textContent = pack ? `${plan.name}, and ${count > 1 ? `${count} × ` : ''}${n(pack.credits)} credits` : `${plan.name} is enough`;
+  document.querySelector('[data-calc=sec]').value = S.sec;
+  document.querySelectorAll('[data-id]').forEach((e) => e.classList.toggle('lit', e.dataset.id === plan.id || e.dataset.id === pack?.id));
+};
+const turn = (e) => {
+  const svg = document.querySelector('.dial svg'), b = svg.getBoundingClientRect();
+  let a = (Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 180) / Math.PI + 90;
+  if (a > 180) a -= 360;
+  const f = Math.min(Math.max((a + SWEEP / 2) / SWEEP, 0), 1), next = Math.round((f * TOP()) / 15) * 15;
+  /* Never jump across the open part at the bottom. */
+  if (Math.abs(next - S.sec) > TOP() / 2 && e.type === 'pointermove') return;
+  S.sec = next; outs();
+};
+addEventListener('pointerdown', (e) => { const s = e.target.closest('.dial svg'); if (s) { s.setPointerCapture(e.pointerId); turn(e); } });
+addEventListener('pointermove', (e) => { if (e.buttons && e.target.closest?.('.dial svg')) turn(e); });
+const rest = () => (S.few ? '<div class="dot span2" aria-hidden="true"></div>' : '');
+window.design = () => `<section class="ds"><div class="dial"><input data-key="sec" data-calc="sec" type="range" aria-label="Video a month, in seconds" min="0" max="${TOP()}" step="15" value="${S.sec}"><svg viewBox="0 0 600 560" aria-hidden="true">${Array.from({ length: 61 }, (_, i) => { const m = i % 10 === 0, [a, b] = at(i / 60, 250), [c, d] = at(i / 60, m ? 272 : 260); return `<path d="M${a} ${b}L${c} ${d}" stroke="${m ? '#fff' : '#6e6e6e'}" stroke-width="${m ? 2.5 : 1.5}"/>`; }).join('')}<circle cx="300" cy="300" r="176" fill="#0b0b0b" stroke="#2b2b2b"/><path d="${arc(1, 212)}" fill="none" stroke="#2b2b2b" stroke-width="26" stroke-linecap="round"/><path class="val" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/>${plans().map((p) => { const [x, y] = at(p.credits / TOP(), 212); return `<circle cx="${x}" cy="${y}" r="5" fill="#8a8a8a"/>`; }).join('')}<circle class="knob" r="22" fill="#fff" stroke="#000" stroke-width="5"/><text x="300" y="232">I need</text><text class="v" x="300" y="306" style="font-size:50px"></text><text class="cr" x="300" y="352"></text><text class="fit lb" x="300" y="392"></text><text x="${at(0, 236)[0]}" y="528">0</text><text x="${at(1, 236)[0]}" y="528">${TOP() / 60} min</text></svg></div>
+<div class="side"><div class="h"><h1>Turn it to what you need</h1><p class="mu" style="margin:18px 0 24px">1 credit makes 1 second of video.</p>${controls()}</div>${plans().map((p) => `<div class="pl" data-id="${p.id}"><h3>${p.name}</h3><b class="num">${perMonth(p)}</b><p class="mu">${time(p.credits)}, ${p.storage}, ${p.mark.toLowerCase()}</p><p class="mu" style="text-align:right">${after(p)}</p><a class="bt" href="#">${cta(p)}</a></div>`).join('')}</div></section>
+<section><div class="bar"><h3>Once, when you need more</h3><p class="mu">Credits from a pack last 12 months.</p></div></section>
+<section class="c3">${packs().map((p) => `<div class="pack" data-id="${p.id}"><div><h3>${n(p.credits)} credits</h3><p class="mu">${time(p.credits)} of video</p></div><a class="bt num" href="#">Buy for ${cash(p.price[S.cur])}</a></div>`).join('')}${rest()}</section>
+<section class="split"><div><h2>What a credit buys</h2></div><div>${costTable()}</div></section>`;
+</script>
+</head>
+<body></body>
+</html>

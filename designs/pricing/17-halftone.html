@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>17 Halftone</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--l);border-radius:16px;overflow:hidden}.gr>*+*{border-left:1px solid var(--l)}
+.ht{display:flex;flex-direction:column;justify-content:flex-end;height:190px;margin:-34px -30px 26px;align-self:stretch;border-bottom:1px solid var(--l)}
+.ht i{height:11px;background:radial-gradient(circle,var(--d,#6a6a6a) calc(var(--r)*1px),transparent calc(var(--r)*1px + .6px)) 50% 50%/11px 11px}.hot .ht{--d:#fff}
+.pack .ht{height:110px}.void{grid-column:span 2;background:var(--dots)}
+.note{margin-top:18px;color:var(--m)}
+@media(max-width:920px){.gr{grid-template-columns:minmax(0,1fr)}.gr>*+*{border-left:0;border-top:1px solid var(--l)}.void{display:none}.ht{height:130px;margin:-28px -20px 24px}.pack .ht{height:90px}}
+</style>
+<script src="shared.js"></script>
+<script>
+const rest = () => (S.few ? '<div class="void" aria-hidden="true"></div>' : '');
+
+/* More credits, more rows of dots; they shrink towards the top. */
+const dots = (p, all, most) => { const top = Math.max(...all.map((x) => x.credits)), rows = Math.max(2, Math.round(most * Math.sqrt(p.credits / top))); return `<div class="ht" aria-hidden="true">${Array.from({ length: rows }, (_, i) => `<i style="--r:${(0.7 + (3.9 * (i + 1)) / rows).toFixed(2)}"></i>`).join('')}</div>`; };
+window.design = () => decorated(
+  `<div class="gr">${plans().map((p) => `<div class="plan ${isHot(p) ? 'hot' : ''}">${dots(p, S.few ? PLANS.slice(0, 2) : plans(), innerWidth > 920 ? 15 : 10)}${planBody(p)}</div>`).join('')}${rest()}</div>${S.few ? '' : '<p class="note">More dots, more video.</p>'}`,
+  `<div class="gr">${packs().map((p) => `<div class="plan pack">${dots(p, packs(), innerWidth > 920 ? 8 : 6)}${packBody(p)}</div>`).join('')}${rest()}</div>`);
+</script>
+</head>
+<body></body>
+</html>
