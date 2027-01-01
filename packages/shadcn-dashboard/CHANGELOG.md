@@ -1,5 +1,18 @@
 # @pixpilot/shadcn-dashboard
 
+## 0.3.0
+
+### Minor Changes
+
+- add responsive mobile menus and dashboard bar
+- 029eaa8: Add `DashboardMobileBar`: a page puts its own content, such as its name and a switch, in the top bar of small screens, in place of "Dashboard".
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies [9f79b31]
+  - @pixpilot/shadcn-ui@3.24.2
+
 ## 0.2.1
 
 ### Patch Changes

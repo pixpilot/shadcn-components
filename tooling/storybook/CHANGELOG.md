@@ -1,5 +1,13 @@
 # @internal/storybook
 
+## 0.0.278
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies [9f79b31]
+  - @pixpilot/shadcn-ui@3.24.2
+
 ## 0.0.277
 
 ### Patch Changes

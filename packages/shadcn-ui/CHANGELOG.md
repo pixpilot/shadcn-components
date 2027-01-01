@@ -1,5 +1,12 @@
 # @pixpilot/shadcn-ui
 
+## 3.24.2
+
+### Patch Changes
+
+- anchor TagsInput options and add login and pricing designs
+- 9f79b31: `TagsInput` with `options` shows its list under the input again. It opened outside the screen, so nobody saw it.
+
 ## 3.24.1
 
 ### Patch Changes
