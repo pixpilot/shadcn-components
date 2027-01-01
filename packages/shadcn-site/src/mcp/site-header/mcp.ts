@@ -8,7 +8,7 @@ export const meta: ComponentMeta<SiteHeaderPropName> = {
   name: 'SiteHeader',
   category: 'Layout',
   description:
-    'The header of every public page: logo, name, links and account links. Under 1160 px the links move into a menu. A client component.',
+    'The header of every public page: logo, name, links and account links. Under 1160 px the links move into a menu that opens over the page. A client component.',
   props: defineProps<SiteHeaderPropName>({
     logo: { description: 'Shown before the name.', type: 'React.ReactNode' },
     name: {
@@ -41,6 +41,17 @@ export const meta: ComponentMeta<SiteHeaderPropName> = {
       type: "'a' | React.ComponentType<SiteLinkComponentProps>",
       defaultValue: '"a"',
     },
+    menu: {
+      description:
+        'How the phone menu looks: FullScreenMenu, GridMenu, SheetMenu, DrawerMenu, CardMenu, BehindPageMenu, or a component of your own that takes SiteMenuProps. The header does the opening, closing, focus and scroll lock.',
+      type: 'SiteMenuComponent (React.ComponentType<SiteMenuProps>)',
+      defaultValue: 'FullScreenMenu',
+    },
+    menuAction: {
+      description:
+        'A button in the menu, such as "Get started", for what has no room in a phone\'s header. May draw nothing, for example for someone signed in.',
+      type: 'React.ReactNode',
+    },
     navigationLabel: {
       description: "The row of links' name for screen readers.",
       type: 'string',
@@ -50,6 +61,11 @@ export const meta: ComponentMeta<SiteHeaderPropName> = {
       description: "The menu's and its button's name for screen readers.",
       type: 'string',
       defaultValue: '"Menu"',
+    },
+    closeMenuLabel: {
+      description: "The close button's name for screen readers.",
+      type: 'string',
+      defaultValue: '"Close menu"',
     },
   }),
   examples: [
@@ -74,10 +90,29 @@ export function Header() {
   );
 }`,
     },
+    {
+      title: 'Another menu, with a button in it',
+      code: `<SiteHeader
+  name="Acme"
+  links={links}
+  menu={DrawerMenu}
+  menuAction={<Link href="/login" className={mainButtonClassName}>Get started</Link>}
+/>`,
+    },
   ],
   notes: [
     "It needs the current path and your router's link, so wrap it in a small client component of your own; the page stays a server component.",
   ],
-  related: ['SiteShell', 'SiteFooter'],
+  related: [
+    'SiteShell',
+    'SiteFooter',
+    'FullScreenMenu',
+    'GridMenu',
+    'SheetMenu',
+    'DrawerMenu',
+    'CardMenu',
+    'BehindPageMenu',
+    'MenuScreen',
+  ],
   keywords: ['header', 'navigation', 'navbar', 'menu', 'mobile menu', 'links', 'logo'],
 };

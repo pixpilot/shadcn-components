@@ -19,6 +19,7 @@ Peers: `react` and `react-dom` 18 or 19. Styling needs Tailwind CSS v4 with your
 | `Dashboard`                                                                   | Root. Holds sidebar state; takes an optional `logo`.                     |
 | `DashboardSidebar`, `DashboardSidebarTop`, `DashboardSidebarBottom`           | Sidebar on desktop, sheet on mobile. Closes the sheet after a nav click. |
 | `DashboardContent`, `DashboardHeader`, `DashboardMain`                        | Right-hand column.                                                       |
+| `DashboardMobileBar`                                                          | A page's own content in the top bar of small screens.                    |
 | `DashboardNavigationButtons`, `DashboardItem`                                 | Nav list with nested items. Mark root items `exact`.                     |
 | `DashboardLogo`                                                               | Round icon button for the logo. Route from `onClick`.                    |
 | `DashboardUserMenu`                                                           | The user's name as a button; opens a panel above it with your items.     |
@@ -120,6 +121,19 @@ To store the state yourself, e.g. per account, control it:
 ```
 
 Custom sidebar content can adapt with `useIsInCollapsedSidebar()`.
+
+### Top bar on small screens
+
+Below the `md` breakpoint the sidebar becomes a sheet, opened from a bar that says "Dashboard". A page puts its own content there, from anywhere inside `Dashboard`:
+
+```tsx
+<DashboardMobileBar>
+  <p className="min-w-0 flex-1 truncate text-sm font-medium">{video.name}</p>
+  <ViewSwitch />
+</DashboardMobileBar>
+```
+
+The content is laid out in a row. The title is back once the page is gone. Larger screens have no such bar, so show the same content in the page there, e.g. in a `hidden md:flex` line.
 
 ### Navigation items
 

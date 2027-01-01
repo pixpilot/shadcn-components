@@ -27,7 +27,7 @@ stateDiagram-v2
   - Hide or show only after about 8 px in one direction, so a trembling finger doesn't make it flicker.
   - Ignore the bounce past the top and the bottom on iPhones; it reads as a scroll the other way.
 - **Never hidden:** while the menu is open, or while keyboard focus is inside it.
-- **The open menu** can be taller than a small or sideways phone: it then scrolls inside itself, up to the bottom of the screen.
+- **The open menu** covers the page and brings its own copy of the header ([site-phone-menus](site-phone-menus.md)), outside the moving one, so the `transform` doesn't touch it. It already scrolls inside itself on a small or sideways phone.
 - **Links to a part of the same page:** gliding up shows the header, which would cover the title it lands on. Set `scroll-padding-top` for `:root[data-site-page]` in `theme.css`, the header's height, under 921 px only. It also keeps a focused link from ending up behind the header.
 - **Look:** the page's own background, not see-through, with its hairline. Above the page's parts, below dialogs and menus.
 - **Less motion asked for:** it appears and disappears without sliding.
@@ -40,7 +40,7 @@ stateDiagram-v2
 - [ ] `unit` The server's HTML has the header shown (the package's server test).
 - [ ] `live` The long page in Storybook at 390 and 800 px, dark and light, by touch: slides away and back, no jump in the page, nothing scrolls sideways.
 - [ ] `live` A link to a part higher up the page lands with its title visible under the header.
-- [ ] `live` On a phone held sideways (844 × 390), every link in the open menu can be reached.
+- [ ] `live` Every phone menu still opens and closes from a header that came back half way down a page; `BehindPageMenu` shows that part of the page.
 - [ ] `live` By keyboard: Shift+Tab back into the hidden header shows it.
 - [ ] `live` At 921 px and wider nothing changed.
 - [ ] Typecheck, lint and tests pass; released.

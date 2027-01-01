@@ -1,6 +1,7 @@
 export * from './components/Dashboard';
 export * from './components/DashboardCard';
 export * from './components/DashboardLogo';
+export * from './components/DashboardMobileBar';
 export * from './components/DashboardNavigation';
 export * from './components/DashboardPageContent';
 export * from './components/DashboardPageHeader';

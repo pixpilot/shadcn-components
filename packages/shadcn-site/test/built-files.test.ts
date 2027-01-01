@@ -25,7 +25,9 @@ describe('built files', () => {
       dts: false,
       logLevel: 'silent',
     });
-    files = await readdir(path.join(outDir, 'components'));
+    files = (await readdir(path.join(outDir, 'components'), { recursive: true }))
+      .filter((file) => file.endsWith('.js'))
+      .map((file) => file.replaceAll('\\', '/'));
     await Promise.all(
       files.map(async (file) => {
         const code = await readFile(path.join(outDir, 'components', file), 'utf8');
@@ -36,9 +38,17 @@ describe('built files', () => {
 
   afterAll(async () => rm(outDir, { recursive: true, force: true }));
 
-  it('should mark only the header as a client component', async () => {
+  it('should mark only the header and its menus as client components', async () => {
     expect(files).toContain('SiteShell.js');
-    expect(clientFiles).toEqual(['SiteHeader.js']);
+    expect(clientFiles.filter((file) => !file.startsWith('menus/'))).toEqual([
+      'SiteHeader.js',
+    ]);
+    // Each exported menu, so a server component can pass it to the header.
+    expect(clientFiles).toEqual(
+      expect.arrayContaining(
+        files.filter((file) => /^menus\/\w+(?:Menu|Screen)\.js$/u.test(file)),
+      ),
+    );
     expect(await readFile(path.join(outDir, 'index.js'), 'utf8')).not.toMatch(
       CLIENT_MARK,
     );

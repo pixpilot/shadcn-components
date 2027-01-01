@@ -5,8 +5,10 @@ import type { DashboardProps } from '../context/dashboard-context';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@pixpilot/shadcn';
 import { Button, cn } from '@pixpilot/shadcn-ui';
 import { Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { useState } from 'react';
 
 import { DashboardProvider, useDashboard } from '../context/dashboard-context';
+import { MobileBarContext } from '../context/mobile-bar-context';
 import {
   SidebarCollapsedContext,
   useIsInCollapsedSidebar,
@@ -17,6 +19,7 @@ import { SidebarTooltip } from './SidebarTooltip';
 const DashboardLayout: React.FC<React.HTMLAttributes<HTMLDivElement>> = (props) => {
   const { children, ...rest } = props;
   const { setIsSidebarOpen } = useDashboard();
+  const [mobileBar, setMobileBar] = useState<HTMLElement | null>(null);
 
   return (
     <div
@@ -38,9 +41,18 @@ const DashboardLayout: React.FC<React.HTMLAttributes<HTMLDivElement>> = (props) 
             >
               <Menu className="h-5 w-5" />
             </Button>
-            <span className="ml-2 text-sm font-semibold">Dashboard</span>
+            {/* A page fills it with `DashboardMobileBar`; empty, the title shows. */}
+            <div
+              ref={setMobileBar}
+              className="peer ml-2 flex min-w-0 flex-1 items-center gap-3 empty:hidden"
+            />
+            <span className="ml-2 hidden text-sm font-semibold peer-empty:inline">
+              Dashboard
+            </span>
           </div>
-          <div className="flex min-h-0 min-w-0 flex-1">{children}</div>
+          <MobileBarContext value={mobileBar}>
+            <div className="flex min-h-0 min-w-0 flex-1">{children}</div>
+          </MobileBarContext>
         </div>
       </div>
     </div>

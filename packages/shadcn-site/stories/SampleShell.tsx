@@ -1,6 +1,12 @@
 import type { ReactNode } from 'react';
-import type { SiteShellProps } from '../src';
-import { buttonClassName, SiteFooter, SiteHeader, SiteShell } from '../src';
+import type { SiteHeaderProps, SiteShellProps } from '../src';
+import {
+  buttonClassName,
+  mainButtonClassName,
+  SiteFooter,
+  SiteHeader,
+  SiteShell,
+} from '../src';
 import {
   footerLinks,
   headerLinks,
@@ -12,8 +18,10 @@ import {
 /** The sample site's header and footer around a page. */
 export function SampleShell({
   mode,
+  menu,
   children,
-}: Pick<SiteShellProps, 'mode'> & { children: ReactNode }) {
+}: Pick<SiteShellProps, 'mode'> &
+  Pick<SiteHeaderProps, 'menu'> & { children: ReactNode }) {
   return (
     <SiteShell
       mode={mode}
@@ -24,6 +32,12 @@ export function SampleShell({
           links={headerLinks}
           pathname="#pricing"
           homeHref="#"
+          menu={menu}
+          menuAction={
+            <a href="#start" className={mainButtonClassName}>
+              Get started
+            </a>
+          }
           account={
             <div className="flex items-center gap-2">
               <a

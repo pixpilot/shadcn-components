@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { SiteLink, SiteLinkComponent } from '../types';
 import { cn } from '@pixpilot/shadcn';
 
@@ -5,27 +6,28 @@ export interface SiteHeaderLinksProps {
   links: readonly SiteLink[];
   linkComponent: SiteLinkComponent;
   pathname?: string | undefined;
-  className: string;
-  onChoose: () => void;
+  /** Each link's own classes. */
+  className?: string;
+  /** What is in a link; not set, its label. `index` counts from 0. */
+  children?: (link: SiteLink, index: number) => ReactNode;
 }
 
-/** The header's links, in the row and in the menu; the current page's is marked. */
+/** The header's links, in the row and in every menu; the current page's is marked. */
 export function SiteHeaderLinks({
   links,
   linkComponent: Link,
   pathname,
   className,
-  onChoose,
+  children,
 }: SiteHeaderLinksProps) {
   return (
     <>
-      {links.map(({ href, label }) => {
-        const isHere = pathname === href;
+      {links.map((link, index) => {
+        const isHere = pathname === link.href;
         return (
           <Link
-            key={href}
-            href={href}
-            onClick={onChoose}
+            key={link.href}
+            href={link.href}
             aria-current={isHere ? 'page' : undefined}
             className={cn(
               'whitespace-nowrap hover:text-(--site-title)',
@@ -33,7 +35,7 @@ export function SiteHeaderLinks({
               className,
             )}
           >
-            {label}
+            {children == null ? link.label : children(link, index)}
           </Link>
         );
       })}

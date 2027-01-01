@@ -8,25 +8,33 @@
  *
  *   pnpm run mcp:generate
  */
-import { meta as CellRowMeta0 } from '../mcp/cell-row/mcp';
-import { meta as CentredBoardMeta1 } from '../mcp/centred-board/mcp';
-import { meta as ClassNamesMeta2 } from '../mcp/class-names/mcp';
-import { meta as ClosingBoardMeta3 } from '../mcp/closing-board/mcp';
-import { meta as ClosingRowMeta4 } from '../mcp/closing-row/mcp';
-import { meta as DottedBoardMeta5 } from '../mcp/dotted-board/mcp';
-import { meta as NumberCircleMeta6 } from '../mcp/number-circle/mcp';
-import { meta as PageTopMeta7 } from '../mcp/page-top/mcp';
-import { meta as QuestionListMeta8 } from '../mcp/question-list/mcp';
-import { meta as RuledFrameMeta9 } from '../mcp/ruled-frame/mcp';
-import { meta as SectionGapMeta10 } from '../mcp/section-gap/mcp';
-import { meta as SectionHeadMeta11 } from '../mcp/section-head/mcp';
-import { meta as SectionTagMeta12 } from '../mcp/section-tag/mcp';
-import { meta as SiteFooterMeta13 } from '../mcp/site-footer/mcp';
-import { meta as SiteHeaderMeta14 } from '../mcp/site-header/mcp';
-import { meta as SiteHeroMeta15 } from '../mcp/site-hero/mcp';
-import { meta as SiteShellMeta16 } from '../mcp/site-shell/mcp';
-import { meta as SmallCellsMeta17 } from '../mcp/small-cells/mcp';
-import { meta as SplitRowMeta18 } from '../mcp/split-row/mcp';
+import { meta as BehindPageMenuMeta0 } from '../mcp/behind-page-menu/mcp';
+import { meta as CardMenuMeta1 } from '../mcp/card-menu/mcp';
+import { meta as CellRowMeta2 } from '../mcp/cell-row/mcp';
+import { meta as CentredBoardMeta3 } from '../mcp/centred-board/mcp';
+import { meta as ClassNamesMeta4 } from '../mcp/class-names/mcp';
+import { meta as ClosingBoardMeta5 } from '../mcp/closing-board/mcp';
+import { meta as ClosingRowMeta6 } from '../mcp/closing-row/mcp';
+import { meta as DottedBoardMeta7 } from '../mcp/dotted-board/mcp';
+import { meta as DrawerMenuMeta8 } from '../mcp/drawer-menu/mcp';
+import { meta as FullScreenMenuMeta9 } from '../mcp/full-screen-menu/mcp';
+import { meta as GridMenuMeta10 } from '../mcp/grid-menu/mcp';
+import { meta as MenuScreenMeta11 } from '../mcp/menu-screen/mcp';
+import { meta as NumberCircleMeta12 } from '../mcp/number-circle/mcp';
+import { meta as PageTopMeta13 } from '../mcp/page-top/mcp';
+import { meta as QuestionListMeta14 } from '../mcp/question-list/mcp';
+import { meta as RuledFrameMeta15 } from '../mcp/ruled-frame/mcp';
+import { meta as SectionGapMeta16 } from '../mcp/section-gap/mcp';
+import { meta as SectionHeadMeta17 } from '../mcp/section-head/mcp';
+import { meta as SectionTagMeta18 } from '../mcp/section-tag/mcp';
+import { meta as SheetMenuMeta19 } from '../mcp/sheet-menu/mcp';
+import { meta as SiteFooterMeta20 } from '../mcp/site-footer/mcp';
+import { meta as SiteHeaderMeta21 } from '../mcp/site-header/mcp';
+import { meta as SiteHeaderLinksMeta22 } from '../mcp/site-header-links/mcp';
+import { meta as SiteHeroMeta23 } from '../mcp/site-hero/mcp';
+import { meta as SiteShellMeta24 } from '../mcp/site-shell/mcp';
+import { meta as SmallCellsMeta25 } from '../mcp/small-cells/mcp';
+import { meta as SplitRowMeta26 } from '../mcp/split-row/mcp';
 
 function withHtmlElementNote<
   TComponent extends { htmlElement?: string; notes?: readonly string[] },
@@ -46,25 +54,33 @@ function withHtmlElementNote<
 // prettier-ignore
 /** Generated component metadata map keyed by public component name. */
 export const mcpRegistry = {
-  "CellRow": withHtmlElementNote(CellRowMeta0),
-  "CentredBoard": withHtmlElementNote(CentredBoardMeta1),
-  "ClassNames": withHtmlElementNote(ClassNamesMeta2),
-  "ClosingBoard": withHtmlElementNote(ClosingBoardMeta3),
-  "ClosingRow": withHtmlElementNote(ClosingRowMeta4),
-  "DottedBoard": withHtmlElementNote(DottedBoardMeta5),
-  "NumberCircle": withHtmlElementNote(NumberCircleMeta6),
-  "PageTop": withHtmlElementNote(PageTopMeta7),
-  "QuestionList": withHtmlElementNote(QuestionListMeta8),
-  "RuledFrame": withHtmlElementNote(RuledFrameMeta9),
-  "SectionGap": withHtmlElementNote(SectionGapMeta10),
-  "SectionHead": withHtmlElementNote(SectionHeadMeta11),
-  "SectionTag": withHtmlElementNote(SectionTagMeta12),
-  "SiteFooter": withHtmlElementNote(SiteFooterMeta13),
-  "SiteHeader": withHtmlElementNote(SiteHeaderMeta14),
-  "SiteHero": withHtmlElementNote(SiteHeroMeta15),
-  "SiteShell": withHtmlElementNote(SiteShellMeta16),
-  "SmallCells": withHtmlElementNote(SmallCellsMeta17),
-  "SplitRow": withHtmlElementNote(SplitRowMeta18),
+  "BehindPageMenu": withHtmlElementNote(BehindPageMenuMeta0),
+  "CardMenu": withHtmlElementNote(CardMenuMeta1),
+  "CellRow": withHtmlElementNote(CellRowMeta2),
+  "CentredBoard": withHtmlElementNote(CentredBoardMeta3),
+  "ClassNames": withHtmlElementNote(ClassNamesMeta4),
+  "ClosingBoard": withHtmlElementNote(ClosingBoardMeta5),
+  "ClosingRow": withHtmlElementNote(ClosingRowMeta6),
+  "DottedBoard": withHtmlElementNote(DottedBoardMeta7),
+  "DrawerMenu": withHtmlElementNote(DrawerMenuMeta8),
+  "FullScreenMenu": withHtmlElementNote(FullScreenMenuMeta9),
+  "GridMenu": withHtmlElementNote(GridMenuMeta10),
+  "MenuScreen": withHtmlElementNote(MenuScreenMeta11),
+  "NumberCircle": withHtmlElementNote(NumberCircleMeta12),
+  "PageTop": withHtmlElementNote(PageTopMeta13),
+  "QuestionList": withHtmlElementNote(QuestionListMeta14),
+  "RuledFrame": withHtmlElementNote(RuledFrameMeta15),
+  "SectionGap": withHtmlElementNote(SectionGapMeta16),
+  "SectionHead": withHtmlElementNote(SectionHeadMeta17),
+  "SectionTag": withHtmlElementNote(SectionTagMeta18),
+  "SheetMenu": withHtmlElementNote(SheetMenuMeta19),
+  "SiteFooter": withHtmlElementNote(SiteFooterMeta20),
+  "SiteHeader": withHtmlElementNote(SiteHeaderMeta21),
+  "SiteHeaderLinks": withHtmlElementNote(SiteHeaderLinksMeta22),
+  "SiteHero": withHtmlElementNote(SiteHeroMeta23),
+  "SiteShell": withHtmlElementNote(SiteShellMeta24),
+  "SmallCells": withHtmlElementNote(SmallCellsMeta25),
+  "SplitRow": withHtmlElementNote(SplitRowMeta26),
 } as const;
 
 /** Type of the generated component metadata registry. */

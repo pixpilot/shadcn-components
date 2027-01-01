@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@pixpilot/shadcn';
+import { frameColumnsClassName } from './frame-columns';
 import { StripedEdge } from './StripedEdge';
 
 export interface RuledFrameProps {
@@ -12,12 +13,7 @@ export interface RuledFrameProps {
  */
 export function RuledFrame({ children }: RuledFrameProps) {
   return (
-    <div
-      className={cn(
-        'grid min-h-svh grid-cols-[12px_minmax(0,1fr)_12px]',
-        'min-[921px]:grid-cols-[minmax(20px,1fr)_minmax(0,1280px)_minmax(20px,1fr)]',
-      )}
-    >
+    <div data-site-frame="" className={cn('min-h-svh', frameColumnsClassName)}>
       <StripedEdge />
       <div className="flex flex-col border-x [&>*]:border-b [&>main]:flex-1">
         {children}

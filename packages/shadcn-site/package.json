@@ -72,6 +72,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "catalog:prod",
     "@pixpilot/shadcn": "workspace:^",
+    "@radix-ui/react-dialog": "catalog:prod",
     "zod": "catalog:prod"
   },
   "devDependencies": {

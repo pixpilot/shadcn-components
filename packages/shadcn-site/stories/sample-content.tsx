@@ -26,14 +26,59 @@ export const LOGO_PATH = 'M3 4h18v16H3zM8 9h8M8 13h5';
 export const siteName = 'Notebook';
 
 export const headerLinks: SiteLink[] = [
-  { href: '#examples', label: 'Examples' },
-  { href: '#how', label: 'How it works' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#developers', label: 'Developers' },
-  { href: '#guide', label: 'Guide' },
-  { href: '#questions', label: 'Questions' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
+  {
+    href: '#examples',
+    label: 'Examples',
+    group: 'Product',
+    icon: <LineIcon path="M3 5h18v14H3zM10 9l5 3-5 3z" size={22} />,
+  },
+  {
+    href: '#how',
+    label: 'How it works',
+    group: 'Product',
+    icon: <LineIcon path="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4" size={22} />,
+  },
+  {
+    href: '#pricing',
+    label: 'Pricing',
+    group: 'Product',
+    icon: <LineIcon path="M4 4h7l9 9-7 7-9-9zM8 8v.1" size={22} />,
+  },
+  {
+    href: '#developers',
+    label: 'Developers',
+    group: 'Help',
+    icon: <LineIcon path="M8 7l-5 5 5 5M16 7l5 5-5 5" size={22} />,
+  },
+  {
+    href: '#guide',
+    label: 'Guide',
+    group: 'Help',
+    icon: (
+      <LineIcon
+        path="M12 6c-2-1-5-2-8-1v13c3-1 6 0 8 1 2-1 5-2 8-1V5c-3-1-6 0-8 1zv13"
+        size={22}
+      />
+    ),
+  },
+  {
+    href: '#questions',
+    label: 'Questions',
+    group: 'Help',
+    icon: <LineIcon path="M4 5h16v11H9l-5 4zM12 13v.1M10 8h4l-2 2.5" size={22} />,
+  },
+  {
+    href: '#about',
+    label: 'About',
+    group: 'Company',
+    icon: <LineIcon path="M12 3a9 9 0 1 0 .1 0zM12 11v5M12 8v.1" size={22} />,
+  },
+  {
+    href: '#contact',
+    label: 'Contact',
+    group: 'Company',
+    icon: <LineIcon path="M3 5h18v14H3zM3 7l9 6 9-6" size={22} />,
+  },
 ];
 
 export const footerLinks: SiteLink[] = [

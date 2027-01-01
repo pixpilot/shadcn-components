@@ -14,6 +14,7 @@ Build order; the next task is the first unticked line. Status lives in each task
 
 ## Public pages on a phone
 
+- [x] [site-phone-menus](site-phone-menus.md): the menu opens over the page, in six looks or a site's own · not released
 - [ ] [site-header-on-scroll](site-header-on-scroll.md): the header hides on the way down and comes back on the way up
 
 ## Pricing pages

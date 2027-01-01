@@ -34,6 +34,8 @@
   --site-dots: #cfcfcf;
   --site-stripe: #ececec;
   --site-button-hover: #333333;
+  --site-scrim: rgb(0 0 0 / 45%);
+  --site-behind: #dcdcdc;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -83,11 +85,88 @@
   --site-dots: #3d3d3d;
   --site-stripe: #161616;
   --site-button-hover: #d6d6d6;
+  --site-scrim: rgb(0 0 0 / 74%);
+  --site-behind: #171717;
 }
 
 /* A link to a part of the same page glides there. */
 @media (prefers-reduced-motion: no-preference) {
   :root[data-site-page] {
     scroll-behavior: smooth;
+  }
+}
+
+/*
+ * The phone menu's movement: a part comes from `--site-menu-from` and
+ * `--site-menu-fade`, and leaves the same way. `wait` moves nothing: it keeps
+ * the menu on the page until its parts have left.
+ */
+@keyframes site-menu-in {
+  from {
+    opacity: var(--site-menu-fade, 1);
+    transform: var(--site-menu-from, none);
+  }
+}
+
+@keyframes site-menu-out {
+  to {
+    opacity: var(--site-menu-fade, 1);
+    transform: var(--site-menu-from, none);
+  }
+}
+
+@keyframes site-menu-wait {
+  to {
+    visibility: visible;
+  }
+}
+
+/*
+ * BehindPageMenu: the page becomes a small card at the left. A page is taller
+ * than the screen, so only the part in view (from `--site-page-top`) is shown.
+ */
+[data-site]:has(> [data-site-menu] [data-page-aside]) {
+  --site-scrim: transparent;
+
+  background: var(--site-behind);
+}
+
+[data-site]:has(> [data-site-menu] [data-page-aside]) > [data-site-frame] {
+  --site-page-aside: translateX(-62%) scale(0.78);
+  --site-page-clip: var(--site-page-top, 0px) 0
+    calc(100% - var(--site-page-top, 0px) - 100svh) 0;
+
+  background: var(--background);
+  opacity: 0.65;
+  clip-path: inset(var(--site-page-clip) round 28px);
+  transform: var(--site-page-aside);
+  transform-origin: 50% calc(var(--site-page-top, 0px) + 50svh);
+  animation: site-page-aside 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-site]:has(> [data-site-menu][data-state='closed'] [data-page-aside])
+  > [data-site-frame] {
+  animation: site-page-back 200ms ease-in forwards;
+}
+
+@keyframes site-page-aside {
+  from {
+    opacity: 1;
+    clip-path: inset(var(--site-page-clip) round 0);
+    transform: none;
+  }
+}
+
+@keyframes site-page-back {
+  to {
+    opacity: 1;
+    clip-path: inset(var(--site-page-clip) round 0);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-site]:has(> [data-site-menu] [data-page-aside]) > [data-site-frame] {
+    animation: none;
   }
 }

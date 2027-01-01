@@ -1,9 +1,17 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import type { SiteLink, SiteLinkComponent } from '../types';
+import type { SiteLink, SiteLinkComponent, SiteMenuComponent } from '../types';
 import { cn } from '@pixpilot/shadcn';
-import { useEffect, useId, useRef, useState } from 'react';
+import { Root, Trigger } from '@radix-ui/react-dialog';
+import { useRef, useState } from 'react';
+import { useMenuState } from '../hooks/use-menu-state';
+import { HeaderBar } from './HeaderBar';
+import { FullScreenMenu } from './menus/FullScreenMenu';
+import { menuButtonClassName } from './menus/menu-class-names';
+import { MenuButtonIcon } from './menus/MenuButtonIcon';
+import { MenuClose } from './menus/MenuClose';
+import { MenuDialog } from './menus/MenuDialog';
 import { SiteHeaderLinks } from './SiteHeaderLinks';
 
 /** Where every link fits on one line; below it they are in a menu. */
@@ -24,10 +32,16 @@ export interface SiteHeaderProps {
   /** Where the logo and name lead. */
   homeHref?: string;
   linkComponent?: SiteLinkComponent;
+  /** How the menu looks: one of the package's (`GridMenu`, `SheetMenu`…) or your own. */
+  menu?: SiteMenuComponent;
+  /** The menu's button, such as "Get started", which has no room in a phone's header. */
+  menuAction?: ReactNode;
   /** The row of links' name for screen readers. */
   navigationLabel?: string;
   /** The menu's and its button's name for screen readers. */
   menuLabel?: string;
+  /** The close button's name for screen readers. */
+  closeMenuLabel?: string;
 }
 
 /** The header of every public page. */
@@ -38,99 +52,62 @@ export function SiteHeader({
   account,
   pathname,
   homeHref = '/',
-  linkComponent: Link = 'a',
+  linkComponent = 'a',
+  menu: Menu = FullScreenMenu,
+  menuAction,
   navigationLabel = 'Main',
   menuLabel = 'Menu',
+  closeMenuLabel = 'Close menu',
 }: SiteHeaderProps) {
-  const menuId = useId();
-  const menuRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const [isOpen, setIsOpen] = useState(false);
-  const close = () => setIsOpen(false);
+  const [isOpen, setIsOpen] = useMenuState(pathname);
+  const [site, setSite] = useState<HTMLElement | null>(null);
 
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      // The link someone is on disappears; the keyboard goes on from the button.
-      if (menuRef.current?.contains(document.activeElement) === true) {
-        buttonRef.current?.focus();
-      }
-      setIsOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [isOpen]);
+  const onOpenChange = (open: boolean) => {
+    if (open) setSite(headerRef.current?.closest<HTMLElement>('[data-site]') ?? null);
+    setIsOpen(open);
+  };
 
-  const linkProps = { links, linkComponent: Link, pathname, onChoose: close };
+  const barProps = { logo, name, homeHref, linkComponent, account };
+  const linkProps = { links, linkComponent, pathname };
 
   return (
-    <header className="text-muted-foreground text-base">
-      <div
-        className={cn(
-          'flex items-center justify-between',
-          'gap-3 min-[921px]:gap-7',
-          'px-4 py-3 min-[921px]:px-7 min-[921px]:py-3.5',
-        )}
-      >
-        <Link
-          href={homeHref}
-          onClick={close}
-          className={cn(
-            'flex items-center gap-2.5',
-            'text-[19px] font-medium tracking-[-0.02em] text-(--site-title)',
-          )}
-        >
-          {logo}
-          {name}
-        </Link>
-        <nav aria-label={navigationLabel} className={cn('flex flex-1', wide.only)}>
-          <SiteHeaderLinks {...linkProps} className="p-3" />
-        </nav>
-        <div className="flex items-center gap-1 sm:gap-2">
-          {account}
-          <button
-            ref={buttonRef}
-            type="button"
-            aria-label={menuLabel}
-            aria-expanded={isOpen}
-            aria-controls={menuId}
-            onClick={() => setIsOpen(!isOpen)}
-            className={cn(
-              'grid size-[46px] cursor-pointer place-items-center text-(--site-title)',
-              wide.never,
-            )}
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              aria-hidden="true"
+    <Root open={isOpen} onOpenChange={onOpenChange}>
+      <header ref={headerRef} className="text-muted-foreground text-base">
+        <HeaderBar
+          {...barProps}
+          button={
+            <Trigger
+              ref={buttonRef}
+              aria-label={menuLabel}
+              className={cn(menuButtonClassName, wide.never)}
             >
-              <path d={isOpen ? 'M18 6L6 18M6 6l12 12' : 'M3 8h18M3 16h18'} />
-            </svg>
-          </button>
-        </div>
-      </div>
-      <nav
-        ref={menuRef}
-        id={menuId}
-        aria-label={menuLabel}
-        hidden={!isOpen}
-        className={cn(
-          'grid grid-cols-2 overflow-hidden border-t sm:grid-cols-4 [&[hidden]]:hidden',
-          wide.never,
-        )}
+              <MenuButtonIcon />
+            </Trigger>
+          }
+        >
+          <nav aria-label={navigationLabel} className={cn('flex flex-1', wide.only)}>
+            <SiteHeaderLinks {...linkProps} className="p-3" />
+          </nav>
+        </HeaderBar>
+      </header>
+      <MenuDialog
+        label={menuLabel}
+        container={site}
+        buttonRef={buttonRef}
+        onClose={() => setIsOpen(false)}
+        className={wide.never}
       >
-        <SiteHeaderLinks
+        <Menu
           {...linkProps}
-          className="px-[18px] py-4 text-[17px] shadow-[1px_1px_0_var(--color-border)]"
+          label={menuLabel}
+          closeLabel={closeMenuLabel}
+          bar={<HeaderBar {...barProps} button={<MenuClose label={closeMenuLabel} />} />}
+          action={menuAction}
+          account={account}
         />
-      </nav>
-    </header>
+      </MenuDialog>
+    </Root>
   );
 }
